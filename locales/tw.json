@@ -1311,8 +1311,8 @@
       "moreVersions": "更多版本",
       "voicebankOnly": "只下載聲庫",
       "support": "千亞紀是我的個人專案，錄了無數小時的訓練資料以及數小時的 GPU 訓練。她免費，也可以商用。",
-      "supportAsk": "如果你喜歡她唱的歌，歡迎到 Ko-fi 贊助！",
-      "supportButton": "到 Ko-fi 支持"
+      "supportAsk": "想再多支持一點的話，也可以到 Ko-fi 贊助。",
+      "supportButton": "前往 Ko-fi"
     },
     "spec": {
       "intermediateNote": "大致會發音，但可能不正確。",
@@ -1514,6 +1514,17 @@
           "晚安"
         ]
       }
+    },
+    "hashtag": {
+      "ask": "如果你喜歡她的歌，發表作品時加上 hashtag，或把千亞紀分享給朋友，就是最大的支持！",
+      "works": "作品",
+      "art": "Fan art",
+      "copy": "複製 hashtag",
+      "copyShort": "複製",
+      "copied": "已複製",
+      "shareText": "免費、可商用的 AI 歌聲聲庫「千亞紀」",
+      "shareButton": "分享到 X",
+      "terms": "也歡迎加上 hashtag，讓更多人找到你的作品"
     }
   }
 }

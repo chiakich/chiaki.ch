@@ -4,6 +4,7 @@ import { DOWNLOADS, RELEASES, ZIP_HISTORY, listOf } from './voicebankData'
 import { umamiAttrs } from 'lib/analytics'
 import { INK, JOST, ORANGE, SNOW } from './chiakiData'
 import { Container, DownArrow, Gauge, Pill, Reveal, RightArrow } from './parts'
+import { HashtagRow, shareUrl } from './Hashtags'
 
 const KOFI = 'https://ko-fi.com/chiakic'
 
@@ -47,7 +48,7 @@ const AltBlock = ({ title, desc, steps, href, label, file, mirror }: { title: st
 )
 
 const ChiakiSing = () => {
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
   return (
     <Box as="section" id="download" scrollMarginTop="72px" position="relative" overflow="hidden" pt={{ base: 20, md: '130px' }} pb={{ base: 20, md: '210px' }} style={{ backgroundColor: ORANGE, color: INK }}>
       <Text aria-hidden position="absolute" left="40px" bottom="-26px" fontWeight="bold" fontSize={{ base: '5.5rem', md: 'clamp(5.5rem, 16vw, 14.5rem)' }} lineHeight="0.9" whiteSpace="nowrap" color="transparent" style={{ fontFamily: JOST, WebkitTextStroke: '1.5px rgba(22,28,38,.3)' }}>DOWNLOAD</Text>
@@ -94,21 +95,27 @@ const ChiakiSing = () => {
         </Reveal>
 
         {/* Last in the section so it never reads as a paywall, and the other-editors fold stays attached to the downloads */}
-        <Reveal mt={{ base: 14, md: 20 }}>
-          <Flex flexDirection={{ base: 'column', md: 'row' }} alignItems={{ base: 'stretch', md: 'center' }} justifyContent="space-between" gap={{ base: 6, md: 12 }} px={{ base: 6, md: 12 }} py={{ base: 8, md: 10 }} clipPath="polygon(0 0, 100% 0, 100% 100%, 28px 100%, 0 calc(100% - 28px))" style={{ backgroundColor: INK, color: SNOW }}>
+        <Reveal mt={{ base: 14, md: 20 }} clipPath="polygon(0 0, 100% 0, 100% 100%, 28px 100%, 0 calc(100% - 28px))" style={{ backgroundColor: INK, color: SNOW }}>
+          <Flex flexDirection={{ base: 'column', md: 'row' }} alignItems={{ base: 'stretch', md: 'flex-end' }} justifyContent="space-between" gap={{ base: 6, md: 12 }} px={{ base: 6, md: 12 }} pt={{ base: 8, md: 10 }} pb={{ base: 6, md: 7 }}>
             <Flex flexDirection="column" gap={4} maxW="50em">
               <Flex alignItems="center" columnGap="18px" fontFamily="mono" fontSize="13px" letterSpacing=".2em" style={{ color: ORANGE }}>
-                <Span>SUPPORT</Span>
+                <Span>SHARE</Span>
                 <Gauge />
-                <Span>KO-FI</Span>
+                <Span>HASHTAG</Span>
               </Flex>
               <Text fontSize="15px" lineHeight="1.9">{t('chiakiPage.sing.support')}</Text>
-              <Text fontSize="15px" lineHeight="1.9" fontWeight="bold">{t('chiakiPage.sing.supportAsk')}</Text>
+              <Text fontSize="15px" lineHeight="1.9" fontWeight="bold">{t('chiakiPage.hashtag.ask')}</Text>
+              <HashtagRow dark />
             </Flex>
             <Flex flexShrink={0} flexDirection="column" style={{ fontFamily: JOST }}>
-              <Pill href={KOFI} tone="outline" dot={{ backgroundColor: ORANGE, color: INK }} track={['support-click', { target: 'ko-fi' }]} icon={<RightArrow />}>{t('chiakiPage.sing.supportButton')}</Pill>
+              <Pill href={shareUrl(t('chiakiPage.hashtag.shareText'), locale)} tone="accent" track={['share-click', { target: 'x' }]} newTab icon={<RightArrow />}>{t('chiakiPage.hashtag.shareButton')}</Pill>
             </Flex>
           </Flex>
+          {/* Nobody donates yet, so Ko-fi stays a quiet footnote under the share ask */}
+          <Text px={{ base: 6, md: 12 }} pb={{ base: 8, md: 10 }} fontSize="14px" lineHeight="1.8" style={{ color: 'rgba(238,242,245,.75)' }}>
+            {t('chiakiPage.sing.supportAsk')}{' '}
+            <styled.a href={KOFI} target="_blank" rel="noopener noreferrer" {...umamiAttrs('support-click', { target: 'ko-fi' })} fontWeight="bold" textDecoration="underline" textUnderlineOffset="4px" whiteSpace="nowrap" _hover={{ color: ORANGE }}>{t('chiakiPage.sing.supportButton')} →</styled.a>
+          </Text>
         </Reveal>
       </Container>
     </Box>

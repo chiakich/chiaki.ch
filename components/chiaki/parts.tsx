@@ -93,14 +93,15 @@ export const RightArrow = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 )
 
-type PillTone = 'ink' | 'outline'
+type PillTone = 'ink' | 'outline' | 'accent'
 
 const TONES: Record<PillTone, { pill: Record<string, string>; dot: Record<string, string> }> = {
   ink: { pill: { backgroundColor: INK, color: SNOW }, dot: { backgroundColor: ORANGE, color: INK } },
   outline: { pill: { backgroundColor: 'rgba(238,242,245,.7)', color: INK, border: `1px solid ${INK}` }, dot: { border: `1px solid ${INK}` } },
+  accent: { pill: { backgroundColor: ORANGE, color: INK }, dot: { backgroundColor: INK, color: ORANGE } },
 }
 
-export const Pill = ({ href, tone = 'ink', dot, icon, track, children }: { href: string | null; tone?: PillTone; dot?: Record<string, string>; icon: ReactNode; track?: [event: string, data?: Record<string, string>]; children: ReactNode }) => {
+export const Pill = ({ href, tone = 'ink', dot, icon, track, newTab = false, children }: { href: string | null; tone?: PillTone; dot?: Record<string, string>; icon: ReactNode; track?: [event: string, data?: Record<string, string>]; newTab?: boolean; children: ReactNode }) => {
   const shared = { display: 'inline-flex', alignItems: 'center', justifyContent: 'space-between', gap: '22px', minH: '60px', pl: '30px', pr: '10px', borderRadius: '999px', fontWeight: 'bold', letterSpacing: { base: '.06em', _en: '.01em' }, textDecoration: 'none' } as const
   const mark = (
     <Span className="dot" aria-hidden display="inline-flex" alignItems="center" justifyContent="center" width="40px" height="40px" borderRadius="50%" transition="translate .3s cubic-bezier(.2,.7,.2,1)" style={dot ?? TONES[tone].dot}>{icon}</Span>
@@ -108,5 +109,5 @@ export const Pill = ({ href, tone = 'ink', dot, icon, track, children }: { href:
   if (!href) {
     return <Span {...shared} opacity={.5} cursor="not-allowed" aria-disabled="true" style={TONES[tone].pill}>{children}{mark}</Span>
   }
-  return <Link href={href} {...shared} {...(track && umamiAttrs(...track))} css={{ '&:hover .dot': { translate: '5px 0' } }} style={TONES[tone].pill}>{children}{mark}</Link>
+  return <Link href={href} {...(newTab && { target: '_blank', rel: 'noopener noreferrer' })} {...shared} {...(track && umamiAttrs(...track))} css={{ '&:hover .dot': { translate: '5px 0' } }} style={TONES[tone].pill}>{children}{mark}</Link>
 }

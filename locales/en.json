@@ -1305,8 +1305,8 @@
       "moreVersions": "More versions",
       "voicebankOnly": "Voicebank only",
       "support": "Chiaki is my personal project. I spent countless hours recording her training data, and many more training her on GPUs. She is free, including for commercial use.",
-      "supportAsk": "If you like her singing, you can support her on Ko-fi!",
-      "supportButton": "Support on Ko-fi"
+      "supportAsk": "Want to do more? You can also support her on Ko-fi.",
+      "supportButton": "Go to Ko-fi"
     },
     "spec": {
       "intermediateNote": "Mostly right; may be inaccurate.",
@@ -1508,6 +1508,17 @@
           "Good night"
         ]
       }
+    },
+    "hashtag": {
+      "ask": "If you like her singing, adding the hashtag when you post your work, or sharing Chiaki with friends, is the best support!",
+      "works": "Works",
+      "art": "Fan art",
+      "copy": "Copy hashtag",
+      "copyShort": "Copy",
+      "copied": "Copied",
+      "shareText": "Chiaki, a free AI singing voicebank you can use commercially",
+      "shareButton": "Share on X",
+      "terms": "Add the hashtag too, so more people can find your work"
     }
   }
 }

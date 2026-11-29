@@ -5,6 +5,7 @@ import { listOf } from './voicebankData'
 import { DUSK_TERMS, INK, PAPER, SNOW, TERM_COLORS, TERM_STATUSES } from './chiakiData'
 import { Container, Reveal } from './parts'
 import SectionTitle from './SectionTitle'
+import { HashtagRow } from './Hashtags'
 
 const Text = styled.p
 const Span = styled.span
@@ -85,6 +86,10 @@ const ChiakiTerms = () => {
         <Flex mt={7} flexWrap="wrap" alignItems="center" columnGap={4} rowGap="10px" fontSize="15px">
           <Span>{t('chiakiPage.terms.credit')}</Span>
           <Code px="14px" py="6px" fontFamily="mono" fontSize="15px" style={{ backgroundColor: INK, color: SNOW }}>Vocal: Chiaki</Code>
+        </Flex>
+        <Flex mt={4} flexWrap="wrap" alignItems="center" columnGap={4} rowGap="10px" fontSize="15px">
+          <Span>{t('chiakiPage.hashtag.terms')}</Span>
+          <HashtagRow />
         </Flex>
         <FullTerms />
       </Container>
