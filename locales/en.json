@@ -1320,7 +1320,11 @@
       "engine": "Engine",
       "editor": "Editor",
       "vocoder": "Vocoder",
+      "range": "Vocal range",
+      "rangeRecommended": "Best",
+      "rangeUsable": "Usable",
       "renderSteps": "Render steps",
+      "previewHint": "Hold and drag a fader to hear the difference",
       "params": "Parameters"
     },
     "params": {

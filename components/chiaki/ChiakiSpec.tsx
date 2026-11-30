@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Box, Flex, styled } from 'styled-system/jsx'
 import { useI18n } from 'i18n'
 import { RENDER_STEPS } from './voicebankData'
-import { INK, JOST, LINE, ORANGE, ORANGE_TEXT, PARAMS, STEEL } from './chiakiData'
+import { INK, JOST, LINE, ORANGE, ORANGE_TEXT, PAPER, PARAMS, STEEL, TITLE_ORANGE } from './chiakiData'
 import { Container, Reveal } from './parts'
 import SectionTitle from './SectionTitle'
+import { PREVIEW_DEFAULT, PREVIEW_STEPS, useParamPreview } from './useParamPreview'
 
 const Text = styled.p
 const Span = styled.span
@@ -12,7 +13,7 @@ const Span = styled.span
 const border = (index: number, last: number) => ({ borderTop: index === 0 ? `2px solid ${INK}` : `1px solid ${LINE}`, borderBottom: index === last ? `1px solid ${LINE}` : undefined })
 
 const Row = ({ label, index, children }: { label: string; index: number; children: ReactNode }) => (
-  <Flex flexWrap="wrap" alignItems="baseline" columnGap={6} rowGap="2px" py="22px" style={border(index, 3)}>
+  <Flex flexWrap="wrap" alignItems="baseline" columnGap={6} rowGap="2px" py="22px" style={border(index, 4)}>
     <Box as="dt" flex="0 0 140px" fontSize="sm" fontWeight="bold" letterSpacing={{ base: '.08em', _en: '.01em' }} style={{ color: STEEL }}>{label}</Box>
     <Box as="dd" minW="0">{children}</Box>
   </Flex>
@@ -22,19 +23,125 @@ const Value = ({ children }: { children: ReactNode }) => (
   <Span display="block" fontWeight="medium" fontSize="28px" lineHeight="1.3" style={{ fontFamily: JOST }}>{children}</Span>
 )
 
-// Purely illustrative: every parameter rests at zero and bends both ways
-const Fader = () => (
-  <Span aria-hidden flex="1 1 0" position="relative" height="28px">
-    <Span position="absolute" left="0" right="0" top="8px" height="12px" backgroundImage="repeating-linear-gradient(90deg, rgba(22,28,38,.5) 0 1px, transparent 1px 10%)" borderRight="1px solid rgba(22,28,38,.5)" />
-    <Span position="absolute" left="0" right="0" top="13.5px" height="1px" style={{ backgroundColor: INK }} />
-    <Span position="absolute" left="50%" top="7px" width="14px" height="14px" ml="-7px" transform="rotate(45deg)" style={{ backgroundColor: ORANGE }} />
+const RANGE = { usable: [55, 78], recommended: [58, 78] }
+const KEYBOARD = [52, 81]
+const BLACK = new Set([1, 3, 6, 8, 10])
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+const noteName = (midi: number) => `${NOTE_NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`
+const within = (midi: number, [low, high]: number[]) => midi >= low && midi <= high
+// Black keys take a darker shade so they still read as keys inside the lit range
+const keyColor = (midi: number, black: boolean) => {
+  if (within(midi, RANGE.recommended)) return black ? TITLE_ORANGE : ORANGE
+  if (within(midi, RANGE.usable)) return black ? '#d39a6a' : '#f5c8a1'
+  return black ? INK : PAPER
+}
+
+const Keyboard = () => {
+  const whites: number[] = []
+  for (let midi = KEYBOARD[0]; midi <= KEYBOARD[1]; midi++) if (!BLACK.has(midi % 12)) whites.push(midi)
+  const width = 100 / whites.length
+  return (
+    <Box aria-hidden position="relative" height="40px" mt={3} maxW="420px" display="flex" style={{ border: `1px solid ${INK}` }}>
+      {whites.map((midi, index) => (
+        <Box key={midi} flex="1" style={{ borderLeft: index ? `1px solid ${LINE}` : undefined, backgroundColor: keyColor(midi, false) }} />
+      ))}
+      {whites.map((midi, index) => BLACK.has((midi + 1) % 12) && midi < KEYBOARD[1] && (
+        <Box key={midi + 1} position="absolute" top="0" height="58%" style={{ left: `${width * (index + 0.7)}%`, width: `${width * 0.6}%`, border: `1px solid ${INK}`, backgroundColor: keyColor(midi + 1, true) }} />
+      ))}
+    </Box>
+  )
+}
+
+const RangeValue = ({ label, range }: { label: string; range: number[] }) => (
+  <Span fontFamily="mono" fontSize="xs" letterSpacing=".14em">
+    {label} <Span fontWeight="medium" fontSize="26px" letterSpacing="0" style={{ fontFamily: JOST }}>{noteName(range[0])}–{noteName(range[1])}</Span>
+  </Span>
+)
+
+type FaderProps = { label: string; value: number; active: boolean; loading: boolean; onChange: (value: number) => void; onHold: () => void; onRelease: () => void }
+
+const HOLD_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'])
+
+// Sings only while held; a transparent range input on top does the dragging
+const Fader = ({ label, value, active, loading, onChange, onHold, onRelease }: FaderProps) => (
+  <Span flex="1 1 0" position="relative" height="28px">
+    <Span aria-hidden position="absolute" left="0" right="0" top="8px" height="12px" backgroundImage="repeating-linear-gradient(90deg, rgba(22,28,38,.5) 0 1px, transparent 1px 10%)" borderRight="1px solid rgba(22,28,38,.5)" />
+    <Span aria-hidden position="absolute" left="0" right="0" top="13.5px" height="1px" style={{ backgroundColor: INK }} />
+    <Span
+      aria-hidden
+      position="absolute"
+      top="7px"
+      width="14px"
+      height="14px"
+      ml="-7px"
+      pointerEvents="none"
+      transition="transform .15s, box-shadow .15s"
+      animation={loading ? 'chiakiFlicker 1.2s linear infinite' : undefined}
+      style={{
+        left: `${(value / (PREVIEW_STEPS - 1)) * 100}%`,
+        backgroundColor: ORANGE,
+        transform: `rotate(45deg) scale(${active ? 1.35 : 1})`,
+        boxShadow: active ? '0 0 0 6px rgba(223,138,66,.25)' : undefined,
+      }}
+    />
+    <styled.input
+      type="range"
+      aria-label={label}
+      min={0}
+      max={PREVIEW_STEPS - 1}
+      step={0.01}
+      value={value}
+      onChange={(event) => onChange(Number(event.target.value))}
+      onPointerDown={() => {
+        onHold()
+        window.addEventListener('pointerup', onRelease, { once: true })
+        window.addEventListener('pointercancel', onRelease, { once: true })
+      }}
+      onKeyDown={(event) => {
+        if (HOLD_KEYS.has(event.key) && !event.repeat) onHold()
+      }}
+      onKeyUp={(event) => {
+        if (HOLD_KEYS.has(event.key)) onRelease()
+      }}
+      onBlur={onRelease}
+      position="absolute"
+      left="-7px"
+      right="-7px"
+      top="0"
+      height="100%"
+      width="calc(100% + 14px)"
+      m="0"
+      opacity={0}
+      cursor="ew-resize"
+      touchAction="none"
+    />
   </Span>
 )
 
 const ChiakiSpec = () => {
   const { t } = useI18n()
+  const { playing, loading, play, stop, move } = useParamPreview()
+  const [positions, setPositions] = useState(PREVIEW_DEFAULT)
+  const section = useRef<HTMLDivElement>(null)
+
+  // Nobody should hear a loop from a section they've scrolled past
+  useEffect(() => {
+    const node = section.current
+    if (!node) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) stop()
+    })
+    io.observe(node)
+    return () => io.disconnect()
+  }, [stop])
+
+  const drag = (code: string, value: number) => {
+    setPositions((current) => ({ ...current, [code]: value }))
+    move(value)
+  }
+
   return (
-    <Box as="section" id="spec" scrollMarginTop="72px">
+    <Box as="section" ref={section} id="spec" scrollMarginTop="72px">
       <Container py={{ base: 20, md: '130px' }} pb={{ md: '140px' }}>
         <Reveal>
           <SectionTitle index="04" sub={t('chiakiPage.sections.spec')}>SPEC</SectionTitle>
@@ -48,7 +155,14 @@ const ChiakiSpec = () => {
               <Value>Chiaki-Vocoder</Value>
               <Span display="block" mt={1} fontFamily="mono" fontSize="13px" style={{ color: STEEL }}>NSF-HiFiGAN · 44.1 kHz · hop 512</Span>
             </Row>
-            <Row index={3} label={t('chiakiPage.spec.renderSteps')}>
+            <Row index={3} label={t('chiakiPage.spec.range')}>
+              <Flex flexWrap="wrap" alignItems="baseline" columnGap="26px" rowGap={1}>
+                <RangeValue label={t('chiakiPage.spec.rangeRecommended')} range={RANGE.recommended} />
+                <RangeValue label={t('chiakiPage.spec.rangeUsable')} range={RANGE.usable} />
+              </Flex>
+              <Keyboard />
+            </Row>
+            <Row index={4} label={t('chiakiPage.spec.renderSteps')}>
               <Flex flexWrap="wrap" alignItems="baseline" columnGap="26px" rowGap={1} fontFamily="mono" fontSize="xs" letterSpacing=".14em">
                 {RENDER_STEPS.map(([label, value]) => (
                   <Span key={label}>{label.replace(' STEPS', '')} <Span fontWeight="medium" fontSize="26px" letterSpacing="0" style={{ fontFamily: JOST }}>{value}</Span></Span>
@@ -58,19 +172,33 @@ const ChiakiSpec = () => {
           </Reveal>
 
           <Reveal flex="1.3 1 520px" minW="0" delay={0.15}>
-            <Text mb="14px" fontSize="sm" fontWeight="bold" letterSpacing={{ base: '.08em', _en: '.01em' }} style={{ color: STEEL }}>{t('chiakiPage.spec.params')}</Text>
+            <Flex mb="14px" flexWrap="wrap" alignItems="baseline" columnGap={4} rowGap={1}>
+              <Text fontSize="sm" fontWeight="bold" letterSpacing={{ base: '.08em', _en: '.01em' }} style={{ color: STEEL }}>{t('chiakiPage.spec.params')}</Text>
+              <Text fontSize="xs" style={{ color: STEEL }}>{t('chiakiPage.spec.previewHint')}</Text>
+            </Flex>
             {PARAMS.map((code, index) => (
               <Flex key={code} flexWrap="wrap" alignItems="center" columnGap={6} rowGap="6px" py="17px" style={border(index, PARAMS.length - 1)}>
                 <Box flex={{ base: '0 0 140px', _en: '0 0 180px' }}>
                   <Span display="block" fontFamily="mono" fontSize="11px" letterSpacing=".2em" style={{ color: ORANGE_TEXT }}>{code}</Span>
                   <Span display="block" fontSize="xl" fontWeight="black" letterSpacing={{ base: '.1em', _en: '0' }} lineHeight="1.4">{t(`chiakiPage.params.${code}.name`)}</Span>
                 </Box>
-                <Flex flex="1 1 320px" minW="0" alignItems="center" gap={4} fontSize="sm">
-                  <Span flex="0 0 5.5em" textAlign="right">{t(`chiakiPage.params.${code}.low`)}</Span>
-                  <Fader />
-                  <Span flex="0 0 5.5em">{t(`chiakiPage.params.${code}.high`)}</Span>
-                </Flex>
-                <Text flex="1 1 100%" pl={{ md: '164px', _en: { md: '204px' } }} fontSize="sm" lineHeight="1.8" style={{ color: STEEL }}>{t(`chiakiPage.params.${code}.desc`)}</Text>
+                {/* Labels either side are equal width, so centring the note centres it on the fader */}
+                <Box flex="1 1 320px" minW="0">
+                  <Flex alignItems="center" gap={{ base: 3, md: 4 }} fontSize="sm">
+                    <Span flex={{ base: '0 0 4.5em', md: '0 0 5.5em', _en: '0 0 5.5em' }} textAlign="right">{t(`chiakiPage.params.${code}.low`)}</Span>
+                    <Fader
+                      label={t(`chiakiPage.params.${code}.name`)}
+                      value={positions[code]}
+                      active={playing === code}
+                      loading={loading === code}
+                      onChange={(value) => drag(code, value)}
+                      onHold={() => play(code, positions[code])}
+                      onRelease={stop}
+                    />
+                    <Span flex={{ base: '0 0 4.5em', md: '0 0 5.5em', _en: '0 0 5.5em' }}>{t(`chiakiPage.params.${code}.high`)}</Span>
+                  </Flex>
+                  <Text mt="6px" textAlign="center" fontSize="sm" lineHeight="1.8" style={{ color: STEEL }}>{t(`chiakiPage.params.${code}.desc`)}</Text>
+                </Box>
               </Flex>
             ))}
           </Reveal>

@@ -1314,7 +1314,11 @@
       "engine": "エンジン",
       "editor": "エディター",
       "vocoder": "ボコーダー",
+      "range": "音域",
+      "rangeRecommended": "推奨",
+      "rangeUsable": "使用可能",
       "renderSteps": "推奨ステップ数",
+      "previewHint": "フェーダーを押さえたまま動かすと、違いをその場で聴けます",
       "params": "パラメーター"
     },
     "params": {

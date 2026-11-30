@@ -1326,7 +1326,11 @@
       "engine": "引擎",
       "editor": "編輯器",
       "vocoder": "聲碼器",
+      "range": "音域",
+      "rangeRecommended": "推薦",
+      "rangeUsable": "可用",
       "renderSteps": "建議渲染步數",
+      "previewHint": "按住推桿拖動，即時試聽差異",
       "params": "可調參數"
     },
     "params": {
