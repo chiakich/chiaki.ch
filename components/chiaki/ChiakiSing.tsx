@@ -104,7 +104,6 @@ const ChiakiSing = () => {
                 <Gauge />
                 <Span>HASHTAG</Span>
               </Flex>
-              <Text fontSize="15px" lineHeight="1.9">{t('chiakiPage.sing.support')}</Text>
               <Text fontSize="15px" lineHeight="1.9" fontWeight="bold">{t('chiakiPage.hashtag.ask')}</Text>
               <HashtagRow dark />
             </Flex>

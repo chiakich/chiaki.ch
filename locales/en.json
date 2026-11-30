@@ -1310,7 +1310,6 @@
       "downloadLabel": "Download OpenUtau-Chiaki Ver.",
       "appTitle": "What is OpenUtau-Chiaki?",
       "appIntro": "OpenUtau-Chiaki is an editor modified from OpenUtau and OpenUtau-Lunai.",
-      "support": "Chiaki is my personal project. I spent countless hours recording her training data, and many more training her on GPUs. She is free, including for commercial use.",
       "supportAsk": "Want to do more? You can also support her on Ko-fi.",
       "supportButton": "Go to Ko-fi"
     },
