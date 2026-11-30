@@ -1209,7 +1209,7 @@
       ]
     },
     "terms": {
-      "updated": "2026-11-25",
+      "updated": "2026-11-30",
       "intro": "These terms apply to the Chiaki voicebank (\"the voicebank\") and to any audio generated with it. By downloading or using the voicebank, you agree to these terms.",
       "sections": [
         {
@@ -1218,16 +1218,18 @@
             "Create songs, speech, and other works with the voicebank, and publish or sell them, including commissions, games, advertising, and ad revenue.",
             "Create works on any subject, including R-18 and political content.",
             "Make derivative works of the Chiaki character, and make and sell merchandise.",
-            "Embed the voicebank in games, apps, and other works.",
+            "Embed the voicebank (including its portrait and icon) in games, apps, singing voice editors, notation software, online services and other works, and distribute or offer it as part of them. You may charge for the work, but not for the voicebank alone.",
             "Train or build new models (singing, speech TTS, or voice conversion) from audio generated with the voicebank, and release them for free.",
-            "Use the portrait drawn by shONe on pages and works related to the voicebank, such as wiki entries and the cover art or music video of a song made with Chiaki."
+            "Use the portrait and icon drawn by shONe on pages and works related to the voicebank, such as introductory articles and the cover art or music video of a song made with Chiaki."
           ]
         },
         {
           "title": "When you use it",
           "items": [
             "Credit the voicebank, e.g. \"Vocal: Chiaki\". If you can't credit it within the work, the description, end credits, or a related web page is fine.",
-            "When embedding the voicebank, don't let users extract its files.",
+            "When embedding the voicebank, show the credit and the voicebank version in the work or its documentation, and include these terms or a link to them.",
+            "When embedding it, don't modify the model files (.onnx and embeds/) or deliberately change the voice. Converting, quantizing or optimizing the files to run them is fine, and so is adjusting configuration files and dictionaries for integration.",
+            "If a work that embeds the voicebank charges its users, email voice@chiaki.ch with its name, publisher and a link. You don't need to wait for approval. If confidentiality prevents you from doing so beforehand, do so as soon as you can after release.",
             "Models trained on audio from the voicebank (\"derived models\") may be used for research and non-commercial purposes only. Contact us before selling a derived model or using one to make commercial works.",
             "When releasing a derived model, state that it is derived from Chiaki, and don't name it \"Chiaki\" or anything that could be mistaken for an official release.",
             "A derived model's own terms must likewise prohibit impersonating Chiaki or the creator and damaging the reputation of Chiaki or the creator, restrict commercial use, and require the same of any further derived models."
@@ -1239,9 +1241,9 @@
             "Impersonate Chiaki or the creator: faking statements, making fake recordings, fraud, or presenting a work as the official or personal position of the creator.",
             "Use the voicebank in ways that damage the reputation of Chiaki or the creator. The creator decides what counts; subject matter alone (including R-18 and political content) does not.",
             "Defame, insult, or harass real people, groups, or products.",
-            "Reverse engineer, decompile, or disassemble the voicebank's model files, extract or modify their weights, or publish methods for doing so.",
-            "Sell or distribute the voicebank itself on its own, modified or not. Link to the official download page instead.",
-            "Use the portrait drawn by shONe for anything unrelated to the voicebank, or extract or reuse the icon. Both are copyrighted by shONe.",
+            "Extract the weights from the voicebank's model files (.onnx and embeds/) to train, fine-tune, merge or port them into other models, convert the model back into a trainable form, or publish methods for doing so.",
+            "Sell or distribute the voicebank itself on its own, modified, converted or not, or charge for the voicebank alone (for example as a paid voice pack). Distributing it embedded in a work that has functionality or content of its own is fine. To share it, share a link to the official download page instead of the files.",
+            "Use the portrait or icon drawn by shONe for anything unrelated to the voicebank. Both are copyrighted by shONe.",
             "Claim the voicebank as your own work.",
             "Use the voicebank for anything illegal."
           ]
@@ -1249,14 +1251,15 @@
         {
           "title": "Vocoder",
           "items": [
-            "The bundled vocoder Chiaki-Vocoder is licensed under the Apache License 2.0. You may use it commercially, modify it and redistribute it, as long as LICENSE and NOTICE.txt are kept. The reverse-engineering and stand-alone distribution restrictions above do not apply to the vocoder. Works made with the voicebank may be used commercially."
+            "The bundled vocoder Chiaki-Vocoder is licensed under the Apache License 2.0. You may use it commercially, modify it and redistribute it, as long as LICENSE and NOTICE.txt are kept. The restrictions above on weight extraction, modifying model files and stand-alone distribution do not apply to the vocoder. Works made with the voicebank may be used commercially."
           ]
         },
         {
           "title": "Other",
           "items": [
-            "If you violate these terms, your permission to use the voicebank ends, and the creator may ask for works to be taken down or no longer used.",
-            "These terms may be updated; the latest version applies. Works already published are governed by the version in effect when they were published.",
+            "If you violate these terms, the creator may ask you to fix the violation, take works down or stop using the voicebank. If it is not fixed within 30 days of notice, your permission to use the voicebank ends. For impersonation, fraud, defamation, insults or harassment, weight extraction, or illegal use, permission ends immediately.",
+            "These terms may be updated; the latest version applies to new use. Works already published and software versions already released are governed by the version in effect at that time. Later software releases and continuously offered services are governed by the latest version.",
+            "If you need different conditions (such as a written license), contact the creator.",
             "The voicebank is provided as is. The creator is not liable for any damage arising from its use.",
             "If translations differ, the Chinese version prevails."
           ]
@@ -1374,7 +1377,7 @@
         },
         {
           "title": "Embedding in products",
-          "text": "Fine in games and apps, as long as the voicebank can’t be extracted."
+          "text": "Fine in games, apps and editors, distributed with them. If the product is paid, let us know by email."
         },
         {
           "title": "Training models",
@@ -1389,11 +1392,12 @@
           "text": "To share it, link to the official download page."
         },
         {
-          "title": "Where the portrait may be used",
-          "text": "shONe’s portrait may be used for anything related to the voicebank, such as articles introducing it or songs made with Chiaki. Uses unrelated to the voicebank are not allowed."
+          "title": "Where the portrait and icon may be used",
+          "text": "shONe’s portrait and icon may be used for anything related to the voicebank, such as articles introducing it or songs made with Chiaki. Uses unrelated to the voicebank are not allowed."
         }
       ],
       "credit": "When publishing, credit as",
+      "contact": "For special licensing or collaborations, email",
       "readMore": "+ Read the full terms",
       "collapse": "− Collapse"
     },

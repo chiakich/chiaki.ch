@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { useI18n } from 'i18n'
-import { listOf } from './voicebankData'
+import { IMPROVE_EMAIL, listOf } from './voicebankData'
 import { DUSK_TERMS, INK, PAPER, SNOW, TERM_COLORS, TERM_STATUSES } from './chiakiData'
 import { Container, Reveal } from './parts'
 import SectionTitle from './SectionTitle'
@@ -15,6 +15,7 @@ const Heading4 = styled.h4
 const List = styled.ul
 const ListItem = styled.li
 const Button = styled.button
+const Link = styled.a
 
 const FullTerms = () => {
   const { t } = useI18n()
@@ -92,6 +93,10 @@ const ChiakiTerms = () => {
           <HashtagRow />
         </Flex>
         <FullTerms />
+        <Flex mt={6} flexWrap="wrap" alignItems="center" columnGap={4} rowGap="10px" fontSize="15px">
+          <Span>{t('chiakiPage.terms.contact')}</Span>
+          <Link href={`mailto:${IMPROVE_EMAIL}`} fontFamily="mono" fontWeight="bold" textDecoration="underline" textUnderlineOffset="3px">{IMPROVE_EMAIL}</Link>
+        </Flex>
       </Container>
     </Box>
   )
