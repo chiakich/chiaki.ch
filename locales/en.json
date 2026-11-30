@@ -1161,7 +1161,7 @@
     },
     "zip": {
       "title": "Voicebank only",
-      "desc": "The voicebank zip for the official OpenUtau. No need to unzip it. Finnish, Latin and the Learning languages need the Extra Phonemizers.",
+      "desc": "The voicebank zip for the official OpenUtau. No need to unzip it. Finnish, Latin and the Experimental languages need the Extra Phonemizers.",
       "button": "Download Chiaki.zip",
       "mirror": "Past versions",
       "steps": [
@@ -1249,7 +1249,7 @@
         {
           "title": "Vocoder",
           "items": [
-            "The bundled vocoder Chiaki_Vocoder 2026.11 is licensed under the Apache License 2.0. You may use it commercially, modify it and redistribute it, as long as LICENSE and NOTICE.txt are kept. The reverse-engineering and stand-alone distribution restrictions above do not apply to the vocoder. Works made with the voicebank may be used commercially."
+            "The bundled vocoder Chiaki-Vocoder is licensed under the Apache License 2.0. You may use it commercially, modify it and redistribute it, as long as LICENSE and NOTICE.txt are kept. The reverse-engineering and stand-alone distribution restrictions above do not apply to the vocoder. Works made with the voicebank may be used commercially."
           ]
         },
         {
@@ -1299,11 +1299,14 @@
     },
     "sing": {
       "otherEditors": "Use another DiffSinger editor",
-      "pluginDesc": "Built into OpenUtau-Chiaki. Official OpenUtau lacks phonemizers for Finnish, Latin and the Learning languages; copy just the DLLs you need into its Plugins folder.",
+      "pluginDesc": "Built into OpenUtau-Chiaki. Official OpenUtau lacks phonemizers for Finnish, Latin and the Experimental languages; copy just the DLLs you need into its Plugins folder.",
       "heading": "Let me sing\nthe songs you write.",
       "free": "Free / Commercial OK / No sign-up",
       "moreVersions": "More versions",
       "voicebankOnly": "Voicebank only",
+      "downloadLabel": "Download OpenUtau-Chiaki Ver.",
+      "appTitle": "What is OpenUtau-Chiaki?",
+      "appIntro": "OpenUtau-Chiaki is an editor modified from OpenUtau and OpenUtau-Lunai.",
       "support": "Chiaki is my personal project. I spent countless hours recording her training data, and many more training her on GPUs. She is free, including for commercial use.",
       "supportAsk": "Want to do more? You can also support her on Ko-fi.",
       "supportButton": "Go to Ko-fi"
@@ -1311,6 +1314,7 @@
     "spec": {
       "intermediateNote": "Mostly right; may be inaccurate.",
       "learningNote": "Still unfamiliar; may be inaccurate.",
+      "improveAsk": "Help improve the pronunciation",
       "engine": "Engine",
       "editor": "Editor",
       "vocoder": "Vocoder",
@@ -1385,8 +1389,8 @@
           "text": "To share it, link to the official download page."
         },
         {
-          "title": "Other uses of the portrait",
-          "text": "Wiki pages and songs made with Chiaki may use shONe’s portrait; uses unrelated to the voicebank may not."
+          "title": "Where the portrait may be used",
+          "text": "shONe’s portrait may be used for anything related to the voicebank, such as articles introducing it or songs made with Chiaki. Uses unrelated to the voicebank are not allowed."
         }
       ],
       "credit": "When publishing, credit as",
@@ -1438,7 +1442,9 @@
       "spec": "Technical",
       "design": "Outfits",
       "terms": "Terms of use",
-      "song": "Theme song"
+      "song": "Theme song",
+      "vocoder": "Vocoder",
+      "producer": "Producer"
     },
     "profileLabel": {
       "birthday": "Birthday",
@@ -1450,8 +1456,8 @@
     },
     "tier": {
       "native": "Native",
-      "fluent": "Intermediate",
-      "learning": "Learning"
+      "fluent": "Practicing",
+      "learning": "Experimental"
     },
     "languages": {
       "lead": "Chiaki is practicing songs in {total} languages."
@@ -1519,6 +1525,19 @@
       "shareText": "Chiaki, a free AI singing voicebank you can use commercially",
       "shareButton": "Share on X",
       "terms": "Add the hashtag too, so more people can find your work"
+    },
+    "vocoder": {
+      "body": [
+        "The vocoder is the last step of singing synthesis. DiffSinger predicts the sound's spectrum (a mel-spectrogram), and the vocoder turns it into the waveform you actually hear. It decides the final sound quality.",
+        "Yet the DiffSinger community has almost no fully open-source vocoders, and nearly all of them forbid commercial use. That keeps a lot of great work from ever happening, like a game running on the DiffSinger engine.",
+        "So alongside the voicebank, I put everything into building Chiaki-Vocoder, under the Apache License 2.0. Anyone can use it freely, fine-tune from it, or even build and release a better vocoder on top of it."
+      ]
+    },
+    "about": {
+      "greeting": "Hi!",
+      "body": "I’m Chiaki Suzukaze, the designer, voice provider, software engineer and machine learning engineer behind Chiaki. I love drawing, coding and making cool things!",
+      "x": "Follow me on X",
+      "more": "About Me"
     }
   }
 }

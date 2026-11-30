@@ -1167,7 +1167,7 @@
     },
     "zip": {
       "title": "聲庫單獨下載",
-      "desc": "給官方 OpenUtau 使用的聲庫 zip，下載後不需解壓縮。芬蘭文、拉丁文和 Learning 語言要另外安裝 Extra Phonemizers。",
+      "desc": "給官方 OpenUtau 使用的聲庫 zip，下載後不需解壓縮。芬蘭文、拉丁文和實驗性語言要另外安裝 Extra Phonemizers。",
       "button": "下載 Chiaki.zip",
       "mirror": "歷史版本",
       "steps": [
@@ -1255,7 +1255,7 @@
         {
           "title": "聲碼器",
           "items": [
-            "內附的聲碼器 Chiaki_Vocoder 2026.11 採用 Apache License 2.0。聲碼器可以商用、修改與再散布，只要保留 LICENSE 與 NOTICE.txt；上面禁止逆向工程與單獨散布的條款不適用於聲碼器。用本聲庫做出的作品可以商用。"
+            "內附的聲碼器 Chiaki-Vocoder 採用 Apache License 2.0。聲碼器可以商用、修改與再散布，只要保留 LICENSE 與 NOTICE.txt；上面禁止逆向工程與單獨散布的條款不適用於聲碼器。用本聲庫做出的作品可以商用。"
           ]
         },
         {
@@ -1305,11 +1305,14 @@
     },
     "sing": {
       "otherEditors": "使用其他 DiffSinger 編輯器",
-      "pluginDesc": "OpenUtau-Chiaki 已經內建這些音素器，不用另外安裝。官方 OpenUtau 沒有內建芬蘭文、拉丁文和 Learning 語言的音素器；zip 裡每個語言一個 DLL，挑需要的放進 Plugins 資料夾就好。",
+      "pluginDesc": "OpenUtau-Chiaki 已經內建這些音素器，不用另外安裝。官方 OpenUtau 沒有內建芬蘭文、拉丁文和實驗性語言的音素器；zip 裡每個語言一個 DLL，挑需要的放進 Plugins 資料夾就好。",
       "heading": "請讓我來唱，\n您寫的歌。",
       "free": "免費 / 可商用 / 不需申請",
       "moreVersions": "更多版本",
-      "voicebankOnly": "只下載聲庫",
+      "voicebankOnly": "單獨下載聲庫",
+      "downloadLabel": "下載 OpenUtau-Chiaki Ver.",
+      "appTitle": "OpenUtau-Chiaki 是什麼？",
+      "appIntro": "OpenUtau-Chiaki 是基於 OpenUtau 與 OpenUtau-Lunai 版修改的編輯器。",
       "support": "千亞紀是我的個人專案，錄了無數小時的訓練資料以及數小時的 GPU 訓練。她免費，也可以商用。",
       "supportAsk": "想再多支持一點的話，也可以到 Ko-fi 贊助。",
       "supportButton": "前往 Ko-fi"
@@ -1317,6 +1320,7 @@
     "spec": {
       "intermediateNote": "大致會發音，但可能不正確。",
       "learningNote": "不太熟悉，發音可能不正確。",
+      "improveAsk": "協助改善發音",
       "engine": "引擎",
       "editor": "編輯器",
       "vocoder": "聲碼器",
@@ -1391,8 +1395,8 @@
           "text": "想分享的話，請附上官方下載頁的連結。"
         },
         {
-          "title": "立繪的其他用途",
-          "text": "wiki、用本聲庫做的曲子都能用 shONe 的立繪，與本聲庫無關的用途不行。"
+          "title": "立繪的使用範圍",
+          "text": "shONe 的立繪授權用於所有與本聲庫相關的用途，例如介紹文章、用本聲庫製作的曲子；與本聲庫無關的用途則禁止。"
         }
       ],
       "credit": "發表作品時請標示",
@@ -1444,7 +1448,9 @@
       "spec": "規格",
       "design": "衣裝",
       "terms": "使用規約",
-      "song": "主題曲"
+      "song": "主題曲",
+      "vocoder": "聲碼器",
+      "producer": "製作人"
     },
     "profileLabel": {
       "birthday": "生日",
@@ -1456,8 +1462,8 @@
     },
     "tier": {
       "native": "母語",
-      "fluent": "中級",
-      "learning": "學習中"
+      "fluent": "練習中",
+      "learning": "實驗性"
     },
     "languages": {
       "lead": "千亞紀正在練習 {total} 種語言的歌。"
@@ -1525,6 +1531,19 @@
       "shareText": "免費、可商用的 AI 歌聲聲庫「千亞紀」",
       "shareButton": "分享到 X",
       "terms": "也歡迎加上 hashtag，讓更多人找到你的作品"
+    },
+    "vocoder": {
+      "body": [
+        "Vocoder（聲碼器）是歌聲合成的最後一步：DiffSinger 先算出聲音的頻譜（mel），再由 Vocoder 把它還原成你實際聽到的聲音波形。它直接決定了最後的音質。",
+        "但 DiffSinger 社群幾乎沒有完全開源的 Vocoder，而且它們幾乎都是不可商業使用的，這使得很多偉大的作品無法被實現，比如一個搭載 DiffSinger 引擎的遊戲。",
+        "因此除了聲庫，我也傾盡全力打造了 Chiaki-Vocoder，以 Apache License 2.0 釋出，這意味著所有人都可以自由的使用它，以它作為起點微調，甚至是基於它推出更好版本的聲碼器。"
+      ]
+    },
+    "about": {
+      "greeting": "Hi！",
+      "body": "我是涼風千秋，千亞紀背後的設計師、聲音提供者、軟體工程師、機器學習工程師。我喜歡畫畫、寫程式，跟做很酷的東西！",
+      "x": "Follow me on X",
+      "more": "About Me"
     }
   }
 }

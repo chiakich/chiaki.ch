@@ -1155,7 +1155,7 @@
     },
     "zip": {
       "title": "音源のみダウンロード",
-      "desc": "公式 OpenUtau 用の音源 zip です。解凍せずにそのままインストールできます。フィンランド語・ラテン語・Learning の言語には Extra Phonemizers が別途必要です。",
+      "desc": "公式 OpenUtau 用の音源 zip です。解凍せずにそのままインストールできます。フィンランド語・ラテン語・実験段階の言語には Extra Phonemizers が別途必要です。",
       "button": "Chiaki.zip をダウンロード",
       "mirror": "過去のバージョン",
       "steps": [
@@ -1243,7 +1243,7 @@
         {
           "title": "ボコーダー",
           "items": [
-            "同梱のボコーダー Chiaki_Vocoder 2026.11 は Apache License 2.0 です。LICENSE と NOTICE.txt を残す限り、ボコーダーの商用利用・改変・再配布ができます。上記のリバースエンジニアリングおよび単体配布の禁止はボコーダーには適用されません。本音源で制作した作品は商用利用できます。"
+            "同梱のボコーダー Chiaki-Vocoder は Apache License 2.0 です。LICENSE と NOTICE.txt を残す限り、ボコーダーの商用利用・改変・再配布ができます。上記のリバースエンジニアリングおよび単体配布の禁止はボコーダーには適用されません。本音源で制作した作品は商用利用できます。"
           ]
         },
         {
@@ -1293,11 +1293,14 @@
     },
     "sing": {
       "otherEditors": "ほかの DiffSinger エディターで使う",
-      "pluginDesc": "OpenUtau-Chiaki には内蔵済みです。公式 OpenUtau にはフィンランド語・ラテン語・学習中の言語の音素器がないため、必要な言語の DLL だけを Plugins フォルダに入れてください。",
+      "pluginDesc": "OpenUtau-Chiaki には内蔵済みです。公式 OpenUtau にはフィンランド語・ラテン語・実験段階の言語の音素器がないため、必要な言語の DLL だけを Plugins フォルダに入れてください。",
       "heading": "あなたの歌を、\nわたくしに歌わせてください。",
       "free": "無料 / 商用可 / 申請不要",
       "moreVersions": "ほかのバージョン",
       "voicebankOnly": "音源のみ",
+      "downloadLabel": "OpenUtau-Chiaki Ver. をダウンロード",
+      "appTitle": "OpenUtau-Chiaki とは？",
+      "appIntro": "OpenUtau-Chiaki は、OpenUtau と OpenUtau-Lunai 版をもとに改造したエディターです。",
       "support": "千亜紀はわたしの個人プロジェクトです。数えきれない時間をかけて学習データを録音し、GPU でも何時間もかけて学習させました。無料で、商用利用もできます。",
       "supportAsk": "もっと応援したい方は、Ko-fi からも支援できます。",
       "supportButton": "Ko-fi へ"
@@ -1305,6 +1308,7 @@
     "spec": {
       "intermediateNote": "おおむね発音できますが、不正確なことも。",
       "learningNote": "まだ不慣れで、発音が不正確なことも。",
+      "improveAsk": "発音の改善にご協力ください",
       "engine": "エンジン",
       "editor": "エディター",
       "vocoder": "ボコーダー",
@@ -1379,8 +1383,8 @@
           "text": "共有するときは、公式ダウンロードページのリンクを。"
         },
         {
-          "title": "立ち絵のほかの用途",
-          "text": "Wiki や本音源で作った曲には shONe 氏の立ち絵を使えますが、本音源と関係のない用途には使えません。"
+          "title": "立ち絵の使用範囲",
+          "text": "shONe 氏の立ち絵は、紹介記事や本音源で作った曲など、本音源に関係するあらゆる用途に使えます。本音源と関係のない用途には使えません。"
         }
       ],
       "credit": "作品公開時のクレジット表記",
@@ -1432,7 +1436,9 @@
       "spec": "スペック",
       "design": "衣装",
       "terms": "利用規約",
-      "song": "テーマソング"
+      "song": "テーマソング",
+      "vocoder": "ボコーダー",
+      "producer": "プロデューサー"
     },
     "profileLabel": {
       "birthday": "誕生日",
@@ -1444,8 +1450,8 @@
     },
     "tier": {
       "native": "ネイティブ",
-      "fluent": "中級",
-      "learning": "学習中"
+      "fluent": "練習中",
+      "learning": "実験段階"
     },
     "languages": {
       "lead": "千亜紀は {total} の言語の歌を練習中です。"
@@ -1468,6 +1474,19 @@
       "shareText": "無料・商用利用OKの AI 歌声ライブラリ「千亜紀」",
       "shareButton": "X でシェア",
       "terms": "ハッシュタグも付けてもらえると、作品が見つけてもらいやすくなります"
+    },
+    "vocoder": {
+      "body": [
+        "Vocoder（ボコーダー）は歌声合成の最後のステップです。DiffSinger が音のスペクトル（mel）を計算し、Vocoder がそれを実際に聴こえる音声波形に変換します。最終的な音質は Vocoder で決まります。",
+        "ところが DiffSinger コミュニティには、完全にオープンソースな Vocoder がほとんどありません。しかもその多くは商用利用ができず、DiffSinger エンジンを搭載したゲームのような、たくさんの素晴らしい作品が実現できずにいます。",
+        "だから音源だけでなく、全力を注いで Chiaki-Vocoder を作りました。ライセンスは Apache License 2.0。誰でも自由に使えて、それを出発点にファインチューニングしたり、さらに良いボコーダーを作って公開したりすることもできます。"
+      ]
+    },
+    "about": {
+      "greeting": "Hi！",
+      "body": "涼風千秋です。千亜紀の中の人で、デザイナー、声の提供者、ソフトウェアエンジニア、機械学習エンジニアをしています。絵を描くこと、プログラミング、そしてかっこいいものを作るのが好きです！",
+      "x": "Follow me on X",
+      "more": "About Me"
     }
   }
 }

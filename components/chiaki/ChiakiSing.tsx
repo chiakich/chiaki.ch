@@ -61,7 +61,8 @@ const ChiakiSing = () => {
               <Span>SING WITH ME</Span>
             </Flex>
             <Heading fontWeight="black" fontSize={{ base: '2.125rem', md: 'clamp(2.125rem, 4.6vw, 4rem)' }} lineHeight="1.4" letterSpacing={{ base: '.06em', _en: '0' }} whiteSpace="pre-line">{t('chiakiPage.sing.heading')}</Heading>
-            <Flex flexDirection={{ base: 'column', md: 'row' }} flexWrap="wrap" gap={{ base: 3, md: '14px 16px' }} mt={4} style={{ fontFamily: JOST }}>
+            <Text mt={4} mb={-3} fontFamily="mono" fontSize="xs" letterSpacing={{ base: '.18em', _en: '.04em' }}>{t('chiakiPage.sing.downloadLabel')}</Text>
+            <Flex flexDirection={{ base: 'column', md: 'row' }} flexWrap="wrap" gap={{ base: 3, md: '14px 16px' }} style={{ fontFamily: JOST }}>
               <Pill href={DOWNLOADS.appMac} dot={LIGHT_DOT} track={['voicebank-download', { file: 'app-mac' }]} icon={<DownArrow />}>macOS (Apple Silicon)</Pill>
               <Pill href={DOWNLOADS.appWindows} dot={LIGHT_DOT} track={['voicebank-download', { file: 'app-windows' }]} icon={<DownArrow />}>Windows</Pill>
             </Flex>
@@ -73,8 +74,8 @@ const ChiakiSing = () => {
           </Reveal>
 
           <Reveal flex="1 1 420px" minW="0" delay={0.15}>
-            <Text fontWeight="medium" fontSize="22px" letterSpacing=".02em" style={{ fontFamily: JOST }}>OpenUtau-Chiaki</Text>
-            <Text mt={1} mb={7} fontSize="17px" lineHeight="2">{t('voicebankPage.app.desc')}</Text>
+            <Text fontWeight="medium" fontSize="22px" letterSpacing=".02em" style={{ fontFamily: JOST }}>{t('chiakiPage.sing.appTitle')}</Text>
+            <Text mt={1} mb={7} fontSize="17px" lineHeight="2">{t('chiakiPage.sing.appIntro')}{locale === 'en' ? ' ' : ''}{t('voicebankPage.app.desc')}</Text>
             <Steps large steps={listOf(t, 'voicebankPage.app.steps')} />
           </Reveal>
         </Flex>

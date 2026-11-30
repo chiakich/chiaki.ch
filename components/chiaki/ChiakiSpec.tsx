@@ -45,7 +45,7 @@ const ChiakiSpec = () => {
             <Row index={0} label={t('chiakiPage.spec.engine')}><Value>DiffSinger</Value></Row>
             <Row index={1} label={t('chiakiPage.spec.editor')}><Value>OpenUtau</Value></Row>
             <Row index={2} label={t('chiakiPage.spec.vocoder')}>
-              <Value>Chiaki_Vocoder</Value>
+              <Value>Chiaki-Vocoder</Value>
               <Span display="block" mt={1} fontFamily="mono" fontSize="13px" style={{ color: STEEL }}>NSF-HiFiGAN · 44.1 kHz · hop 512</Span>
             </Row>
             <Row index={3} label={t('chiakiPage.spec.renderSteps')}>

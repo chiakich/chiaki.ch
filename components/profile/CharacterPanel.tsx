@@ -30,8 +30,8 @@ const PORTRAIT_MASK = `url(${PORTRAIT_ART})`
 //
 // Stock 600 lines upscaled ~3x on a 2x display, which is what blurred the line
 // art. Sample-denominated terms are doubled so the colour smear keeps its size.
-const PORTRAIT_LINES = 1080
-const PORTRAIT_TAPE: NtscParams = {
+export const PORTRAIT_LINES = 1080
+export const PORTRAIT_TAPE: NtscParams = {
   ...NTSC_SPRITE,
   horizontalScale: 2,
   chromaTapStride: 4,

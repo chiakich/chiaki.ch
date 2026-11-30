@@ -48,6 +48,7 @@ const ChiakiLanguages = () => {
                 <Heading3 fontWeight="black" fontSize="28px" letterSpacing={{ base: '.14em', _en: '.01em' }} lineHeight="1.3">{t(`chiakiPage.tier.${tier}`)}</Heading3>
                 <Text mt={1} fontFamily="mono" fontSize="11px" letterSpacing=".2em" style={{ color: STEEL }}>{locale === 'en' ? `${count} LANGUAGES` : `${en} — ${count}`}</Text>
                 {!native && <Text mt={3} fontSize="sm" lineHeight="1.8" style={{ color: STEEL }}>{t(`chiakiPage.spec.${tier === 'fluent' ? 'intermediateNote' : 'learningNote'}`)}</Text>}
+                {tier === 'learning' && <Text mt={3} fontSize="sm" fontWeight="bold">{t('chiakiPage.spec.improveAsk')}</Text>}
                 {tier === 'learning' && (
                   <Link href={`mailto:${IMPROVE_EMAIL}`} display="inline-flex" alignItems="center" gap={2} minH="44px" fontFamily="mono" fontSize="sm" fontWeight="bold" style={{ color: ORANGE_TEXT }}>
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 6h18v12H3zM3 7l9 7 9-7" /></svg>

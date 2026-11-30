@@ -15,6 +15,8 @@ import ChiakiSpec from './ChiakiSpec'
 import ChiakiDesign from './ChiakiDesign'
 import ChiakiTerms from './ChiakiTerms'
 import ChiakiSong from './ChiakiSong'
+import ChiakiVocoder from './ChiakiVocoder'
+import ChiakiAbout from './ChiakiAbout'
 
 const Text = styled.p
 const Span = styled.span
@@ -50,7 +52,7 @@ const CREDITS: [string, string][] = [
   ['VOICE', 'Chiaki'],
   ['ILLUSTRATION', 'shONe'],
   ['EDITOR', 'OpenUtau-Chiaki — based on OpenUtau'],
-  ['VOCODER', 'Chiaki_Vocoder — Chiaki.C (Apache-2.0)'],
+  ['VOCODER', 'Chiaki-Vocoder — Chiaki.C (Apache-2.0)'],
   ['ENGINE', 'DiffSinger — Team OpenVPI'],
 ]
 
@@ -122,6 +124,8 @@ const ChiakiPage = () => {
       <ChiakiDesign />
       <ChiakiTerms />
       <ChiakiSong />
+      <ChiakiVocoder />
+      <ChiakiAbout />
       <Footer />
     </Box>
   )

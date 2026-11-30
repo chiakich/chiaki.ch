@@ -58,8 +58,8 @@ export const NATIVE_ORDER = ['JA', 'EN', 'ZH']
 
 export const TIERS: { tier: Tier; en: string; level: number }[] = [
   { tier: 'native', en: 'NATIVE', level: 3 },
-  { tier: 'fluent', en: 'INTERMEDIATE', level: 2 },
-  { tier: 'learning', en: 'LEARNING', level: 1 },
+  { tier: 'fluent', en: 'PRACTICING', level: 2 },
+  { tier: 'learning', en: 'EXPERIMENTAL', level: 1 },
 ]
 
 export const langsOf = (tier: Tier) =>
