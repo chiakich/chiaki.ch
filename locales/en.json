@@ -1527,16 +1527,17 @@
       "terms": "Add the hashtag too, so more people can find your work"
     },
     "vocoder": {
+      "title": "What is a vocoder?",
       "body": [
         "The vocoder is the last step of singing synthesis. DiffSinger predicts the sound's spectrum (a mel-spectrogram), and the vocoder turns it into the waveform you actually hear. It decides the final sound quality.",
-        "Yet the DiffSinger community has almost no fully open-source vocoders, and nearly all of them forbid commercial use. That keeps a lot of great work from ever happening, like a game running on the DiffSinger engine.",
-        "So alongside the voicebank, I put everything into building Chiaki-Vocoder, under the Apache License 2.0. Anyone can use it freely, fine-tune from it, or even build and release a better vocoder on top of it.",
+        "Some vocoders in the DiffSinger community are free to use, yet nearly all of them forbid commercial use and embedding. That keeps a lot of great work from ever happening, like a game or app running on the DiffSinger engine.",
+        "So alongside the voicebank, I poured a lot of work into building Chiaki-Vocoder, released under the Apache License 2.0. Anyone can use it freely, fine-tune from it, or even build and release a better vocoder on top of it.",
         "Chiaki-Vocoder is the vocoder bundled with the Chiaki voicebank. So from songs and videos to commercial work and games, you can use Chiaki almost anywhere."
       ]
     },
     "about": {
-      "greeting": "Hi!",
-      "body": "I’m Chiaki Suzukaze, the designer, voice provider, software engineer and machine learning engineer behind Chiaki. I love drawing, coding and making cool things!",
+      "name": "Chiaki Suzukaze",
+      "body": "Hi! I’m Chiaki Suzukaze, the designer, voice provider, software engineer and machine learning engineer behind Chiaki. I love drawing, coding and making cool things!",
       "x": "Follow me on X",
       "more": "About Me"
     }

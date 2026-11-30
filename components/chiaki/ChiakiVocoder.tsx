@@ -38,6 +38,7 @@ const ChiakiVocoder = () => {
 
         <Grid gridTemplateColumns={{ base: '1fr', lg: 'minmax(0, 4fr) minmax(0, 6fr)' }} columnGap={16} rowGap={10} alignItems="center">
           <Reveal position="relative" zIndex={1} gridColumn={{ lg: 2 }} gridRow={{ lg: 1 }} display="flex" flexDirection="column" gap={6}>
+            <Text as="h3" fontSize={{ base: '18px', md: '21px' }} fontWeight="bold" mb={-2}>{t('chiakiPage.vocoder.title')}</Text>
             {listOf(t, 'chiakiPage.vocoder.body').map((paragraph) => (
               <Text key={paragraph} fontSize={{ base: '15px', md: '17px' }} lineHeight="2">{paragraph}</Text>
             ))}
