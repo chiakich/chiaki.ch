@@ -9,7 +9,7 @@ const src = (code: string, step: number) => (step === PREVIEW_DEFAULT[code] ? `$
 
 type Voice = { sources: AudioBufferSourceNode[]; gains: GainNode[] }
 
-// Every step of one parameter loops in sync; the fader only crossfades between neighbours, so a drag sounds continuous
+// Every step of one parameter plays in sync; the fader only crossfades between neighbours, so a drag sounds continuous
 export const useParamPreview = () => {
   const ctxRef = useRef<AudioContext | null>(null)
   const buffers = useRef(new Map<string, Promise<AudioBuffer>>())
@@ -17,6 +17,7 @@ export const useParamPreview = () => {
   const request = useRef(0)
   // Latest fader value, so a drag made while the clips load still lands
   const target = useRef(0)
+  const current = useRef<string | null>(null)
   const [playing, setPlaying] = useState<string | null>(null)
   const [loading, setLoading] = useState<string | null>(null)
 
@@ -42,12 +43,13 @@ export const useParamPreview = () => {
   const stop = useCallback(() => {
     request.current++
     const ctx = ctxRef.current
-    // A short fade on release, so letting go never clicks
+    // A short fade, so cutting the phrase off never clicks
     if (voice.current && ctx) {
       voice.current.gains.forEach((gain) => gain.gain.setTargetAtTime(0, ctx.currentTime, 0.04))
       voice.current.sources.forEach((source) => source.stop(ctx.currentTime + 0.25))
     }
     voice.current = null
+    current.current = null
     setPlaying(null)
     setLoading(null)
   }, [])
@@ -55,6 +57,7 @@ export const useParamPreview = () => {
   const play = useCallback(async (code: string, position: number) => {
     const id = ++request.current
     target.current = position
+    current.current = code
     voice.current?.sources.forEach((source) => source.stop())
     voice.current = null
     const ctx = (ctxRef.current ??= new AudioContext())
@@ -78,14 +81,26 @@ export const useParamPreview = () => {
     const sources = decoded.map((buffer, step) => {
       const source = ctx.createBufferSource()
       source.buffer = buffer
-      source.loop = true
       source.connect(gains[step])
       source.start(at)
       return source
     })
-    voice.current = { sources, gains }
+    const playback = { sources, gains }
+    sources[0].onended = () => {
+      if (voice.current !== playback) return
+      voice.current = null
+      current.current = null
+      setPlaying(null)
+    }
+    voice.current = playback
     applyGains(gains, target.current, ctx)
   }, [])
+
+  // Pressing a fader starts its phrase, unless that phrase is already singing
+  const hold = useCallback((code: string, position: number) => {
+    if (current.current === code) return
+    play(code, position)
+  }, [play])
 
   const move = useCallback((position: number) => {
     target.current = position
@@ -97,5 +112,5 @@ export const useParamPreview = () => {
     ctxRef.current?.close()
   }, [])
 
-  return { playing, loading, play, stop, move }
+  return { playing, loading, hold, stop, move }
 }

@@ -1318,7 +1318,9 @@
       "rangeRecommended": "推奨",
       "rangeUsable": "使用可能",
       "renderSteps": "推奨ステップ数",
-      "previewHint": "フェーダーを押さえたまま動かすと、違いをその場で聴けます",
+      "previewHint": "フェーダーを動かすと、違いをその場で聴けます",
+      "previewMute": "ミュート",
+      "previewUnmute": "ミュート解除",
       "params": "パラメーター"
     },
     "params": {

@@ -58,12 +58,12 @@ const RangeValue = ({ label, range }: { label: string; range: number[] }) => (
   </Span>
 )
 
-type FaderProps = { label: string; value: number; active: boolean; loading: boolean; onChange: (value: number) => void; onHold: () => void; onRelease: () => void }
+type FaderProps = { label: string; value: number; active: boolean; loading: boolean; onChange: (value: number) => void; onHold: () => void }
 
 const HOLD_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'])
 
-// Sings only while held; a transparent range input on top does the dragging
-const Fader = ({ label, value, active, loading, onChange, onHold, onRelease }: FaderProps) => (
+// Touching it sings the whole phrase; a transparent range input on top does the dragging
+const Fader = ({ label, value, active, loading, onChange, onHold }: FaderProps) => (
   <Span flex="1 1 0" position="relative" height="28px">
     <Span aria-hidden position="absolute" left="0" right="0" top="8px" height="12px" backgroundImage="repeating-linear-gradient(90deg, rgba(22,28,38,.5) 0 1px, transparent 1px 10%)" borderRight="1px solid rgba(22,28,38,.5)" />
     <Span aria-hidden position="absolute" left="0" right="0" top="13.5px" height="1px" style={{ backgroundColor: INK }} />
@@ -92,18 +92,10 @@ const Fader = ({ label, value, active, loading, onChange, onHold, onRelease }: F
       step={0.01}
       value={value}
       onChange={(event) => onChange(Number(event.target.value))}
-      onPointerDown={() => {
-        onHold()
-        window.addEventListener('pointerup', onRelease, { once: true })
-        window.addEventListener('pointercancel', onRelease, { once: true })
-      }}
+      onPointerDown={onHold}
       onKeyDown={(event) => {
-        if (HOLD_KEYS.has(event.key) && !event.repeat) onHold()
+        if (HOLD_KEYS.has(event.key)) onHold()
       }}
-      onKeyUp={(event) => {
-        if (HOLD_KEYS.has(event.key)) onRelease()
-      }}
-      onBlur={onRelease}
       position="absolute"
       left="-7px"
       right="-7px"
@@ -118,10 +110,44 @@ const Fader = ({ label, value, active, loading, onChange, onHold, onRelease }: F
   </Span>
 )
 
+const MuteButton = ({ muted, label, onClick }: { muted: boolean; label: string; onClick: () => void }) => (
+  <styled.button
+    type="button"
+    aria-label={label}
+    aria-pressed={muted}
+    title={label}
+    onClick={onClick}
+    flexShrink={0}
+    display="grid"
+    placeItems="center"
+    width="34px"
+    height="34px"
+    mr="-6px"
+    borderRadius="50%"
+    cursor="pointer"
+    transition="background-color .2s"
+    _hover={{ backgroundColor: 'rgba(22,28,38,.08)' }}
+    style={{ color: muted ? STEEL : INK }}
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />
+      {muted ? (
+        <path d="M16 9.5l5 5M21 9.5l-5 5" />
+      ) : (
+        <>
+          <path d="M15.5 9a4.2 4.2 0 0 1 0 6" />
+          <path d="M18.3 6.5a8 8 0 0 1 0 11" />
+        </>
+      )}
+    </svg>
+  </styled.button>
+)
+
 const ChiakiSpec = () => {
   const { t } = useI18n()
-  const { playing, loading, play, stop, move } = useParamPreview()
+  const { playing, loading, hold, stop, move } = useParamPreview()
   const [positions, setPositions] = useState(PREVIEW_DEFAULT)
+  const [muted, setMuted] = useState(false)
   const section = useRef<HTMLDivElement>(null)
 
   // Nobody should hear a loop from a section they've scrolled past
@@ -172,9 +198,19 @@ const ChiakiSpec = () => {
           </Reveal>
 
           <Reveal flex="1.3 1 520px" minW="0" delay={0.15}>
-            <Flex mb="14px" flexWrap="wrap" alignItems="baseline" columnGap={4} rowGap={1}>
-              <Text fontSize="sm" fontWeight="bold" letterSpacing={{ base: '.08em', _en: '.01em' }} style={{ color: STEEL }}>{t('chiakiPage.spec.params')}</Text>
-              <Text fontSize="xs" style={{ color: STEEL }}>{t('chiakiPage.spec.previewHint')}</Text>
+            <Flex mb="14px" alignItems="center" justifyContent="space-between" gap={4}>
+              <Flex flexWrap="wrap" alignItems="baseline" columnGap={4} rowGap={1}>
+                <Text fontSize="sm" fontWeight="bold" letterSpacing={{ base: '.08em', _en: '.01em' }} style={{ color: STEEL }}>{t('chiakiPage.spec.params')}</Text>
+                <Text fontSize="xs" style={{ color: STEEL }}>{t('chiakiPage.spec.previewHint')}</Text>
+              </Flex>
+              <MuteButton
+                muted={muted}
+                label={t(muted ? 'chiakiPage.spec.previewUnmute' : 'chiakiPage.spec.previewMute')}
+                onClick={() => {
+                  if (!muted) stop()
+                  setMuted(!muted)
+                }}
+              />
             </Flex>
             {PARAMS.map((code, index) => (
               <Flex key={code} flexWrap="wrap" alignItems="center" columnGap={6} rowGap="6px" py="17px" style={border(index, PARAMS.length - 1)}>
@@ -192,8 +228,7 @@ const ChiakiSpec = () => {
                       active={playing === code}
                       loading={loading === code}
                       onChange={(value) => drag(code, value)}
-                      onHold={() => play(code, positions[code])}
-                      onRelease={stop}
+                      onHold={() => muted || hold(code, positions[code])}
                     />
                     <Span flex={{ base: '0 0 4.5em', md: '0 0 5.5em', _en: '0 0 5.5em' }}>{t(`chiakiPage.params.${code}.high`)}</Span>
                   </Flex>

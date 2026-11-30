@@ -1324,7 +1324,9 @@
       "rangeRecommended": "Best",
       "rangeUsable": "Usable",
       "renderSteps": "Render steps",
-      "previewHint": "Hold and drag a fader to hear the difference",
+      "previewHint": "Drag a fader to hear the difference",
+      "previewMute": "Mute",
+      "previewUnmute": "Unmute",
       "params": "Parameters"
     },
     "params": {

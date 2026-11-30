@@ -1330,7 +1330,9 @@
       "rangeRecommended": "推薦",
       "rangeUsable": "可用",
       "renderSteps": "建議渲染步數",
-      "previewHint": "按住推桿拖動，即時試聽差異",
+      "previewHint": "拖動推桿，即時試聽差異",
+      "previewMute": "靜音",
+      "previewUnmute": "取消靜音",
       "params": "可調參數"
     },
     "params": {
