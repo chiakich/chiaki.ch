@@ -1469,7 +1469,8 @@
       "learning": "Experimental"
     },
     "languages": {
-      "lead": "Chiaki is practicing songs in {total} languages."
+      "lead": "Chiaki is practicing songs in {total} languages.",
+      "recordingNote": "All phonemes in every language were recorded by me, so some may sound unclear, carry my accent, or even be mispronounced. If you'd like to help me correct the accent or share a corpus with us, please contact {email}. My native languages are Japanese, English and Chinese (with a Taiwanese accent), so if your project needs help with pronunciation, feel free to reach out to us too!"
     },
     "song": {
       "desc": "Watashi-uta means both “a song handed on” and “a song of my own.”",

@@ -24,6 +24,7 @@ const Level = ({ tier, level }: { tier: Tier; level: number }) => (
 const ChiakiLanguages = () => {
   const { t, locale } = useI18n()
   const [before, after] = t('chiakiPage.languages.lead').split('{total}')
+  const [noteBefore, noteAfter] = t('chiakiPage.languages.recordingNote').split('{email}')
   return (
     <Box as="section" id="languages" scrollMarginTop="72px">
       <Container py={{ base: 20, md: '130px' }} pb={{ md: '140px' }}>
@@ -88,6 +89,12 @@ const ChiakiLanguages = () => {
             </Reveal>
           )
         })}
+
+        <Reveal>
+          <Text mt={8} maxW="820px" fontSize="sm" lineHeight="2" style={{ color: STEEL }}>
+            {noteBefore}<Link href={`mailto:${IMPROVE_EMAIL}`} fontFamily="mono" fontWeight="bold" textDecoration="underline" textUnderlineOffset="3px" style={{ color: ORANGE_TEXT }}>{IMPROVE_EMAIL}</Link>{noteAfter}
+          </Text>
+        </Reveal>
       </Container>
     </Box>
   )
