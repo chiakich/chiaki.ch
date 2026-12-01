@@ -1,10 +1,11 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Box, Flex, styled } from 'styled-system/jsx'
 import { useI18n } from 'i18n'
 import { RENDER_STEPS } from './voicebankData'
 import { INK, JOST, LINE, ORANGE, ORANGE_TEXT, PAPER, PARAMS, STEEL, TITLE_ORANGE } from './chiakiData'
 import { Container, Reveal } from './parts'
 import SectionTitle from './SectionTitle'
+import { useNotePreview } from './useNotePreview'
 import { PREVIEW_DEFAULT, PREVIEW_STEPS, useParamPreview } from './useParamPreview'
 
 const Text = styled.p
@@ -23,38 +24,64 @@ const Value = ({ children }: { children: ReactNode }) => (
   <Span display="block" fontWeight="medium" fontSize="28px" lineHeight="1.3" style={{ fontFamily: JOST }}>{children}</Span>
 )
 
-const RANGE = { usable: [55, 78], recommended: [58, 78] }
-const KEYBOARD = [52, 81]
+const RANGE = { usable: [44, 80], recommended: [48, 79] }
+const KEYBOARD = [43, 81]
 const BLACK = new Set([1, 3, 6, 8, 10])
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
 const noteName = (midi: number) => `${NOTE_NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`
 const within = (midi: number, [low, high]: number[]) => midi >= low && midi <= high
+const INK_ORANGE = '#9c5420'
 // Black keys take a darker shade so they still read as keys inside the lit range
-const keyColor = (midi: number, black: boolean) => {
+const keyColor = (midi: number, black: boolean, active: boolean) => {
+  if (active) return INK_ORANGE
   if (within(midi, RANGE.recommended)) return black ? TITLE_ORANGE : ORANGE
   if (within(midi, RANGE.usable)) return black ? '#d39a6a' : '#f5c8a1'
   return black ? INK : PAPER
 }
 
-const Keyboard = () => {
+type KeyProps = { midi: number; black: boolean; active: boolean; onPlay: (midi: number) => void; style: CSSProperties }
+
+const Key = ({ midi, black, active, onPlay, style }: KeyProps) => {
+  if (!within(midi, RANGE.usable)) return <Box style={style} />
+  return (
+    <styled.button
+      type="button"
+      aria-label={noteName(midi)}
+      title={noteName(midi)}
+      cursor="pointer"
+      p="0"
+      transition="background-color .12s"
+      onPointerDown={(event) => {
+        // Touch captures the pointer by default; release it so sliding across keys keeps playing
+        event.currentTarget.releasePointerCapture(event.pointerId)
+        onPlay(midi)
+      }}
+      onPointerEnter={(event) => event.buttons & 1 && onPlay(midi)}
+      onKeyDown={(event) => (event.key === 'Enter' || event.key === ' ') && (event.preventDefault(), onPlay(midi))}
+      style={{ ...style, backgroundColor: keyColor(midi, black, active) }}
+    />
+  )
+}
+
+const Keyboard = ({ active, onPlay }: { active: number | null; onPlay: (midi: number) => void }) => {
   const whites: number[] = []
   for (let midi = KEYBOARD[0]; midi <= KEYBOARD[1]; midi++) if (!BLACK.has(midi % 12)) whites.push(midi)
   const width = 100 / whites.length
   return (
-    <Box aria-hidden position="relative" height="40px" mt={3} maxW="420px" display="flex" style={{ border: `1px solid ${INK}` }}>
+    <Box position="relative" height="48px" mt={3} maxW="460px" display="flex" touchAction="pan-y" userSelect="none" style={{ border: `1px solid ${INK}` }}>
       {whites.map((midi, index) => (
-        <Box key={midi} flex="1" style={{ borderLeft: index ? `1px solid ${LINE}` : undefined, backgroundColor: keyColor(midi, false) }} />
+        <Key key={midi} midi={midi} black={false} active={active === midi} onPlay={onPlay} style={{ flex: 1, borderLeft: index ? `1px solid ${LINE}` : undefined, backgroundColor: keyColor(midi, false, false) }} />
       ))}
       {whites.map((midi, index) => BLACK.has((midi + 1) % 12) && midi < KEYBOARD[1] && (
-        <Box key={midi + 1} position="absolute" top="0" height="58%" style={{ left: `${width * (index + 0.7)}%`, width: `${width * 0.6}%`, border: `1px solid ${INK}`, backgroundColor: keyColor(midi + 1, true) }} />
+        <Key key={midi + 1} midi={midi + 1} black active={active === midi + 1} onPlay={onPlay} style={{ position: 'absolute', top: 0, height: '58%', left: `${width * (index + 0.7)}%`, width: `${width * 0.6}%`, border: `1px solid ${INK}`, backgroundColor: keyColor(midi + 1, true, false) }} />
       ))}
     </Box>
   )
 }
 
-const RangeValue = ({ label, range }: { label: string; range: number[] }) => (
+const RangeValue = ({ label, children }: { label: string; children: ReactNode }) => (
   <Span fontFamily="mono" fontSize="xs" letterSpacing=".14em">
-    {label} <Span fontWeight="medium" fontSize="26px" letterSpacing="0" style={{ fontFamily: JOST }}>{noteName(range[0])}–{noteName(range[1])}</Span>
+    {label} <Span fontWeight="medium" fontSize="26px" letterSpacing="0" style={{ fontFamily: JOST }}>{children}</Span>
   </Span>
 )
 
@@ -148,6 +175,7 @@ const ChiakiSpec = () => {
   const { playing, loading, hold, stop, move } = useParamPreview()
   const [positions, setPositions] = useState(PREVIEW_DEFAULT)
   const [muted, setMuted] = useState(false)
+  const note = useNotePreview()
   const section = useRef<HTMLDivElement>(null)
 
   // Nobody should hear a loop from a section they've scrolled past
@@ -183,10 +211,10 @@ const ChiakiSpec = () => {
             </Row>
             <Row index={3} label={t('chiakiPage.spec.range')}>
               <Flex flexWrap="wrap" alignItems="baseline" columnGap="26px" rowGap={1}>
-                <RangeValue label={t('chiakiPage.spec.rangeRecommended')} range={RANGE.recommended} />
-                <RangeValue label={t('chiakiPage.spec.rangeUsable')} range={RANGE.usable} />
+                <RangeValue label={t('chiakiPage.spec.rangeRecommended')}>{noteName(RANGE.recommended[0])}–{noteName(RANGE.recommended[1])}</RangeValue>
+                <RangeValue label={t('chiakiPage.spec.rangeUsable')}>{noteName(RANGE.usable[0])}–{noteName(RANGE.recommended[0] - 1)} · {noteName(RANGE.usable[1])}</RangeValue>
               </Flex>
-              <Keyboard />
+              <Keyboard active={note.active} onPlay={note.play} />
             </Row>
             <Row index={4} label={t('chiakiPage.spec.renderSteps')}>
               <Flex flexWrap="wrap" alignItems="baseline" columnGap="26px" rowGap={1} fontFamily="mono" fontSize="xs" letterSpacing=".14em">

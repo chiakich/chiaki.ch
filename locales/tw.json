@@ -1327,7 +1327,7 @@
       "editor": "編輯器",
       "vocoder": "聲碼器",
       "range": "音域",
-      "rangeRecommended": "推薦",
+      "rangeRecommended": "建議",
       "rangeUsable": "可用",
       "renderSteps": "建議渲染步數",
       "previewHint": "拖動推桿，即時試聽差異",
