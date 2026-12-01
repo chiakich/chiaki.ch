@@ -100,9 +100,9 @@ const localizedUrl = (route, lastmod) => {
     ([hreflang, prefix]) =>
       `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${hrefFor(prefix, route)}"/>`
   )
-  // x-default points at the TW (unprefixed) version.
+  // x-default points at EN: most visitors without a matching locale read English.
   alternates.push(
-    `<xhtml:link rel="alternate" hreflang="x-default" href="${hrefFor('', route)}"/>`
+    `<xhtml:link rel="alternate" hreflang="x-default" href="${hrefFor('/en', route)}"/>`
   )
   const mod = lastmod ? `<lastmod>${lastmod}</lastmod>` : ''
   // Google wants every language version as its own <url>, each carrying the full alternate set.

@@ -297,7 +297,7 @@ const PageMeta = ({ override }: { override?: PageMetaOverride }) => {
               href={`${SITE_URL}${localizedPath(pagePath, alternateLocale)}`}
             />
           ))}
-          <link key="alternate-default" rel="alternate" hrefLang="x-default" href={`${SITE_URL}${pagePath === '/' ? '' : pagePath}`} />
+          <link key="alternate-default" rel="alternate" hrefLang="x-default" href={`${SITE_URL}${localizedPath(pagePath, 'en')}`} />
         </>
       ) : override?.canonical ? null : (
         <link key="alternate-self" rel="alternate" hrefLang={inLanguage} href={canonicalUrl} />
