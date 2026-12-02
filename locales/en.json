@@ -57,8 +57,8 @@
       "description": "Software, tools, and interfaces designed and developed by Chiaki, including open-source tools, font editors, and React components."
     },
     "chiakey": {
-      "title": "ChiaKey — Yahoo! KeyKey, Evolving for Modern macOS",
-      "description": "A macOS input method for typing Traditional Chinese with Bopomofo (also known as Zhuyin), the phonetic script commonly used in Taiwan. Built from Yahoo! KeyKey’s open-source code, it supports Apple Silicon and Intel Macs while its lexicon and language model keep evolving for Taiwanese usage."
+      "title": "ChiaKey — Yahoo! KeyKey, Evolving for Modern macOS and Windows",
+      "description": "A free input method for macOS and Windows for typing Traditional Chinese with Bopomofo (also known as Zhuyin), the phonetic script commonly used in Taiwan. Built from Yahoo! KeyKey’s open-source code, it supports Apple Silicon and Intel Macs as well as Windows 10 and 11, while its lexicon and language model keep evolving for Taiwanese usage."
     },
     "kumiko": {
       "title": "Kumiko Font Editor - Chiaki Inari Shrine",
@@ -97,8 +97,8 @@
       "description": "A numeral typeface that recreates the warm orange glow of Nixie tubes. AkiNixie is suited to clocks, instruments, and retro-futurist interfaces."
     },
     "huninn": {
-      "title": "jf open Huninn - Chiaki Inari Shrine",
-      "description": "A Taiwanese open-source rounded typeface by justfont, refined for Taiwanese forms and everyday reading. Chiaki contributed while at justfont."
+      "title": "jf open Huninn — Free Taiwanese Rounded Font, Live Preview - Chiaki Inari Shrine",
+      "description": "A Taiwanese open-source rounded typeface by justfont, free for personal and commercial use under SIL OFL 1.1. Type your own text to preview the full font, then grab the download link. Chiaki contributed while at justfont."
     },
     "letterpress": {
       "title": "千秋印書館 — a framework-free letterpress package for the web",
@@ -127,7 +127,7 @@
     "items": {
       "chiakey": {
         "title": "ChiaKey",
-        "description": "A macOS input method for Traditional Chinese that uses Bopomofo (Zhuyin), the phonetic script commonly used in Taiwan. Based on the open-source Yahoo! KeyKey codebase, it preserves the familiar composing experience and candidate window on modern systems, including Apple Silicon and Intel Macs.",
+        "description": "An input method for macOS and Windows for Traditional Chinese that uses Bopomofo (Zhuyin), the phonetic script commonly used in Taiwan. Based on the open-source Yahoo! KeyKey codebase, it preserves the familiar composing experience and candidate window on modern systems, including Apple Silicon and Intel Macs and Windows.",
         "tag": "Input method",
         "tag2": "Open-source, evolving"
       },
@@ -901,16 +901,17 @@
     "hero": {
       "iconAlt": "ChiaKey input method icon",
       "title": "ChiaKey",
-      "srSubtitle": "— Yahoo! KeyKey, evolving for modern macOS",
-      "lead": "The familiar Bopomofo (Zhuyin) composing experience and candidate window, now with Apple Silicon support.",
-      "download": "Download",
+      "srSubtitle": "— Yahoo! KeyKey, evolving for modern macOS and Windows",
+      "lead": "The familiar Bopomofo (Zhuyin) composing experience and candidate window, on Apple Silicon Macs and Windows.",
       "source": "View source",
       "notes": {
         "toneSpace": "First tone is the space bar",
         "guess": "No context yet, so it guesses 書",
         "correction": "Once 入 appears, 書 becomes 輸",
         "done": "The whole sentence comes together"
-      }
+      },
+      "downloadMac": "Download for macOS",
+      "downloadWindows": "Download for Windows"
     },
     "precision": {
       "english": "Precision",
@@ -956,7 +957,7 @@
     "history": {
       "english": "History",
       "title": "What is ChiaKey?",
-      "description": "ChiaKey is a macOS input method for Traditional Chinese that uses Bopomofo (also known as Zhuyin), the phonetic script commonly used in Taiwan. Built from Yahoo! KeyKey’s open-source code, it carries its familiar experience forward while continually repairing, improving, and building a new lexicon and language model.",
+      "description": "ChiaKey is a macOS and Windows input method for Traditional Chinese that uses Bopomofo (also known as Zhuyin), the phonetic script commonly used in Taiwan. Built from Yahoo! KeyKey’s open-source code, it carries its familiar experience forward while continually repairing, improving, and building a new lexicon and language model.",
       "imageAlt": "ChiaKey About screen",
       "body": "After ending the project, Yahoo! released its code as open source. ChiaKey starts from that codebase: replacing obsolete APIs, repairing missing pieces, and continually improving the app, its performance, and its lexicon so the familiar input experience can keep evolving on modern macOS.",
       "timeline": [
@@ -995,7 +996,7 @@
     "lexicon": {
       "english": "Lexicon",
       "title": "Layered lexicons that understand you",
-      "description": "A lexicon is more than one list. ChiaKey combines multiple sources to preserve a familiar feel while continuously choosing vocabulary suited to everyday Taiwanese usage; after installation on your Mac, it adds two layers that are yours.",
+      "description": "A lexicon is more than one list. ChiaKey combines multiple sources to preserve a familiar feel while continuously choosing vocabulary suited to everyday Taiwanese usage; after installation on your computer, it adds two layers that are yours.",
       "iconAlt": "ChiaKey-Lexicon icon",
       "localMachine": "your machine",
       "layers": [
@@ -1017,7 +1018,7 @@
         },
         {
           "title": "User dictionary + learning cache",
-          "description": "The words you add and your selection habits stay on this Mac; custom words can be imported or exported."
+          "description": "The words you add and your selection habits stay on your computer; custom words can be imported or exported."
         }
       ],
       "highlights": {
@@ -1036,7 +1037,7 @@
       "update": {
         "title": "Update lexicons without reinstalling",
         "before": "The built-in word data is independently updated after",
-        "after": "builds ChiaKey-Lexicon. The input method automatically checks the newest version before enabling it. Your custom phrases and selection history stay on your Mac.",
+        "after": "builds ChiaKey-Lexicon. The input method automatically checks the newest version before enabling it. Your custom phrases and selection history stay on your computer.",
         "contribute": "Contribute words"
       }
     },
@@ -1097,8 +1098,7 @@
     "download": {
       "english": "DOWNLOAD",
       "title": "Install",
-      "description": "Download and install the .pkg, then add ChiaKey in System Settings → Keyboard → Input Sources. Apple Silicon is supported.",
-      "latest": "Latest release",
+      "description": "macOS: download and install the .pkg, then add ChiaKey in System Settings → Keyboard → Input Sources. Apple Silicon and Intel Macs are supported.\nWindows: download and run Setup.exe on Windows 10 or 11 (x64). The installer is not yet signed, so if SmartScreen warns you, choose More info → Run anyway.",
       "source": "Source code",
       "disclaimer": "ChiaKey is not an official Yahoo product. Its source is released under a BSD-style license; the Yahoo! name and contributor names may not endorse derivative products without written permission.",
       "audienceTitle": "Is this for you?",
@@ -1107,7 +1107,9 @@
         "You want an accurate Bopomofo input method tuned to everyday Taiwanese usage",
         "You miss the composing feel and candidate window of Yahoo! KeyKey",
         "You want an app that stays conservative and stable while the lexicon keeps improving"
-      ]
+      ],
+      "mac": "macOS",
+      "windows": "Windows"
     },
     "faq": {
       "english": "FAQ",
@@ -1127,7 +1129,7 @@
         },
         {
           "q": "Is ChiaKey free?",
-          "a": "Yes—free and open source. Download the .pkg to install; the source code is on GitHub."
+          "a": "Yes—free and open source. Download the installer to get started; the source code is on GitHub."
         },
         {
           "q": "Can I import my Yahoo! KeyKey dictionary?",

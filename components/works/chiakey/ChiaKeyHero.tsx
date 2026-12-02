@@ -4,6 +4,7 @@ import { Box, Container, HStack, Stack, styled } from 'styled-system/jsx'
 import ProjectLink from 'components/portfolio/ProjectLink'
 import { useI18n } from 'i18n'
 import VerticalCandidateMenu from './VerticalCandidateMenu'
+import { RELEASE_FALLBACK_URL, useLatestRelease } from './useLatestRelease'
 
 const Text = styled.p
 const Heading = styled.h1
@@ -136,30 +137,9 @@ const TypingTitle = () => {
   )
 }
 
-// 下載檔固定由 CDN 提供；版本則從 appcast 的 stable release 取得。
-const pkgUrl = 'https://cdn.chiaki.ch/chiakey/ChiaKey.pkg'
-const appcastUrl = 'https://cdn.chiaki.ch/chiakey/appcast.json'
-
-const useLatestPkg = () => {
-  const [pkg, setPkg] = useState<{ url: string; version: string } | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    fetch(appcastUrl)
-      .then((response) => (response.ok ? response.json() : null))
-      .then((appcast: { stable?: { tag?: string } } | null) => {
-        const version = appcast?.stable?.tag
-        if (!cancelled && version) setPkg({ url: pkgUrl, version })
-      })
-      .catch(() => {})
-    return () => { cancelled = true }
-  }, [])
-
-  return pkg
-}
-
 const ChiaKeyHero = () => {
-  const pkg = useLatestPkg()
+  const mac = useLatestRelease('mac')
+  const windows = useLatestRelease('windows')
   const { t } = useI18n()
 
   return (
@@ -231,12 +211,20 @@ const ChiaKeyHero = () => {
             </Text>
             <HStack mt={8} gap={4} justifyContent="center" flexWrap="wrap">
               <ProjectLink
-                href={pkg?.url ?? pkgUrl}
-                label={t('chiakeyPage.hero.download')}
-                detail={pkg ? `${pkg.version} .pkg` : 'macOS .pkg'}
+                href={mac?.url ?? RELEASE_FALLBACK_URL.mac}
+                label={t('chiakeyPage.hero.downloadMac')}
+                detail={mac ? `${mac.version} .pkg` : '.pkg'}
                 accent="#d49bff"
                 solid
-                download={Boolean(pkg)}
+                download={Boolean(mac)}
+              />
+              <ProjectLink
+                href={windows?.url ?? RELEASE_FALLBACK_URL.windows}
+                label={t('chiakeyPage.hero.downloadWindows')}
+                detail={windows ? `${windows.version} .exe` : '.exe'}
+                accent="#d49bff"
+                solid
+                download={Boolean(windows)}
               />
               <ProjectLink
                 href="https://github.com/chiakich/ChiaKey"

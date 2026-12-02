@@ -75,10 +75,10 @@ const pageSchemaExtras: Record<string, Record<string, unknown>> = {
     mainEntity: { '@id': `${SITE_URL}/character/chiaki#character` },
   },
   '/works/chiakey': {
-    operatingSystem: 'macOS',
+    operatingSystem: 'macOS, Windows',
     applicationCategory: 'UtilitiesApplication',
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'TWD' },
-    downloadUrl: 'https://cdn.chiaki.ch/chiakey/ChiaKey.pkg',
+    downloadUrl: ['https://cdn.chiaki.ch/chiakey/ChiaKey.pkg', 'https://github.com/chiakich/ChiaKey/releases/latest'],
     isBasedOn: 'https://github.com/YahooArchive/KeyKey',
   },
 }

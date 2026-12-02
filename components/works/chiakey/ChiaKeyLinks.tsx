@@ -3,6 +3,7 @@ import MotionSection from 'components/portfolio/MotionSection'
 import ProjectLink from 'components/portfolio/ProjectLink'
 import SectionHeading from 'components/portfolio/SectionHeading'
 import { useI18n } from 'i18n'
+import { RELEASE_FALLBACK_URL, useLatestRelease } from './useLatestRelease'
 
 const Heading = styled.h3
 const Text = styled.p
@@ -10,6 +11,8 @@ const Video = styled.video
 
 const ChiaKeyLinks = () => {
   const { t } = useI18n()
+  const mac = useLatestRelease('mac')
+  const windows = useLatestRelease('windows')
   const audiences = [0, 1, 2].map((index) => t(`chiakeyPage.download.audiences.${index}`))
 
   return (
@@ -19,14 +22,23 @@ const ChiaKeyLinks = () => {
     </SectionHeading>
     <Grid columns={{ base: 1, md: 2 }} gap={8}>
       <Stack gap={5}>
-        <Text lineHeight="1.9" opacity={0.8}>
+        <Text lineHeight="1.9" opacity={0.8} whiteSpace="pre-line">
           {t('chiakeyPage.download.description')}
         </Text>
         <HStack gap={3} flexWrap="wrap">
           <ProjectLink
-            href="https://cdn.chiaki.ch/chiakey/ChiaKey.pkg"
-            label={t('chiakeyPage.download.latest')}
+            href={mac?.url ?? RELEASE_FALLBACK_URL.mac}
+            label={t('chiakeyPage.download.mac')}
+            detail={mac?.version}
             accent="#c77dff"
+            download={Boolean(mac)}
+          />
+          <ProjectLink
+            href={windows?.url ?? RELEASE_FALLBACK_URL.windows}
+            label={t('chiakeyPage.download.windows')}
+            detail={windows?.version}
+            accent="#c77dff"
+            download={Boolean(windows)}
           />
           <ProjectLink
             href="https://github.com/chiakich/ChiaKey"

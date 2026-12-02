@@ -57,8 +57,8 @@
       "description": "千秋設計與開發的軟體、工具與介面作品，包括開源工具、字體編輯器與 React 元件。"
     },
     "chiakey": {
-      "title": "千秋輸入法 ChiaKey — 為現代 macOS 持續演進的 Yahoo 奇摩輸入法 - 千秋稻荷社",
-      "description": "以 Yahoo! 奇摩輸入法開源程式碼為起點的現代 macOS 繁體中文注音輸入法。支援 Apple Silicon 與 Intel Mac，延續熟悉的組字手感，並持續打造更貼近台灣用語的詞庫與 bigram 語言模型。"
+      "title": "千秋輸入法 ChiaKey — Yahoo 奇摩輸入法（KeyKey）的現代 Mac 與 Windows 版 - 千秋稻荷社",
+      "description": "Yahoo! 奇摩輸入法（KeyKey）在現代電腦上的延續：以其開源程式碼為起點的免費繁體中文注音輸入法，支援 macOS（Apple Silicon 與 Intel）與 Windows 10／11。延續熟悉的組字手感，並持續打造更貼近台灣用語的詞庫與 bigram 語言模型。"
     },
     "kumiko": {
       "title": "Kumiko Font Editor - 千秋稻荷社",
@@ -97,8 +97,8 @@
       "description": "AkiNixie 是一套重現輝光管溫暖橙光的數字字體。AkiNixie 適合時鐘、儀表與復古科技介面。"
     },
     "huninn": {
-      "title": "jf open 粉圓 - 千秋稻荷社",
-      "description": "justfont 推出的一款台灣開源圓體，為台灣字形與日常閱讀調整。"
+      "title": "jf open 粉圓 — 免費商用的台灣圓體・線上試打 - 千秋稻荷社",
+      "description": "justfont 推出的台灣開源圓體，以 SIL OFL 1.1 授權，個人與商用都免費。在這頁直接輸入文字試打完整字型，並找到下載連結。"
     },
     "letterpress": {
       "title": "千秋印書館 — 活版印刷質感的網頁套件 - 千秋稻荷社",
@@ -127,7 +127,7 @@
     "items": {
       "chiakey": {
         "title": "千秋輸入法",
-        "description": "以 Yahoo! 奇摩輸入法／KeyKey 的開源程式碼為基礎的 macOS 注音輸入法，保留原本的組字手感與候選窗，在現代系統上繼續維護；支援 Apple Silicon 與 Intel Mac。",
+        "description": "以 Yahoo! 奇摩輸入法／KeyKey 的開源程式碼為基礎的注音輸入法，保留原本的組字手感與候選窗，在現代系統上繼續維護；支援 macOS（Apple Silicon 與 Intel）與 Windows。",
         "tag": "輸入法",
         "tag2": "開源持續開發"
       },
@@ -907,16 +907,17 @@
     "hero": {
       "iconAlt": "ChiaKey 輸入法圖示",
       "title": "千秋輸入法 ChiaKey",
-      "srSubtitle": "— 為現代 macOS 持續演進的 Yahoo 奇摩輸入法",
-      "lead": "熟悉的組字手感與候選窗，現已支援 Apple Silicon",
-      "download": "下載",
+      "srSubtitle": "— 為現代 macOS 與 Windows 持續演進的 Yahoo 奇摩輸入法",
+      "lead": "熟悉的組字手感與候選窗，支援 Apple Silicon Mac 與 Windows",
       "source": "瀏覽原始碼",
       "notes": {
         "toneSpace": "一聲是空白鍵",
         "guess": "還沒有下文，先猜「書」",
         "correction": "「入」出現，書 → 輸",
         "done": "整句組好"
-      }
+      },
+      "downloadMac": "下載 macOS 版",
+      "downloadWindows": "下載 Windows 版"
     },
     "precision": {
       "english": "Precision",
@@ -1001,7 +1002,7 @@
     "lexicon": {
       "english": "Lexicon",
       "title": "層層詞庫，更懂你",
-      "description": "詞庫不只是一份單一清單。千秋輸入法融合多來源詞庫，在保留熟悉手感的同時，持續選擇更貼近台灣日常使用的詞彙；裝進你的 Mac 之後，再疊上屬於你的兩層。",
+      "description": "詞庫不只是一份單一清單。千秋輸入法融合多來源詞庫，在保留熟悉手感的同時，持續選擇更貼近台灣日常使用的詞彙；裝進你的電腦之後，再疊上屬於你的兩層。",
       "iconAlt": "ChiaKey-Lexicon 圖示",
       "localMachine": "你的機器",
       "layers": [
@@ -1023,7 +1024,7 @@
         },
         {
           "title": "使用者詞庫＋學習快取",
-          "description": "你自己加入的詞和選字習慣都留在這台 Mac；自訂詞可匯入或匯出。"
+          "description": "你自己加入的詞和選字習慣都留在你的電腦；自訂詞可匯入或匯出。"
         }
       ],
       "highlights": {
@@ -1103,8 +1104,7 @@
     "download": {
       "english": "DOWNLOAD",
       "title": "安裝",
-      "description": "下載 .pkg 安裝，然後到「系統設定 → 鍵盤 → 輸入方式」加入千秋輸入法。支援 Apple Silicon。",
-      "latest": "最新版本",
+      "description": "macOS：下載 .pkg 安裝，然後到「系統設定 → 鍵盤 → 輸入方式」加入千秋輸入法，支援 Apple Silicon 與 Intel Mac。\nWindows：下載 Setup.exe 執行安裝，支援 Windows 10／11（x64）；安裝檔尚未簽章，若跳出 SmartScreen 警告，請按「其他資訊 → 仍要執行」。",
       "source": "原始碼",
       "disclaimer": "ChiaKey 不是 Yahoo 官方產品。原始碼依 BSD-style 授權釋出；Yahoo! 名稱與貢獻者姓名不得在未取得書面同意時用於背書衍生產品。",
       "audienceTitle": "適合這樣的你",
@@ -1113,7 +1113,9 @@
         "想要一套選字準、貼近台灣用語的注音輸入法",
         "懷念 Yahoo! 奇摩輸入法／KeyKey 的組字手感與候選窗",
         "想要本體保守可預期、詞庫卻持續更新的輸入法"
-      ]
+      ],
+      "mac": "macOS 版",
+      "windows": "Windows 版"
     },
     "faq": {
       "english": "FAQ",
@@ -1133,7 +1135,7 @@
         },
         {
           "q": "千秋輸入法是免費的嗎？",
-          "a": "是，完全免費且開源。下載 .pkg 安裝即可使用，原始碼公開在 GitHub。"
+          "a": "是，完全免費且開源。下載安裝檔即可使用，原始碼公開在 GitHub。"
         },
         {
           "q": "支援 Yahoo 奇摩輸入法的詞庫匯入嗎？",
