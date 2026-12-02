@@ -132,6 +132,7 @@ const build = () => {
       if (!file.endsWith('.md')) continue
       const slug = file.replace(/\.md$/, '')
       const { data } = matter(readFileSync(join(blogDir, file), 'utf-8'))
+      if (data.draft) continue
       rows.push(blogUrl(slug, toISODate(data.date)))
     }
   }
