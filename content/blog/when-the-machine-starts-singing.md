@@ -6,7 +6,7 @@ excerpt: "一首塞滿語音合成術語的戀愛歌，和我製作千亞紀 Dif
 tags: ["diffsinger", "utau", "singing-synthesis", "kasane-teto", "chiaki"]
 cover: /assets/blog/when-the-machine-starts-singing/01.webp
 readingTime: 12
-draft: true
+draft: false
 ---
 
 ![](/assets/blog/when-the-machine-starts-singing/01.webp)

@@ -1,5 +1,21 @@
 [
   {
+    "slug": "when-the-machine-starts-singing",
+    "title": "當機器開始唱歌：從《耳のあるロボットの唄》到我製作 DiffSinger 的日子",
+    "date": "2026-12-02",
+    "lang": "zh",
+    "excerpt": "一首塞滿語音合成術語的戀愛歌，和我製作千亞紀 DiffSinger 聲庫時遇到的音素、F0 與那些離開的人。",
+    "tags": [
+      "diffsinger",
+      "utau",
+      "singing-synthesis",
+      "kasane-teto",
+      "chiaki"
+    ],
+    "cover": "/assets/blog/when-the-machine-starts-singing/01.webp",
+    "readingTime": 12
+  },
+  {
     "slug": "writing-an-input-method-in-2026",
     "title": "都 2026 年了，怎麼還有人在寫輸入法？",
     "date": "2026-09-07",
