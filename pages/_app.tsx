@@ -8,7 +8,7 @@ import PageMeta from 'components/PageMeta'
 import TopBar from 'components/TopBar'
 import LanguageSuggest from 'components/nav/LanguageSuggest'
 import { LocaleProvider, type Locale, locales } from 'i18n'
-import { UMAMI_DOMAINS, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from 'lib/analytics'
+import { flushPendingEvents, UMAMI_DOMAINS, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from 'lib/analytics'
 import '../styled-system/styles.css'
 
 declare global {
@@ -69,6 +69,7 @@ function MyApp({ Component, pageProps }: AppProps) {
           // In-page anchors like #download would otherwise count as extra pageviews
           data-exclude-hash="true"
           strategy="afterInteractive"
+          onLoad={flushPendingEvents}
         />
       )}
       <LocaleProvider locale={locale} messages={pageProps.messages} alternates={pageProps.pageMeta?.alternates}>

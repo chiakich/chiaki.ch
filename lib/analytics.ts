@@ -20,8 +20,19 @@ export const umamiAttrs = (event: string, data: Record<string, string> = {}) => 
   ...Object.fromEntries(Object.entries(data).map(([key, value]) => [`data-umami-event-${key}`, value])),
 })
 
+// The script loads afterInteractive, so events fired on mount would otherwise be lost
+const pending: [string, EventData | undefined][] = []
+const MAX_PENDING = 50
+
 export const track = (event: string, data?: EventData) => {
-  window.umami?.track(event, data)
+  if (window.umami) window.umami.track(event, data)
+  else if (pending.length < MAX_PENDING) pending.push([event, data])
+}
+
+export const flushPendingEvents = () => {
+  const umami = window.umami
+  if (!umami) return
+  pending.splice(0).forEach(([event, data]) => umami.track(event, data))
 }
 
 export const useTrackOnView = (
