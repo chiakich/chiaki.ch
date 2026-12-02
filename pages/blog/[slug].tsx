@@ -4,12 +4,12 @@ import NextLink from 'next/link'
 import { Box, Flex, HStack, styled } from 'styled-system/jsx'
 import { css } from 'styled-system/css'
 import { LetterpressStyles } from 'kappan/react'
-import { getPost, getPostSlugs, type Post } from 'lib/blog'
+import { getPostSlugs, type Post, type PostLang, type TranslationLocale } from 'lib/blog'
+import { postProps } from 'lib/blogPostProps'
+import { localizedPath, useI18n } from 'i18n'
 import { useTrackOnView } from 'lib/analytics'
-import { getMessages } from 'i18n/messages'
-import type { PageMetaOverride } from 'components/PageMeta'
 import BlogWidgets from 'components/blog/widgets'
-import { BLOG_OPTIONS, SHEET_CLASS, blogLetterpressCss } from 'components/blog/letterpress'
+import { BLOG_OPTIONS, JA_TYPE_FAMILY, SHEET_CLASS, blogLetterpressCss } from 'components/blog/letterpress'
 
 const Heading = styled.h1
 const Span = styled.span
@@ -130,14 +130,27 @@ const prose = css({
 
 const formatDate = (iso: string) => iso.replace(/-/g, '.')
 
+const LANG_LABEL: Record<PostLang, string> = { zh: 'ZH', en: 'EN', ja: 'JA' }
+
+const LANG_ATTR: Record<PostLang, string> = { zh: 'zh-TW', en: 'en', ja: 'ja' }
+
+// Shown on translated posts only; links back to the original.
+const TRANSLATED_NOTE: Record<TranslationLocale, { note: string; original: string }> = {
+  ja: { note: 'この記事は中国語の原文から AI で翻訳しました。', original: '原文を読む' },
+  en: { note: 'This post was translated from the original Chinese with AI.', original: 'Read the original' },
+}
+
 const BlogPost: NextPage<{ post: Post }> = ({ post }) => {
   const proseRef = useRef<HTMLDivElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
   useTrackOnView(endRef, 'blog-read-end', { slug: post.slug })
+  const { locale } = useI18n()
+  const blogPath = localizedPath('/blog', locale)
+  const translatedNote = post.machineTranslated && locale !== 'tw' ? TRANSLATED_NOTE[locale] : null
 
   return (
     <Box className={SHEET_CLASS} data-jf-skip minHeight="100vh" overflowX="clip" position="relative">
-      <LetterpressStyles {...BLOG_OPTIONS} />
+      <LetterpressStyles {...BLOG_OPTIONS} {...(post.lang === 'ja' ? { typeFamily: JA_TYPE_FAMILY } : {})} />
       <style dangerouslySetInnerHTML={{ __html: blogLetterpressCss }} />
 
       <Box
@@ -149,13 +162,13 @@ const BlogPost: NextPage<{ post: Post }> = ({ post }) => {
         position="relative"
         zIndex={1}
       >
-        <NextLink href="/blog" style={{ textDecoration: 'none' }}>
+        <NextLink href={blogPath} style={{ textDecoration: 'none' }}>
           <Span className="lbl" _hover={{ color: 'var(--red)' }}>◂ BLOG</Span>
         </NextLink>
 
         <Box mt={10} mb={12} textAlign="center">
           <HStack gap={4} justifyContent="center" flexWrap="wrap" mb={6}>
-            <Span className="lbl" style={{ color: 'var(--red)' }}>{post.lang === 'en' ? 'EN' : 'ZH'}</Span>
+            <Span className="lbl" style={{ color: 'var(--red)' }}>{LANG_LABEL[post.lang]}</Span>
             <Span className="lbl">{formatDate(post.date)}</Span>
             <Span className="lbl">{post.readingTime} MIN READ</Span>
           </HStack>
@@ -180,14 +193,25 @@ const BlogPost: NextPage<{ post: Post }> = ({ post }) => {
             </HStack>
           )}
           <Box mx="auto" mt={8} style={{ width: 46, borderTop: '1px solid var(--ink)' }} />
+          {translatedNote && (
+            <Box
+              mt={8}
+              style={{ fontFamily: 'var(--type)', fontSize: '10pt', letterSpacing: '.04em', color: 'var(--ink3)' }}
+            >
+              {translatedNote.note}
+              <NextLink href={`/blog/${post.slug}`} style={{ color: 'var(--red)', marginLeft: '.5em' }}>
+                {translatedNote.original} ▸
+              </NextLink>
+            </Box>
+          )}
         </Box>
 
-        <div ref={proseRef} className={prose} dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div ref={proseRef} lang={LANG_ATTR[post.lang]} className={prose} dangerouslySetInnerHTML={{ __html: post.html }} />
         <BlogWidgets containerRef={proseRef} />
 
         <Box ref={endRef} mt={16} pt={6} style={{ borderTop: '1px solid color-mix(in srgb, var(--ink) 25%, transparent)' }}>
           <Flex justify="space-between" alignItems="baseline" flexWrap="wrap" gap={3}>
-            <NextLink href="/blog" style={{ textDecoration: 'none' }}>
+            <NextLink href={blogPath} style={{ textDecoration: 'none' }}>
               <Span className="lbl" _hover={{ color: 'var(--red)' }}>◂ BACK TO BLOG</Span>
             </NextLink>
             {/* .lbl 走 --latin，沒有漢字。 */}
@@ -208,21 +232,8 @@ export const getStaticPaths: GetStaticPaths = async () => ({
   fallback: false,
 })
 
-export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const post = await getPost(params?.slug as string)
-  const pageMeta: PageMetaOverride = {
-    title: `${post.title} - 千秋稻荷社`,
-    description: post.excerpt || post.title,
-    image: post.cover ?? `/og/blog-${post.slug}.jpeg`,
-    inLanguage: post.lang === 'en' ? 'en' : 'zh-TW',
-    breadcrumbName: post.title,
-    article: {
-      publishedTime: post.date,
-      ...(post.tags.length ? { tags: post.tags } : {}),
-    },
-  }
-  if (post.canonical) pageMeta.canonical = post.canonical
-  return { props: { post, pageMeta, messages: getMessages('tw', 'blog/[slug]') } }
-}
+export const getStaticProps: GetStaticProps = async ({ params }) => ({
+  props: await postProps(params?.slug as string, 'tw'),
+})
 
 export default BlogPost

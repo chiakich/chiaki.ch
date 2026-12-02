@@ -71,7 +71,7 @@ function MyApp({ Component, pageProps }: AppProps) {
           strategy="afterInteractive"
         />
       )}
-      <LocaleProvider locale={locale} messages={pageProps.messages}>
+      <LocaleProvider locale={locale} messages={pageProps.messages} alternates={pageProps.pageMeta?.alternates}>
         {/*
           Components use `m` rather than `motion`, so the feature set is supplied
           once here instead of every call site dragging in the full motion

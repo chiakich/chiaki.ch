@@ -15,7 +15,7 @@ import { saveLangPref } from 'i18n/preference'
 const LanguageSwitcher: React.FC = () => {
   const [isOpen, setOpen] = useState(false)
   const currentPath = usePathname()
-  const { locale, t } = useI18n()
+  const { locale, t, alternates } = useI18n()
   const pagePath = pagePathFromLocalePath(currentPath ?? '/')
   // Pages without a /ja or /en variant (e.g. individual blog posts) fall back
   // to the nearest route that has one, instead of linking to a 404.
@@ -92,10 +92,10 @@ const LanguageSwitcher: React.FC = () => {
         {(['tw', 'ja', 'en'] as const).map((itemLocale) => (
           <Box as="li" key={itemLocale} role="none">
             <Link
-              href={localizedPath(
-                itemLocale === 'tw' ? pagePath : switchablePagePath,
-                itemLocale
-              )}
+              href={
+                alternates[itemLocale] ??
+                localizedPath(itemLocale === 'tw' ? pagePath : switchablePagePath, itemLocale)
+              }
               role="menuitem"
               data-umami-event="language-switch"
               data-umami-event-from={locale}

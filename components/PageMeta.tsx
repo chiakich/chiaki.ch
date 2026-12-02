@@ -24,6 +24,8 @@ export type PageMetaOverride = {
   canonical?: string
   /** BCP-47 language of the content, defaults to the current UI locale. */
   inLanguage?: string
+  /** Paths of the same article in other locales, e.g. a translated blog post. The tw path is x-default. */
+  alternates?: Partial<Record<Locale, string>>
   /** Clean label for the last breadcrumb crumb (title often carries a site suffix). */
   breadcrumbName?: string
   /** Presence marks the page as an Article (og:type=article + BlogPosting schema). */
@@ -298,6 +300,20 @@ const PageMeta = ({ override }: { override?: PageMetaOverride }) => {
             />
           ))}
           <link key="alternate-default" rel="alternate" hrefLang="x-default" href={`${SITE_URL}${localizedPath(pagePath, 'en')}`} />
+        </>
+      ) : override?.alternates ? (
+        <>
+          {(Object.entries(override.alternates) as [Locale, string][]).map(([alternateLocale, path]) => (
+            <link
+              key={`alternate-${alternateLocale}`}
+              rel="alternate"
+              hrefLang={languageTags[alternateLocale]}
+              href={`${SITE_URL}${path}`}
+            />
+          ))}
+          {override.alternates.tw && (
+            <link key="alternate-default" rel="alternate" hrefLang="x-default" href={`${SITE_URL}${override.alternates.tw}`} />
+          )}
         </>
       ) : override?.canonical ? null : (
         <link key="alternate-self" rel="alternate" hrefLang={inLanguage} href={canonicalUrl} />

@@ -117,10 +117,27 @@ const toISODate = (value) => {
   return isNaN(date.getTime()) ? null : date.toISOString().slice(0, 10)
 }
 
-const blogUrl = (slug, lastmod) => {
+// A translated post joins an hreflang cluster with its original, which also serves as x-default.
+const blogUrls = (slug, lastmod, translations) => {
   const mod = lastmod ? `<lastmod>${lastmod}</lastmod>` : ''
-  return `  <url><loc>${SITE_URL}/blog/${slug}</loc>${mod}</url>`
+  const versions = [['zh-TW', `${SITE_URL}/blog/${slug}`]].concat(
+    translations.map((locale) => [locale, `${SITE_URL}/${locale}/blog/${slug}`])
+  )
+  const alternates =
+    versions.length > 1
+      ? versions
+          .map(([hreflang, href]) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`)
+          .concat(`<xhtml:link rel="alternate" hreflang="x-default" href="${versions[0][1]}"/>`)
+          .join('')
+      : ''
+  return versions.map(([, href]) => `  <url><loc>${href}</loc>${mod}${alternates}</url>`)
 }
+
+const translationsOf = (slug) =>
+  ['ja', 'en'].filter((locale) => {
+    const file = join(blogDir, locale, `${slug}.md`)
+    return existsSync(file) && !matter(readFileSync(file, 'utf-8')).data.draft
+  })
 
 const build = () => {
   const rows = readLocalizedRoutes()
@@ -133,7 +150,7 @@ const build = () => {
       const slug = file.replace(/\.md$/, '')
       const { data } = matter(readFileSync(join(blogDir, file), 'utf-8'))
       if (data.draft) continue
-      rows.push(blogUrl(slug, toISODate(data.date)))
+      rows.push(...blogUrls(slug, toISODate(data.date), translationsOf(slug)))
     }
   }
 

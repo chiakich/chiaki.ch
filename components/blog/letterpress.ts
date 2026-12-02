@@ -19,6 +19,9 @@ export const BLOG_OPTIONS: LetterpressOptions = {
   punctFont: null,
 }
 
+// The TC stack would draw Japanese kanji with Chinese glyph forms.
+export const JA_TYPE_FAMILY = "'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif"
+
 /** 不掛 justfont 的 per-face class：blog 不用 webfont。 */
 export const SHEET_CLASS = 'lp'
 

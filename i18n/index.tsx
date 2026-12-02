@@ -13,17 +13,21 @@ export interface TranslationTree {
 // Only the namespaces this page needs, in this locale, handed over by
 // getStaticProps — see i18n/messages.ts. Nothing here imports locales/*.json,
 // which is what keeps the catalogs out of the client bundle.
-type LocaleContextValue = { locale: Locale; messages: TranslationTree }
+// alternates: this page's own paths in other locales, for pages outside LOCALIZED_ROUTES (translated posts).
+type Alternates = Partial<Record<Locale, string>>
+type LocaleContextValue = { locale: Locale; messages: TranslationTree; alternates: Alternates }
 
-const LocaleContext = createContext<LocaleContextValue>({ locale: 'tw', messages: {} })
+const LocaleContext = createContext<LocaleContextValue>({ locale: 'tw', messages: {}, alternates: {} })
 
 export const LocaleProvider = ({
   locale,
   messages,
+  alternates,
   children,
 }: {
   locale: Locale
   messages?: TranslationTree
+  alternates?: Alternates
   children: React.ReactNode
 }) => {
   useEffect(() => {
@@ -31,7 +35,10 @@ export const LocaleProvider = ({
       locale === 'tw' ? 'zh-TW' : locale === 'ja' ? 'ja' : 'en'
   }, [locale])
 
-  const value = useMemo(() => ({ locale, messages: messages ?? {} }), [locale, messages])
+  const value = useMemo(
+    () => ({ locale, messages: messages ?? {}, alternates: alternates ?? {} }),
+    [locale, messages, alternates]
+  )
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
 }
@@ -47,13 +54,13 @@ const getValue = (tree: TranslationTree, key: string): string | undefined => {
 }
 
 export const useI18n = () => {
-  const { locale, messages } = useContext(LocaleContext)
+  const { locale, messages, alternates } = useContext(LocaleContext)
   // The per-key fallback to the tw catalog now happens at build time in
   // i18n/messages.ts, so a miss here means the namespace wasn't requested for
   // this route (see PAGE_NAMESPACES) and the raw key is the useful signal.
   const t = useCallback((key: string) => getValue(messages, key) ?? key, [messages])
 
-  return { locale, t }
+  return { locale, t, alternates }
 }
 
 // A small subset of react-i18next's Trans API. Translation strings can wrap

@@ -15,10 +15,31 @@ const toISODate = (v) => {
   return isNaN(d.getTime()) ? String(v) : d.toISOString().slice(0, 10)
 }
 
-const slugs = fs
-  .readdirSync(BLOG_DIR)
-  .filter((f) => f.endsWith('.md'))
-  .map((f) => f.replace(/\.md$/, ''))
+const listSlugs = (dir) =>
+  fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''))
+    : []
+
+const slugs = listSlugs(BLOG_DIR)
+
+// Translations live in content/blog/<locale>/<slug>.md; the list swaps in their
+// title and excerpt on /ja/blog and /en/blog.
+const TRANSLATION_LOCALES = ['ja', 'en']
+const translationsOf = (slug) => {
+  const out = {}
+  for (const locale of TRANSLATION_LOCALES) {
+    const file = path.join(BLOG_DIR, locale, `${slug}.md`)
+    if (!fs.existsSync(file)) continue
+    const { data } = matter(fs.readFileSync(file, 'utf-8'))
+    if (data.draft) continue
+    out[locale] = {
+      title: data.title ?? slug,
+      excerpt: data.excerpt ?? '',
+      readingTime: data.readingTime ?? 1,
+    }
+  }
+  return out
+}
 
 // `draft: true` keeps a post out of the list while still building its page,
 // so a work-in-progress is reachable by URL without being announced.
@@ -35,6 +56,7 @@ const posts = slugs
       tags: Array.isArray(data.tags) ? data.tags : [],
       cover: data.cover ?? null,
       readingTime: data.readingTime ?? 1,
+      translations: translationsOf(slug),
     }
   })
   .filter(Boolean)
