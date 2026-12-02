@@ -10,6 +10,7 @@ type Node = {
   tagName?: string
   properties?: Record<string, unknown>
   children?: Node[]
+  value?: string
 }
 
 // scripts/optimizeAssets.js records the final dimensions of everything it
@@ -42,7 +43,47 @@ const toVideo = (node: Node, src: string) => {
   node.children = []
 }
 
+// A bare video URL on its own line becomes a player, as on Medium.
+const EMBEDS: [RegExp, (id: string) => string][] = [
+  [/^https:\/\/www\.nicovideo\.jp\/watch\/((?:sm|nm|so)\d+)$/, (id) => `https://embed.nicovideo.jp/watch/${id}`],
+  [/^https:\/\/(?:youtu\.be\/|www\.youtube\.com\/watch\?v=)([\w-]{11})$/, (id) => `https://www.youtube-nocookie.com/embed/${id}`],
+]
+
+const embedSrc = (node: Node): string | undefined => {
+  if (node.tagName !== 'p') return undefined
+  const kids = node.children?.filter((c) => !(c.type === 'text' && !c.value?.trim())) ?? []
+  const link = kids.length === 1 && kids[0].tagName === 'a' ? kids[0] : undefined
+  const href = String(link?.properties?.href ?? '')
+  for (const [pattern, toSrc] of EMBEDS) {
+    const id = href.match(pattern)?.[1]
+    if (id) return toSrc(id)
+  }
+  return undefined
+}
+
+const toEmbed = (node: Node, src: string) => {
+  node.tagName = 'div'
+  node.properties = { className: ['embed'] }
+  node.children = [
+    {
+      type: 'element',
+      tagName: 'iframe',
+      properties: {
+        src,
+        loading: 'lazy',
+        allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture',
+        allowFullScreen: true,
+        referrerPolicy: 'strict-origin-when-cross-origin',
+        title: 'Video',
+      },
+      children: [],
+    },
+  ]
+}
+
 const walk = (node: Node) => {
+  const embed = embedSrc(node)
+  if (embed) return toEmbed(node, embed)
   if (node.tagName === 'img') {
     const src = String(node.properties?.src ?? '')
     if (src.endsWith('.mp4')) {

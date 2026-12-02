@@ -61,6 +61,12 @@ const prose = css({
     height: '1px',
     background: 'color-mix(in srgb, var(--ink) 22%, transparent)',
   },
+  '& .embed': {
+    my: 8,
+    aspectRatio: '16 / 9',
+    boxShadow: '0 1px 2px rgba(22, 19, 15, .24), 0 10px 22px rgba(22, 19, 15, .12)',
+  },
+  '& .embed iframe': { display: 'block', width: '100%', height: '100%', border: 0 },
   // video covers the ex-GIF clips rehypeBlogMedia swaps in
   '& img, & video': {
     display: 'block',
