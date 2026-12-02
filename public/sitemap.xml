@@ -62,6 +62,7 @@
   <url><loc>https://chiaki.ch/blog/comiket-horizon-doujin</loc><lastmod>2020-08-28</lastmod></url>
   <url><loc>https://chiaki.ch/blog/letterpress-on-the-web</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://chiaki.ch/blog/plurk-ui-redesign-tokyono-sora</loc><lastmod>2020-11-03</lastmod></url>
-  <url><loc>https://chiaki.ch/blog/when-the-machine-starts-singing</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://chiaki.ch/blog/when-the-machine-starts-singing</loc><lastmod>2026-12-02</lastmod><xhtml:link rel="alternate" hreflang="zh-TW" href="https://chiaki.ch/blog/when-the-machine-starts-singing"/><xhtml:link rel="alternate" hreflang="ja" href="https://chiaki.ch/ja/blog/when-the-machine-starts-singing"/><xhtml:link rel="alternate" hreflang="x-default" href="https://chiaki.ch/blog/when-the-machine-starts-singing"/></url>
+  <url><loc>https://chiaki.ch/ja/blog/when-the-machine-starts-singing</loc><lastmod>2026-12-02</lastmod><xhtml:link rel="alternate" hreflang="zh-TW" href="https://chiaki.ch/blog/when-the-machine-starts-singing"/><xhtml:link rel="alternate" hreflang="ja" href="https://chiaki.ch/ja/blog/when-the-machine-starts-singing"/><xhtml:link rel="alternate" hreflang="x-default" href="https://chiaki.ch/blog/when-the-machine-starts-singing"/></url>
   <url><loc>https://chiaki.ch/blog/writing-an-input-method-in-2026</loc><lastmod>2026-09-07</lastmod></url>
 </urlset>

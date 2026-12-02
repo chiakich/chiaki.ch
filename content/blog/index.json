@@ -1,10 +1,10 @@
 [
   {
     "slug": "when-the-machine-starts-singing",
-    "title": "當機器開始唱歌：從《耳のあるロボットの唄》到我製作 DiffSinger 的日子",
+    "title": "當機器開始唱歌：從《耳のあるロボットの唄》到我製作千亞紀的日子",
     "date": "2026-12-02",
     "lang": "zh",
-    "excerpt": "一首塞滿語音合成術語的戀愛歌，和我製作千亞紀 DiffSinger 聲庫時遇到的音素、F0 與那些離開的人。",
+    "excerpt": "一首獻給語音合成的戀愛歌，和我製作千亞紀 DiffSinger 聲庫時遇到的音素、F0 與那些離開的人。",
     "tags": [
       "diffsinger",
       "utau",
@@ -13,7 +13,14 @@
       "chiaki"
     ],
     "cover": "/assets/blog/when-the-machine-starts-singing/01.webp",
-    "readingTime": 12
+    "readingTime": 12,
+    "translations": {
+      "ja": {
+        "title": "機械が歌いはじめるとき：《耳のあるロボットの唄》から千亜紀を作った日々へ",
+        "excerpt": "音声合成に捧げられたラブソングと、千亜紀の DiffSinger 音源を作るなかで出会った音素、F0、そして去っていった人のこと。",
+        "readingTime": 12
+      }
+    }
   },
   {
     "slug": "writing-an-input-method-in-2026",
@@ -29,7 +36,8 @@
       "open-source"
     ],
     "cover": "/assets/blog/writing-an-input-method-in-2026/01.webp",
-    "readingTime": 16
+    "readingTime": 16,
+    "translations": {}
   },
   {
     "slug": "letterpress-on-the-web",
@@ -44,7 +52,8 @@
       "letterpress"
     ],
     "cover": "/assets/blog/letterpress-on-the-web/01.webp",
-    "readingTime": 16
+    "readingTime": 16,
+    "translations": {}
   },
   {
     "slug": "acf-akihabara-fes-2026",
@@ -54,7 +63,8 @@
     "excerpt": "今年清明連假，台灣 ACG 圈迎來了這場號稱「強強聯手」的重磅活動，2026 ACF 秋葉原動漫祭。這場活動一開始看起來幾乎完美的華麗陣容，由日本同人巨頭 Melonbooks 主…",
     "tags": [],
     "cover": "/assets/blog/acf-akihabara-fes-2026/01.webp",
-    "readingTime": 8
+    "readingTime": 8,
+    "translations": {}
   },
   {
     "slug": "blocto-js-sdk-monorepo",
@@ -70,7 +80,8 @@
       "javascript"
     ],
     "cover": "/assets/blog/blocto-js-sdk-monorepo/01.webp",
-    "readingTime": 5
+    "readingTime": 5,
+    "translations": {}
   },
   {
     "slug": "plurk-ui-redesign-tokyono-sora",
@@ -86,7 +97,8 @@
       "plurk"
     ],
     "cover": "/assets/blog/plurk-ui-redesign-tokyono-sora/01.webp",
-    "readingTime": 2
+    "readingTime": 2,
+    "translations": {}
   },
   {
     "slug": "comiket-horizon-doujin",
@@ -101,6 +113,7 @@
       "同人"
     ],
     "cover": "/assets/blog/comiket-horizon-doujin/01.webp",
-    "readingTime": 7
+    "readingTime": 7,
+    "translations": {}
   }
 ]
