@@ -19,6 +19,8 @@ draft: false
 
 這篇文章想從歌詞出發，聊聊我對這首歌的理解，以及自己製作歌聲模型時的一些經驗。
 
+https://www.nicovideo.jp/watch/nm3611741
+
 ## 把零散的聲音包起來
 
 > まとめたなら　細かく包んで\
@@ -99,6 +101,10 @@ draft: false
 > Fundamental frequencies undulate continuously\
 > I'm fumbling back and forth\
 > Where could that catathesis be?
+
+https://youtu.be/11ZwM2O6gss
+
+英文歌詞引自 suzie 的 Synthesizer V 英文翻唱版本。
 
 「在我的旅程開始以前，那裡就已經存在著節奏。」\
 「我確信其中存在著意義。」\

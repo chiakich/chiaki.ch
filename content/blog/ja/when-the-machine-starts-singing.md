@@ -19,6 +19,8 @@ machineTranslated: true
 
 この記事では、歌詞を手がかりに、この曲についてのわたしなりの理解と、歌声モデルを作るなかで経験したことを書いてみます。
 
+https://www.nicovideo.jp/watch/nm3611741
+
 ## ばらばらの声を包む
 
 > まとめたなら　細かく包んで\
@@ -82,6 +84,10 @@ machineTranslated: true
 > Fundamental frequencies undulate continuously\
 > I'm fumbling back and forth\
 > Where could that catathesis be?
+
+https://youtu.be/11ZwM2O6gss
+
+英語詞は suzie による Synthesizer V の英語カバーより引用しています。
 
 「旅が始まる前から、そこにはリズムがあった」\
 「そこに意味があることは確かなのに」\
