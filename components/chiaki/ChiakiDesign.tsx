@@ -22,7 +22,7 @@ const ChiakiDesign = () => {
       <Container py={{ base: 20, md: '130px' }} pb={{ md: '140px' }}>
         <Reveal>
           <SectionTitle
-            index="05"
+            index="03"
             sub={t('chiakiPage.sections.design')}
             aside={(
               <Span aria-hidden fontWeight="medium" fontSize="44px" lineHeight="1.1" style={{ fontFamily: JOST }}>

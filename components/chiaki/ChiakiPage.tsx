@@ -1,8 +1,10 @@
 import Head from 'next/head'
+import { useEffect } from 'react'
 import { css } from 'styled-system/css'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { IMPROVE_EMAIL } from './voicebankData'
 import { useI18n } from 'i18n'
+import { track } from 'lib/analytics'
 import { INK, JOST, LANGS, LINE_LIGHT, MIST, NIGHT, ORANGE, RUINS_FAR, SNOW } from './chiakiData'
 import { LINES } from './songData'
 import { Container, Reveal, Snow } from './parts'
@@ -49,7 +51,7 @@ const JA_TEXT = encodeURIComponent([...new Set([
 ].join('').replace(/\s/g, ''))].join(''))
 
 const CREDITS: [string, string][] = [
-  ['VOICE', 'Chiaki'],
+  ['VOICE', 'CHiAKi'],
   ['ILLUSTRATION', 'shONe'],
   ['EDITOR', 'OpenUtau-Chiaki — based on OpenUtau'],
   ['VOCODER', 'Chiaki-Vocoder — Chiaki.C (Apache-2.0)'],
@@ -87,7 +89,7 @@ const Footer = () => {
             </Grid>
           </Reveal>
         </Flex>
-        <Text aria-hidden mt={14} fontWeight="bold" fontSize={{ base: '4.5rem', md: 'clamp(4.5rem, 19vw, 17rem)' }} lineHeight="0.86" color="transparent" whiteSpace="nowrap" style={{ fontFamily: JOST, WebkitTextStroke: '1.5px rgba(238,242,245,.34)' }}>CHIAKI</Text>
+        <Text aria-hidden mt={14} fontWeight="bold" fontSize={{ base: '4.5rem', md: 'clamp(4.5rem, 19vw, 17rem)' }} lineHeight="0.86" color="transparent" whiteSpace="nowrap" style={{ fontFamily: JOST, WebkitTextStroke: '1.5px rgba(238,242,245,.34)' }}>CHiAKi</Text>
         <Flex flexWrap="wrap" justifyContent="space-between" columnGap={6} rowGap="6px" mt="26px" pt={4} fontSize="13px" style={{ borderTop: `1px solid ${LINE_LIGHT}`, color: MIST }}>
           <Span fontFamily="mono" letterSpacing=".18em">CHIAKI.CH / VOICE ARCHIVE</Span>
           <Span>© 千秋稻荷社</Span>
@@ -97,8 +99,38 @@ const Footer = () => {
   )
 }
 
+const TRACKED_SECTIONS = ['profile', 'listen', 'languages', 'design', 'spec', 'download', 'terms', 'song', 'vocoder', 'producer']
+// A section counts once it holds the middle of the viewport for a second, so smooth-scroll fly-throughs from the hero CTAs don't register
+const DWELL_MS = 1000
+
+const useSectionViews = () => {
+  useEffect(() => {
+    const timers = new Map<Element, number>()
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        window.clearTimeout(timers.get(target))
+        timers.delete(target)
+        if (!isIntersecting) return
+        timers.set(target, window.setTimeout(() => {
+          track('section-view', { section: target.id })
+          observer.unobserve(target)
+        }, DWELL_MS))
+      })
+    }, { rootMargin: '-45% 0px -45% 0px' })
+    TRACKED_SECTIONS.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => {
+      observer.disconnect()
+      timers.forEach((timer) => window.clearTimeout(timer))
+    }
+  }, [])
+}
+
 const ChiakiPage = () => {
   const { locale } = useI18n()
+  useSectionViews()
   return (
     // Long page exceeds justfont's per-font subset cap, so skip the loader and use Google's Noto
     <Box data-jf-skip data-smooth-scroll className={pageFont} position="relative" minHeight="100vh" overflowX="clip" pt="44px" style={{ backgroundColor: SNOW, color: INK }}>
@@ -119,9 +151,9 @@ const ChiakiPage = () => {
       <ChiakiProfile />
       <ChiakiDemo />
       <ChiakiLanguages />
-      <ChiakiSing />
-      <ChiakiSpec />
       <ChiakiDesign />
+      <ChiakiSpec />
+      <ChiakiSing />
       <ChiakiTerms />
       <ChiakiSong />
       <ChiakiVocoder />

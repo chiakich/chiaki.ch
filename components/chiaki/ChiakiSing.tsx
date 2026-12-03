@@ -56,7 +56,7 @@ const ChiakiSing = () => {
         <Flex flexWrap="wrap" alignItems="flex-start" columnGap="96px" rowGap={14}>
           <Reveal flex="1 1 520px" minW="0" display="flex" flexDirection="column" alignItems={{ base: 'stretch', md: 'flex-start' }} gap={6}>
             <Flex flexWrap="wrap" alignItems="center" columnGap="18px" rowGap="6px" fontFamily="mono" fontSize="13px" letterSpacing=".2em">
-              <Span>03</Span>
+              <Span>05</Span>
               <Gauge />
               <Span>SING WITH ME</Span>
             </Flex>

@@ -1,21 +1,99 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
-import { useI18n } from 'i18n'
+import { localizedPath, type Locale, useI18n } from 'i18n'
+import { track } from 'lib/analytics'
 import { IMPROVE_EMAIL, listOf } from './voicebankData'
-import { DUSK_TERMS, INK, PAPER, SNOW, TERM_COLORS, TERM_STATUSES } from './chiakiData'
+import { DUSK_TERMS, INK, ORANGE, PAPER, SNOW, TERM_COLORS, TERM_STATUSES } from './chiakiData'
 import { Container, Reveal } from './parts'
 import SectionTitle from './SectionTitle'
 import { HashtagRow } from './Hashtags'
 
 const Text = styled.p
 const Span = styled.span
-const Code = styled.code
 const Heading3 = styled.h3
 const Heading4 = styled.h4
 const List = styled.ul
 const ListItem = styled.li
 const Button = styled.button
 const Link = styled.a
+
+const CREDIT_SHORT: Record<Locale, string> = {
+  tw: 'Vocal: 千亞紀 CHiAKi (DiffSinger)',
+  ja: 'Vocal: 千亜紀 CHiAKi (DiffSinger)',
+  en: 'Vocal: CHiAKi (DiffSinger)',
+}
+
+const CREDIT_FULL_HEAD: Record<Locale, string> = {
+  tw: 'Vocal: 千亞紀 CHiAKi (DiffSinger)',
+  ja: 'Vocal: 千亜紀 CHiAKi (DiffSinger)',
+  en: 'Vocal: 千亞紀 CHiAKi (DiffSinger)',
+}
+
+const CreditChip = ({ variant, lines }: { variant: 'short' | 'full'; lines: string[] }) => {
+  const { t } = useI18n()
+  const [copied, setCopied] = useState(false)
+  const timerRef = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), [])
+
+  const copyText = lines.join('\n')
+  return (
+    <Button
+      type="button"
+      onClick={() => {
+        navigator.clipboard?.writeText(copyText)
+        setCopied(true)
+        window.clearTimeout(timerRef.current)
+        timerRef.current = window.setTimeout(() => setCopied(false), 1600)
+        track('credit-copy', { variant })
+      }}
+      display="inline-flex"
+      alignItems="center"
+      justifyContent="space-between"
+      gap={4}
+      width={{ base: '100%', sm: 'auto' }}
+      minH="44px"
+      px="14px"
+      py="8px"
+      fontFamily="mono"
+      fontSize={{ base: '13px', sm: '14px' }}
+      lineHeight="1.5"
+      textAlign="left"
+      cursor="pointer"
+      transition="border-color .2s ease"
+      title={t('chiakiPage.terms.creditCopy')}
+      style={{ backgroundColor: INK, color: SNOW, border: `1.5px solid ${copied ? ORANGE : INK}` }}
+      _hover={{ borderColor: `${ORANGE} !important` }}
+    >
+      <Span display="flex" flexDirection="column" minW="0" overflowWrap="anywhere">
+        <Span>{lines[0]}</Span>
+        {lines[1] && <Span fontSize={{ base: '12px', sm: '13px' }} opacity={0.78}>{lines[1]}</Span>}
+      </Span>
+      <Span flexShrink={0} fontSize="12px" aria-live="polite" style={{ color: copied ? ORANGE : SNOW, opacity: copied ? 1 : 0.7 }}>
+        {copied ? t('chiakiPage.hashtag.copied') : t('chiakiPage.hashtag.copyShort')}
+      </Span>
+    </Button>
+  )
+}
+
+const CreditRow = () => {
+  const { t, locale } = useI18n()
+  const pageUrl = `https://chiaki.ch${localizedPath('/character/chiaki', locale)}`
+  const items: { variant: 'short' | 'full'; labelKey: string; lines: string[] }[] = [
+    { variant: 'short', labelKey: 'chiakiPage.terms.creditShort', lines: [CREDIT_SHORT[locale]] },
+    { variant: 'full', labelKey: 'chiakiPage.terms.creditFull', lines: [CREDIT_FULL_HEAD[locale], pageUrl] },
+  ]
+  return (
+    <Flex flexWrap="wrap" alignItems="flex-start" columnGap={5} rowGap={3}>
+      {items.map(({ variant, labelKey, lines }) => (
+        <Flex key={variant} flexDirection="column" alignItems="flex-start" gap="6px" width={{ base: '100%', sm: 'auto' }}>
+          <Span fontSize="13px" fontWeight="bold">{t(labelKey)}</Span>
+          <CreditChip variant={variant} lines={lines} />
+        </Flex>
+      ))}
+    </Flex>
+  )
+}
 
 const FullTerms = () => {
   const { t } = useI18n()
@@ -84,11 +162,11 @@ const ChiakiTerms = () => {
           })}
         </Grid>
 
-        <Flex mt={7} flexWrap="wrap" alignItems="center" columnGap={4} rowGap="10px" fontSize="15px">
+        <Flex mt={7} flexDirection="column" gap={3} fontSize="15px">
           <Span>{t('chiakiPage.terms.credit')}</Span>
-          <Code px="14px" py="6px" fontFamily="mono" fontSize="15px" style={{ backgroundColor: INK, color: SNOW }}>Vocal: Chiaki</Code>
+          <CreditRow />
         </Flex>
-        <Flex mt={4} flexWrap="wrap" alignItems="center" columnGap={4} rowGap="10px" fontSize="15px">
+        <Flex mt={5} flexWrap="wrap" alignItems="center" columnGap={4} rowGap="10px" fontSize="15px">
           <Span>{t('chiakiPage.hashtag.terms')}</Span>
           <HashtagRow />
         </Flex>

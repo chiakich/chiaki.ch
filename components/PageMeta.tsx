@@ -154,7 +154,7 @@ const PageMeta = ({ override }: { override?: PageMetaOverride }) => {
 
   const needsPerson = pagePath === '/' || pagePath === '/profile' || pagePath === '/character/chiaki' || isArticle
   const isCharacterChiaki = pagePath === '/character/chiaki'
-  const characterNames: Record<Locale, string> = { tw: '千亞紀', ja: '千亜紀', en: 'Chiaki' }
+  const characterNames: Record<Locale, string> = { tw: '千亞紀', ja: '千亜紀', en: 'CHiAKi' }
 
   const pageNode = isArticle
     ? {
@@ -225,7 +225,18 @@ const PageMeta = ({ override }: { override?: PageMetaOverride }) => {
             '@type': 'Person',
             '@id': `${SITE_URL}/character/chiaki#character`,
             name: characterNames[locale],
-            alternateName: ['CHIAKI', '千亞紀', '千亜紀'].filter((n) => n !== characterNames[locale]),
+            alternateName: [
+              'CHiAKi',
+              'CHIAKI',
+              'Chiaki',
+              '千亞紀',
+              '千亜紀',
+              'チアキ',
+              '千亞紀 CHiAKi',
+              '千亜紀 CHiAKi',
+              'CHiAKi (DiffSinger)',
+              'Chiaki DiffSinger',
+            ].filter((n) => n !== characterNames[locale]),
             description,
             image: `${SITE_URL}/assets/works/voicebank/portrait.webp`,
             url: pageUrl,
@@ -252,7 +263,16 @@ const PageMeta = ({ override }: { override?: PageMetaOverride }) => {
           {
             '@type': 'CreativeWork',
             '@id': `${SITE_URL}/character/chiaki#voicebank`,
-            name: 'Chiaki DiffSinger voicebank',
+            name: 'CHiAKi DiffSinger voicebank',
+            alternateName: [
+              'CHiAKi (DiffSinger)',
+              '千亞紀 CHiAKi (DiffSinger)',
+              '千亜紀 CHiAKi (DiffSinger)',
+              'Chiaki DiffSinger voicebank',
+              '千亞紀 DiffSinger 聲庫',
+              '千亜紀 DiffSinger 音源',
+              'チアキ DiffSinger',
+            ],
             about: { '@id': `${SITE_URL}/character/chiaki#character` },
             inLanguage: LANGS.map((lang) => lang.tag),
             keywords: 'DiffSinger, OpenUtau, voicebank, singing voice synthesis, multilingual',

@@ -125,7 +125,7 @@ const ChiakiHero = () => {
       <noscript><style>{'.chiaki-block > * { opacity: 1 !important }'}</style></noscript>
       <Stage />
 
-      <Flex as="nav" aria-label="Chiaki" display={{ base: 'none', md: 'flex' }} position="absolute" zIndex={6} top="14px" right="64px" flexWrap="wrap" columnGap={7} fontSize="sm" fontWeight="medium" style={{ fontFamily: JOST }}>
+      <Flex as="nav" aria-label="CHiAKi" display={{ base: 'none', md: 'flex' }} position="absolute" zIndex={6} top="14px" right="64px" flexWrap="wrap" columnGap={7} fontSize="sm" fontWeight="medium" style={{ fontFamily: JOST }}>
         {NAV.map((id) => (
           <Link key={id} href={`#${id}`} py={3} letterSpacing=".12em" textDecoration="none" _hover={{ color: '#9a4609' }}>{id.toUpperCase()}</Link>
         ))}
@@ -169,7 +169,7 @@ const ChiakiHero = () => {
               <Span lang={nameLang} fontWeight="black" fontSize={{ base: '58px', md: 'clamp(64px, 6.6vw, 96px)' }} lineHeight="1.1" letterSpacing=".1em" writingMode={{ base: 'vertical-rl', md: 'horizontal-tb' }}>{t('chiakiPage.name')}</Span>
             </BlockReveal>
             <BlockReveal axis="y-mobile" delay={0.54}>
-              <Span fontWeight="medium" fontSize={{ base: '22px', md: 'clamp(44px, 4.6vw, 66px)' }} lineHeight={{ base: '1', md: '1.1' }} letterSpacing={{ base: '.24em', md: '.1em' }} writingMode={{ base: 'vertical-rl', md: 'horizontal-tb' }} style={{ fontFamily: JOST }}>CHIAKI</Span>
+              <Span fontWeight="medium" fontSize={{ base: '22px', md: 'clamp(44px, 4.6vw, 66px)' }} lineHeight={{ base: '1', md: '1.1' }} letterSpacing={{ base: '.24em', md: '.1em' }} writingMode={{ base: 'vertical-rl', md: 'horizontal-tb' }} style={{ fontFamily: JOST }}>CHiAKi</Span>
             </BlockReveal>
           </Flex>
         </Flex>
