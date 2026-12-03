@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { Flex, styled } from 'styled-system/jsx'
 import { localizedPath, type Locale, useI18n } from 'i18n'
 import { track } from 'lib/analytics'
-import { ORANGE, SNOW } from './chiakiData'
+import { INK, ORANGE, SNOW } from './chiakiData'
 
 const Span = styled.span
 const Button = styled.button
@@ -20,12 +20,17 @@ const CREDIT_FULL_HEAD: Record<Locale, string> = {
 }
 
 // Styled to match HashtagChip so the two rows read as one kit on the dark panel
-const CreditChip = ({ variant, lines }: { variant: 'short' | 'full'; lines: string[] }) => {
+const CreditChip = ({ variant, lines, from, light = false }: { variant: 'short' | 'full'; lines: string[]; from: 'publish' | 'download'; light?: boolean }) => {
   const { t } = useI18n()
   const [copied, setCopied] = useState(false)
   const timerRef = useRef<number | undefined>(undefined)
 
   useEffect(() => () => window.clearTimeout(timerRef.current), [])
+
+  // The download section is orange, so ink stands in for the orange accent there
+  const color = light ? INK : SNOW
+  const accent = light ? INK : ORANGE
+  const rest = light ? 'rgba(22,28,38,.45)' : 'rgba(238,242,245,.4)'
 
   return (
     <Button
@@ -35,7 +40,7 @@ const CreditChip = ({ variant, lines }: { variant: 'short' | 'full'; lines: stri
         setCopied(true)
         window.clearTimeout(timerRef.current)
         timerRef.current = window.setTimeout(() => setCopied(false), 1600)
-        track('credit-copy', { variant })
+        track('credit-copy', { variant, from })
       }}
       display="inline-flex"
       alignItems="center"
@@ -52,8 +57,8 @@ const CreditChip = ({ variant, lines }: { variant: 'short' | 'full'; lines: stri
       cursor="pointer"
       transition="border-color .2s ease"
       title={t('chiakiPage.terms.creditCopy')}
-      style={{ color: SNOW, border: `1.5px solid ${copied ? ORANGE : 'rgba(238,242,245,.4)'}` }}
-      _hover={{ borderColor: `${ORANGE} !important` }}
+      style={{ color, border: `1.5px solid ${copied ? accent : rest}`, '--chip-accent': accent } as CSSProperties}
+      _hover={{ borderColor: 'var(--chip-accent) !important' }}
     >
       <Span display="flex" flexDirection="column" minW="0" overflowWrap="anywhere">
         <Span>{lines[0]}</Span>
@@ -78,9 +83,28 @@ export const CreditRow = () => {
       {items.map(({ variant, labelKey, lines }) => (
         <Flex key={variant} flexDirection={{ base: 'column', sm: 'row' }} alignItems={{ base: 'flex-start', sm: 'center' }} gap={{ base: 2, sm: 3 }} width={{ base: '100%', sm: 'auto' }}>
           <Span fontSize="13px" fontWeight="bold" whiteSpace="nowrap">{t(labelKey)}</Span>
-          <CreditChip variant={variant} lines={lines} />
+          <CreditChip variant={variant} lines={lines} from="publish" />
         </Flex>
       ))}
+    </Flex>
+  )
+}
+
+// Shown under the download buttons, so the terms and the credit are seen before the file is
+export const DownloadNotice = () => {
+  const { t, locale } = useI18n()
+  const [before, after] = t('chiakiPage.sing.agree').split('{terms}')
+  return (
+    <Flex flexDirection="column" alignItems="flex-start" gap={3} fontSize="14px" lineHeight="1.8">
+      <Span>
+        {before}
+        <styled.a href="#terms" fontWeight="bold" textDecoration="underline" textUnderlineOffset="3px" _hover={{ opacity: 0.7 }}>{t('chiakiPage.sections.terms')}</styled.a>
+        {after}
+      </Span>
+      <Flex flexDirection={{ base: 'column', sm: 'row' }} alignItems={{ base: 'stretch', sm: 'center' }} gap={{ base: 2, sm: 3 }} alignSelf={{ base: 'stretch', sm: 'flex-start' }}>
+        <Span fontWeight="bold">{t('chiakiPage.sing.creditAsk')}</Span>
+        <CreditChip variant="short" lines={[CREDIT_SHORT[locale]]} from="download" light />
+      </Flex>
     </Flex>
   )
 }

@@ -1322,6 +1322,8 @@
       "pluginDesc": "OpenUtau-Chiaki 已經內建這些音素器，不用另外安裝。官方 OpenUtau 沒有內建芬蘭文、拉丁文和實驗性語言的音素器；zip 裡每個語言一個 DLL，挑需要的放進 Plugins 資料夾就好。",
       "heading": "請讓我來唱，\n您寫的歌。",
       "free": "免費 / 可商用 / 不需申請",
+      "agree": "下載即表示同意{terms}。",
+      "creditAsk": "發表作品時須標示 credit：",
       "moreVersions": "更多版本",
       "voicebankOnly": "單獨下載聲庫",
       "downloadLabel": "下載 OpenUtau-Chiaki Ver.",

@@ -1310,6 +1310,8 @@
       "pluginDesc": "OpenUtau-Chiaki には内蔵済みです。公式 OpenUtau にはフィンランド語・ラテン語・実験段階の言語の音素器がないため、必要な言語の DLL だけを Plugins フォルダに入れてください。",
       "heading": "あなたの歌を、\nわたくしに歌わせてください。",
       "free": "無料 / 商用可 / 申請不要",
+      "agree": "ダウンロードした時点で{terms}に同意したものとします。",
+      "creditAsk": "作品公開時はクレジット表記が必要です：",
       "moreVersions": "ほかのバージョン",
       "voicebankOnly": "音源のみ",
       "downloadLabel": "OpenUtau-Chiaki Ver. をダウンロード",

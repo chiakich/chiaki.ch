@@ -5,7 +5,7 @@ import { umamiAttrs } from 'lib/analytics'
 import { INK, JOST, ORANGE, SNOW } from './chiakiData'
 import { Container, DownArrow, Gauge, Pill, Reveal, RightArrow } from './parts'
 import { HashtagRow, shareUrl } from './Hashtags'
-import { CreditRow } from './Credits'
+import { CreditRow, DownloadNotice } from './Credits'
 
 const KOFI = 'https://ko-fi.com/chiakic'
 
@@ -79,6 +79,9 @@ const ChiakiSing = () => {
               <styled.a href="#other-editors" onClick={openOtherEditors} display="inline-flex" alignItems="center" minH="44px" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }} {...umamiAttrs('voicebank-more', { target: 'voicebank-only' })}>{t('chiakiPage.sing.voicebankOnly')} ↓</styled.a>
             </Flex>
             <Text mt={-4} fontFamily="mono" fontSize="xs" letterSpacing={{ base: '.18em', _en: '.04em' }}>{t('chiakiPage.sing.free')}</Text>
+            <Box mt={-2} pt={5} style={{ borderTop: `1px solid ${RULE}` }}>
+              <DownloadNotice />
+            </Box>
           </Reveal>
 
           <Reveal flex="1 1 420px" minW="0" delay={0.15}>
@@ -103,7 +106,7 @@ const ChiakiSing = () => {
           </Details>
         </Reveal>
 
-        {/* Last in the section so it never reads as a paywall, and the other-editors fold stays attached to the downloads */}
+        {/* Last in the section so the other-editors fold stays attached to the downloads */}
         <Reveal id="publish" scrollMarginTop="72px" mt={{ base: 14, md: 20 }} clipPath="polygon(0 0, 100% 0, 100% 100%, 28px 100%, 0 calc(100% - 28px))" style={{ backgroundColor: INK, color: SNOW }}>
           <Flex flexDirection="column" gap={{ base: 6, md: 8 }} px={{ base: 6, md: 12 }} pt={{ base: 8, md: 10 }}>
             <Flex flexDirection="column" gap={4} maxW="50em">

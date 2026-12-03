@@ -1316,6 +1316,8 @@
       "pluginDesc": "Built into OpenUtau-Chiaki. Official OpenUtau lacks phonemizers for Finnish, Latin and the Experimental languages; copy just the DLLs you need into its Plugins folder.",
       "heading": "Let me sing\nthe songs you write.",
       "free": "Free / Commercial OK / No sign-up",
+      "agree": "By downloading, you agree to the {terms}.",
+      "creditAsk": "Credit required when publishing:",
       "moreVersions": "More versions",
       "voicebankOnly": "Voicebank only",
       "downloadLabel": "Download OpenUtau-Chiaki Ver.",
