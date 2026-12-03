@@ -8,7 +8,7 @@ import PageMeta from 'components/PageMeta'
 import TopBar from 'components/TopBar'
 import LanguageSuggest from 'components/nav/LanguageSuggest'
 import { LocaleProvider, type Locale, locales } from 'i18n'
-import { flushPendingEvents, UMAMI_DOMAINS, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from 'lib/analytics'
+import { flushPendingEvents, UMAMI_BEFORE_SEND, UMAMI_DOMAINS, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from 'lib/analytics'
 import '../styled-system/styles.css'
 
 declare global {
@@ -68,6 +68,7 @@ function MyApp({ Component, pageProps }: AppProps) {
           data-domains={UMAMI_DOMAINS}
           // In-page anchors like #download would otherwise count as extra pageviews
           data-exclude-hash="true"
+          data-before-send={UMAMI_BEFORE_SEND}
           strategy="afterInteractive"
           onLoad={flushPendingEvents}
         />

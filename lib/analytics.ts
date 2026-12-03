@@ -8,9 +8,40 @@ export const UMAMI_DOMAINS = 'chiaki.ch'
 
 type EventData = Record<string, string | number | boolean>
 
+type UmamiPayload = { name?: string; referrer?: string } & Record<string, unknown>
+
 declare global {
   interface Window {
     umami?: { track: (event: string, data?: EventData) => void }
+    umamiBeforeSend?: (type: string, payload: UmamiPayload) => UmamiPayload
+  }
+}
+
+export const UMAMI_BEFORE_SEND = 'umamiBeforeSend'
+
+// Our own client-side redirects (e.g. the 404 typo fix) would otherwise credit the visit to chiaki.ch instead of the real source
+const CARRIED_REFERRER_KEY = 'umami.carried-referrer'
+
+export const carryReferrer = () => {
+  const { referrer } = document
+  if (!referrer || referrer.startsWith(window.location.origin)) return
+  try {
+    sessionStorage.setItem(CARRIED_REFERRER_KEY, referrer)
+  } catch {}
+}
+
+if (typeof window !== 'undefined') {
+  window.umamiBeforeSend = (type, payload) => {
+    // Pageviews are sent as type "event" without a name
+    if (type !== 'event' || payload.name) return payload
+    try {
+      const referrer = sessionStorage.getItem(CARRIED_REFERRER_KEY)
+      if (referrer) {
+        sessionStorage.removeItem(CARRIED_REFERRER_KEY)
+        return { ...payload, referrer }
+      }
+    } catch {}
+    return payload
   }
 }
 
