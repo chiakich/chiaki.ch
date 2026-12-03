@@ -1294,7 +1294,16 @@
       "play": "再生",
       "pause": "一時停止",
       "prev": "前の曲",
-      "next": "次の曲"
+      "next": "次の曲",
+      "feedbackAsk": "{lang}が母語の方へ：この発音はどう聞こえますか？",
+      "feedbackThanks": "ご協力ありがとうございます！",
+      "verdict": {
+        "natural": "自然",
+        "accented": "訛りはあるけどOK",
+        "off": "一部の音が違う",
+        "wrong": "聞き取れない／別の言葉に聞こえる"
+      },
+      "feedbackRedo": "選び直す"
     },
     "sing": {
       "otherEditors": "ほかの DiffSinger エディターで使う",
@@ -1504,6 +1513,7 @@
       "body": "Hi！涼風千秋です。千亜紀の中の人で、デザイナー、声の提供者、ソフトウェアエンジニア、機械学習エンジニアをしています。絵を描くこと、プログラミング、そしてかっこいいものを作るのが好きです！",
       "x": "Follow me on X",
       "more": "About Me"
-    }
+    },
+    "backToTop": "トップへ戻る"
   }
 }

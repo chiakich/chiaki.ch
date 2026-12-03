@@ -1,5 +1,5 @@
 import Head from 'next/head'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { css } from 'styled-system/css'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { IMPROVE_EMAIL } from './voicebankData'
@@ -99,6 +99,44 @@ const Footer = () => {
   )
 }
 
+const BackToTop = () => {
+  const { t } = useI18n()
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setShown(window.scrollY > window.innerHeight)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return (
+    <styled.button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0 })}
+      aria-label={t('chiakiPage.backToTop')}
+      position="fixed"
+      right={{ base: 4, md: 8 }}
+      bottom={{ base: 4, md: 8 }}
+      zIndex={20}
+      width="48px"
+      height="48px"
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      cursor="pointer"
+      transition="opacity .3s, transform .3s, visibility .3s, color .2s"
+      borderRadius="50%"
+      boxShadow="0 2px 12px rgba(22,28,38,.18)"
+      _hover={{ color: '#df8a42' }}
+      _motionReduce={{ transition: 'none' }}
+      backgroundColor="white"
+      color="#161c26"
+      style={{ opacity: shown ? 1 : 0, transform: shown ? 'none' : 'translateY(12px)', visibility: shown ? 'visible' : 'hidden' }}
+    >
+      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden><path d="M8 2 2 8l1.4 1.4L7 5.8V14h2V5.8l3.6 3.6L14 8z" fill="currentColor" /></svg>
+    </styled.button>
+  )
+}
+
 const TRACKED_SECTIONS = ['profile', 'listen', 'languages', 'design', 'spec', 'download', 'terms', 'song', 'vocoder', 'producer']
 // A section counts once it holds the middle of the viewport for a second, so smooth-scroll fly-throughs from the hero CTAs don't register
 const DWELL_MS = 1000
@@ -159,6 +197,7 @@ const ChiakiPage = () => {
       <ChiakiVocoder />
       <ChiakiAbout />
       <Footer />
+      <BackToTop />
     </Box>
   )
 }

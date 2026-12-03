@@ -35,7 +35,19 @@ const barHeights = (seed: number) => {
   })
 }
 
-const RoundButton = ({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) => (
+type Verdict = 'natural' | 'accented' | 'off' | 'wrong'
+const VERDICTS: Verdict[] = ['natural', 'accented', 'off', 'wrong']
+const RATED_KEY = 'chiakiDemoRated'
+
+const readRated = (): Record<string, Verdict> => {
+  try {
+    return JSON.parse(localStorage.getItem(RATED_KEY) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+
+const RoundButton =({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) => (
   <Button type="button" onClick={onClick} aria-label={label} width="56px" height="56px" borderRadius="50%" border="1px solid rgba(238,242,245,.6)" display="flex" alignItems="center" justifyContent="center" cursor="pointer" color="inherit">
     {children}
   </Button>
@@ -49,10 +61,27 @@ const ChiakiDemo = () => {
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [rated, setRated] = useState<Record<string, Verdict>>({})
+  const [redoing, setRedoing] = useState<string | null>(null)
   const current = LANGS[idx]
   const bars = useMemo(() => barHeights(idx), [idx])
+  const verdict = redoing === current.code ? undefined : rated[current.code]
+  const [askBefore, askAfter] = t('chiakiPage.demo.feedbackAsk').split('{lang}')
 
   useEffect(() => () => audioRef.current?.pause(), [])
+  useEffect(() => setRated(readRated()), [])
+
+  const rate = (next: Verdict) => {
+    const previous = rated[current.code]
+    // listened drops votes cast without playing; previous lets a revote cancel the earlier one in the stats
+    track('demo-feedback', { lang: current.code, verdict: next, listened: loadedRef.current === idx, ...(previous && { previous }) })
+    const updated = { ...rated, [current.code]: next }
+    setRated(updated)
+    setRedoing(null)
+    try {
+      localStorage.setItem(RATED_KEY, JSON.stringify(updated))
+    } catch {}
+  }
 
   const play = (next: number, auto = false) => {
     const audio = audioRef.current ?? (audioRef.current = new Audio())
@@ -213,6 +242,30 @@ const ChiakiDemo = () => {
               </Flex>
             </Box>
           </Box>
+
+          <Flex flexWrap="wrap" alignItems="center" columnGap={3} rowGap={2} mx={{ base: 5, md: 12 }} mb={9} fontSize="sm" aria-live="polite" style={{ color: MIST }}>
+            <Span>
+              {askBefore}
+              <Span lang={current.tag} style={{ color: SNOW }}>{current.native}</Span>
+              {askAfter}
+            </Span>
+            {verdict ? (
+              <Flex alignItems="center" gap={3}>
+                <Span style={{ color: ORANGE }}>{t('chiakiPage.demo.feedbackThanks')}</Span>
+                <Button type="button" onClick={() => setRedoing(current.code)} fontSize="12px" cursor="pointer" color="inherit" textDecoration="underline" textUnderlineOffset="3px" _hover={{ color: 'white' }}>
+                  {t('chiakiPage.demo.feedbackRedo')}
+                </Button>
+              </Flex>
+            ) : (
+              <Flex flexWrap="wrap" gap={1}>
+                {VERDICTS.map((v) => (
+                  <Button key={v} type="button" onClick={() => rate(v)} px={2} py="6px" fontSize="13px" cursor="pointer" color="inherit" transition="background-color .2s, color .2s" _hover={{ color: 'white', backgroundColor: 'rgba(238,242,245,.12)' }} _focusVisible={{ color: 'white', backgroundColor: 'rgba(238,242,245,.12)' }}>
+                    {t(`chiakiPage.demo.verdict.${v}`)}
+                  </Button>
+                ))}
+              </Flex>
+            )}
+          </Flex>
         </Reveal>
       </Container>
     </Box>

@@ -1300,7 +1300,16 @@
       "play": "Play",
       "pause": "Pause",
       "prev": "Previous song",
-      "next": "Next song"
+      "next": "Next song",
+      "feedbackAsk": "Native {lang} speaker? How does this sound?",
+      "feedbackThanks": "Thanks for the feedback!",
+      "verdict": {
+        "natural": "Natural",
+        "accented": "Accented but OK",
+        "off": "Some sounds are off",
+        "wrong": "Unclear / sounds like another word"
+      },
+      "feedbackRedo": "Change"
     },
     "sing": {
       "otherEditors": "Use another DiffSinger editor",
@@ -1555,6 +1564,7 @@
       "body": "Hi! I’m Chiaki Suzukaze, the designer, voice provider, software engineer and machine learning engineer behind CHiAKi. I love drawing, coding and making cool things!",
       "x": "Follow me on X",
       "more": "About Me"
-    }
+    },
+    "backToTop": "Back to top"
   }
 }

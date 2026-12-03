@@ -1306,7 +1306,16 @@
       "play": "播放",
       "pause": "暫停",
       "prev": "上一首",
-      "next": "下一首"
+      "next": "下一首",
+      "feedbackAsk": "{lang} 是您的母語嗎？這段發音聽起來：",
+      "feedbackThanks": "謝謝您的回饋！",
+      "verdict": {
+        "natural": "自然",
+        "accented": "有腔調但還行",
+        "off": "有些音不太對",
+        "wrong": "聽不懂／像別的字"
+      },
+      "feedbackRedo": "重選"
     },
     "sing": {
       "otherEditors": "使用其他 DiffSinger 編輯器",
@@ -1561,6 +1570,7 @@
       "body": "Hi！我是涼風千秋，千亞紀背後的設計師、聲音提供者、軟體工程師、機器學習工程師。我喜歡畫畫、寫程式，跟做很酷的東西！",
       "x": "Follow me on X",
       "more": "About Me"
-    }
+    },
+    "backToTop": "回到頂部"
   }
 }
