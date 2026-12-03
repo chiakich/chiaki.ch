@@ -74,7 +74,7 @@ export const langsOf = (tier: Tier) =>
 export const PARAMS = ['TENC', 'GENC', 'VELC', 'PEXP', 'BREC']
 
 export type TermStatus = 'ok' | 'ask' | 'no'
-export const TERM_STATUSES: TermStatus[] = ['ok', 'ok', 'ok', 'ok', 'ask', 'no', 'no', 'no']
+export const TERM_STATUSES: TermStatus[] = ['ok', 'ok', 'ok', 'ok', 'ask', 'ask', 'no', 'no']
 
 export const TERM_COLORS: Record<TermStatus, { color: string; bg: string; mark: string }> = {
   ok: { color: '#256b43', bg: 'rgba(37,107,67,.12)', mark: '✓' },
