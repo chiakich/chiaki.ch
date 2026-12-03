@@ -1,6 +1,6 @@
 import Head from 'next/head'
 import { useEffect, useState } from 'react'
-import { css } from 'styled-system/css'
+import { css, cx } from 'styled-system/css'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { IMPROVE_EMAIL } from './voicebankData'
 import { useI18n } from 'i18n'
@@ -37,6 +37,12 @@ const pageFont = css({
   'html:lang(en) &': { '--cjk': "'Noto Sans', 'Noto Sans TC'" },
   '& [lang=ja]': { '--cjk': "'Noto Sans JP', 'Noto Sans TC'" },
   ...JA_FAMILY,
+})
+
+// Sections flagged by useOffscreenPause stop their looping CSS animations, and the snow layers (each a full-section GPU texture) are dropped entirely
+const OFFSCREEN = css({
+  '& [data-offscreen] *, & [data-offscreen] *::before, & [data-offscreen] *::after': { animationPlayState: 'paused !important' },
+  '& [data-offscreen] [data-snow]': { display: 'none' },
 })
 
 const QUOTES = encodeURIComponent('‘’“”')
@@ -166,12 +172,24 @@ const useSectionViews = () => {
   }, [])
 }
 
+// The margin lets the snow re-raster before it scrolls into view
+const useOffscreenPause = () => {
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => target.toggleAttribute('data-offscreen', !isIntersecting))
+    }, { rootMargin: '50% 0px' })
+    document.querySelectorAll('[data-chiaki-page] > section, [data-chiaki-page] > footer').forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+}
+
 const ChiakiPage = () => {
   const { locale } = useI18n()
   useSectionViews()
+  useOffscreenPause()
   return (
     // Long page exceeds justfont's per-font subset cap, so skip the loader and use Google's Noto
-    <Box data-jf-skip data-smooth-scroll className={pageFont} position="relative" minHeight="100vh" overflowX="clip" pt="44px" style={{ backgroundColor: SNOW, color: INK }}>
+    <Box data-jf-skip data-smooth-scroll data-chiaki-page className={cx(pageFont, OFFSCREEN)} position="relative" minHeight="100vh" overflowX="clip" pt="44px" style={{ backgroundColor: SNOW, color: INK }}>
       <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

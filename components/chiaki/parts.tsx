@@ -26,7 +26,7 @@ export const Container = (props: ComponentProps<typeof Box>) => (
 
 // Falling exactly one tile height keeps the loop seamless; sway runs on its own clock so flakes don't move in lockstep
 export const Snow = () => (
-  <Box aria-hidden position="absolute" inset="0" overflow="hidden" pointerEvents="none">
+  <Box data-snow aria-hidden position="absolute" inset="0" overflow="hidden" pointerEvents="none">
     {SNOW_LAYERS.map((layer, index) => (
       <Box
         key={layer.width}
@@ -45,7 +45,6 @@ export const Snow = () => (
           left="0"
           right="0"
           bottom="0"
-          willChange="transform"
           _motionReduce={{ animation: 'none' }}
           style={{
             top: -layer.height,
