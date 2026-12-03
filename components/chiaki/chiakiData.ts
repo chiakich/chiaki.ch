@@ -25,13 +25,17 @@ const seeded = (seed: number) => () => {
 const flakes = (seed: number, count: number, width: number, height: number, radius: [number, number], alpha: [number, number]) => {
   const rand = seeded(seed)
   const pad = radius[1] + 1
-  return Array.from({ length: count }, () => {
+  const dots = Array.from({ length: count }, () => {
     const x = pad + rand() * (width - pad * 2)
     const y = pad + rand() * (height - pad * 2)
     const r = radius[0] + rand() * (radius[1] - radius[0])
     const a = alpha[0] + rand() * (alpha[1] - alpha[0])
-    return `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, rgba(255,255,255,${a.toFixed(2)}) ${r.toFixed(1)}px, transparent ${(r + 0.7).toFixed(1)}px)`
-  }).join(', ')
+    // +0.35 stands in for the old gradient's 0.7px soft edge
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r + 0.35).toFixed(2)}" fill-opacity="${a.toFixed(2)}"/>`
+  }).join('')
+  // One SVG tile rasterises once and repeats as a bitmap; dozens of stacked radial-gradients repainted on every tile
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><g fill="#fff">${dots}</g></svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
 }
 
 // Large tiles with scattered flakes so the repeat doesn't read as a grid; height doubles as fall distance
