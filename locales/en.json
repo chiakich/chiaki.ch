@@ -1412,13 +1412,14 @@
           "text": "shONe’s portrait and icon may be used for anything related to the voicebank, such as articles introducing it or songs made with CHiAKi. Uses unrelated to the voicebank are not allowed."
         }
       ],
-      "credit": "When publishing, credit as",
       "creditShort": "Short",
       "creditFull": "Description (with link)",
       "creditCopy": "Copy credit",
       "contact": "For special licensing or collaborations, email",
       "readMore": "+ Read the full terms",
-      "collapse": "− Collapse"
+      "collapse": "− Collapse",
+      "creditNote": "When publishing, credit as “{credit}”.",
+      "creditLink": "Copy the credit"
     },
     "looks": {
       "default": "Default outfit",
@@ -1540,15 +1541,13 @@
       }
     },
     "hashtag": {
-      "ask": "If you like her singing, adding the hashtag when you post your work, or sharing CHiAKi with friends, is the best support!",
       "works": "Works",
       "art": "Fan art",
       "copy": "Copy hashtag",
       "copyShort": "Copy",
       "copied": "Copied",
       "shareText": "CHiAKi, a free AI singing voicebank you can use commercially",
-      "shareButton": "Share on X",
-      "terms": "Add the hashtag too, so more people can find your work"
+      "shareButton": "Share on X"
     },
     "vocoder": {
       "title": "What is a vocoder?",
@@ -1565,6 +1564,13 @@
       "x": "Follow me on X",
       "more": "About Me"
     },
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "publish": {
+      "lead": "When you publish work made with CHiAKi, please credit the voicebank. Adding the hashtag or sharing CHiAKi with friends is the best support!",
+      "credit": "Credit",
+      "required": "Required",
+      "hashtag": "Hashtag",
+      "welcome": "Appreciated"
+    }
   }
 }

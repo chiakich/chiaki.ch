@@ -55,7 +55,7 @@ export const HashtagChip = ({ tag, dark = false }: { tag: string; dark?: boolean
 export const HashtagRow = ({ dark = false }: { dark?: boolean }) => {
   const { t } = useI18n()
   return (
-    <Flex flexWrap="wrap" alignItems="center" columnGap={6} rowGap={3}>
+    <Flex flexDirection="column" alignItems="flex-start" gap={3}>
       {([[WORKS_TAG, 'works'], [ART_TAG, 'art']] as const).map(([tag, label]) => (
         <Flex key={tag} flexDirection={{ base: 'column', sm: 'row' }} alignItems={{ base: 'flex-start', sm: 'center' }} gap={{ base: 2, sm: 3 }}>
           <Span fontSize="13px" fontWeight="bold" whiteSpace="nowrap">{t(`chiakiPage.hashtag.${label}`)}</Span>

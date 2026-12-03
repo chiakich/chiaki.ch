@@ -1418,13 +1418,14 @@
           "text": "shONe 的立繪與圖示授權用於所有與本聲庫相關的用途，例如介紹文章、用本聲庫製作的曲子；與本聲庫無關的用途則禁止。"
         }
       ],
-      "credit": "發表作品時請標示",
       "creditShort": "精簡版",
       "creditFull": "簡介欄用（含連結）",
       "creditCopy": "複製 credit",
       "contact": "需要特別授權或合作，請來信",
       "readMore": "+ 閱讀全文",
-      "collapse": "− 收合"
+      "collapse": "− 收合",
+      "creditNote": "發表作品時，請標示「{credit}」。",
+      "creditLink": "複製標示文字"
     },
     "looks": {
       "default": "基本衣裝",
@@ -1546,15 +1547,13 @@
       }
     },
     "hashtag": {
-      "ask": "如果你喜歡她的歌，發表作品時加上 hashtag，或把千亞紀分享給朋友，就是最大的支持！",
       "works": "作品",
       "art": "Fan art",
       "copy": "複製 hashtag",
       "copyShort": "複製",
       "copied": "已複製",
       "shareText": "免費、可商用的 AI 歌聲聲庫「千亞紀」",
-      "shareButton": "分享到 X",
-      "terms": "也歡迎加上 hashtag，讓更多人找到你的作品"
+      "shareButton": "分享到 X"
     },
     "vocoder": {
       "title": "什麼是 Vocoder（聲碼器）？",
@@ -1571,6 +1570,13 @@
       "x": "Follow me on X",
       "more": "About Me"
     },
-    "backToTop": "回到頂部"
+    "backToTop": "回到頂部",
+    "publish": {
+      "lead": "用千亞紀發表作品時，請標示聲庫名稱。如果再加上 hashtag，或把千亞紀分享給朋友，就是最大的支持！",
+      "credit": "標示聲庫",
+      "required": "必要",
+      "hashtag": "加上 hashtag",
+      "welcome": "歡迎"
+    }
   }
 }
