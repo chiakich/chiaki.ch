@@ -5,7 +5,7 @@ import { umamiAttrs } from 'lib/analytics'
 import { INK, JOST, ORANGE, SNOW } from './chiakiData'
 import { Container, DownArrow, Gauge, Pill, Reveal, RightArrow } from './parts'
 import { HashtagRow, shareUrl } from './Hashtags'
-import { CreditRow, DownloadNotice } from './Credits'
+import { CreditRow, DownloadCredit } from './Credits'
 
 const KOFI = 'https://ko-fi.com/chiakic'
 
@@ -57,6 +57,7 @@ const AltBlock = ({ title, desc, steps, href, label, file, mirror }: { title: st
 
 const ChiakiSing = () => {
   const { locale, t } = useI18n()
+  const [agreeBefore, agreeAfter] = t('chiakiPage.sing.agree').split('{terms}')
   return (
     <Box as="section" id="download" scrollMarginTop="72px" position="relative" overflow="hidden" pt={{ base: 20, md: '130px' }} pb={{ base: 20, md: '210px' }} style={{ backgroundColor: ORANGE, color: INK }}>
       <Text aria-hidden position="absolute" left="40px" bottom="-26px" fontWeight="bold" fontSize={{ base: '5.5rem', md: 'clamp(5.5rem, 16vw, 14.5rem)' }} lineHeight="0.9" whiteSpace="nowrap" color="transparent" style={{ fontFamily: JOST, WebkitTextStroke: '1.5px rgba(22,28,38,.3)' }}>DOWNLOAD</Text>
@@ -78,9 +79,16 @@ const ChiakiSing = () => {
               <styled.a href={RELEASES} target="_blank" rel="noreferrer" display="inline-flex" alignItems="center" minH="44px" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }} {...umamiAttrs('voicebank-more', { target: 'releases' })}>{t('chiakiPage.sing.moreVersions')} ↗</styled.a>
               <styled.a href="#other-editors" onClick={openOtherEditors} display="inline-flex" alignItems="center" minH="44px" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }} {...umamiAttrs('voicebank-more', { target: 'voicebank-only' })}>{t('chiakiPage.sing.voicebankOnly')} ↓</styled.a>
             </Flex>
-            <Text mt={-4} fontFamily="mono" fontSize="xs" letterSpacing={{ base: '.18em', _en: '.04em' }}>{t('chiakiPage.sing.free')}</Text>
-            <Box mt={-2} pt={5} style={{ borderTop: `1px solid ${RULE}` }}>
-              <DownloadNotice />
+            <Flex mt={-4} flexWrap="wrap" columnGap="1em" rowGap={1} fontFamily="mono" fontSize="xs" lineHeight="1.8" letterSpacing={{ base: '.18em', _en: '.04em' }}>
+              <Text>{t('chiakiPage.sing.free')}</Text>
+              <Text>
+                {agreeBefore}
+                <styled.a href="#terms" fontWeight="bold" textDecoration="underline" textUnderlineOffset="3px" _hover={{ opacity: 0.7 }}>{t('chiakiPage.sections.terms')}</styled.a>
+                {agreeAfter}
+              </Text>
+            </Flex>
+            <Box mt={-3}>
+              <DownloadCredit />
             </Box>
           </Reveal>
 
