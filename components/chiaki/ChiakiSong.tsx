@@ -22,6 +22,8 @@ const DURATION = 259.5
 const LEAD_IN = 0.25
 // How long a finished line stays lit before it fades
 const HOLD = 1.2
+// Few listeners sit through the outro, so most of the song counts as a full listen
+const LISTENED_RATIO = 0.7
 
 // Seeded so server and client scatter the same motes over the whole illustration
 const MOTES = (() => {
@@ -74,6 +76,7 @@ const ChiakiSong = () => {
   const audioRef = useRef<HTMLAudioElement>(null)
   // Counts listeners, not every pause/resume
   const playedRef = useRef(false)
+  const listenedRef = useRef({ seconds: 0, last: 0, sent: false })
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(DURATION)
@@ -145,10 +148,21 @@ const ChiakiSong = () => {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || DURATION)}
-        onEnded={() => {
-          setTime(duration)
-          track('song-complete')
+        // Skipped-over audio is not listened time
+        onSeeking={(event) => { listenedRef.current.last = event.currentTarget.currentTime }}
+        onTimeUpdate={(event) => {
+          const { currentTime, paused, seeking } = event.currentTarget
+          const listened = listenedRef.current
+          const delta = currentTime - listened.last
+          listened.last = currentTime
+          if (paused || seeking || listened.sent || delta <= 0) return
+          listened.seconds += delta
+          if (listened.seconds >= duration * LISTENED_RATIO) {
+            listened.sent = true
+            track('song-listened')
+          }
         }}
+        onEnded={() => setTime(duration)}
       />
 
       <Container position="relative">
