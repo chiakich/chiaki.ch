@@ -1,5 +1,5 @@
 import Head from 'next/head'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { css, cx } from 'styled-system/css'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { IMPROVE_EMAIL } from './voicebankData'
@@ -56,12 +56,23 @@ const JA_TEXT = encodeURIComponent([...new Set([
   ...LANGS.filter((lang) => lang.tag === 'ja').map((lang) => lang.native + lang.song),
 ].join('').replace(/\s/g, ''))].join(''))
 
-const CREDITS: [string, string][] = [
+// CC BY requires links to the source and the license itself
+const CreditLink = ({ href, children }: { href: string; children: ReactNode }) => (
+  <Link href={href} target="_blank" rel="noopener noreferrer" textDecoration="underline" textUnderlineOffset="3px">{children}</Link>
+)
+
+const CREDITS: [string, ReactNode][] = [
   ['VOICE', 'CHiAKi'],
   ['ILLUSTRATION', 'shONe'],
-  ['EDITOR', 'OpenUtau-Chiaki — based on OpenUtau'],
+  ['EDITOR', 'OpenUtau-Chiaki — based on OpenUtau (MIT)'],
   ['VOCODER', 'Chiaki-Vocoder — Chiaki.C (Apache-2.0)'],
-  ['ENGINE', 'DiffSinger — Team OpenVPI'],
+  ['ENGINE', 'DiffSinger — Team OpenVPI (Apache-2.0)'],
+  ['MULTILINGUAL', <><CreditLink href="https://github.com/OpenBMB/VoxCPM">VoxCPM2</CreditLink> — OpenBMB (<CreditLink href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</CreditLink>)</>],
+  ['DATASETS', <>
+    Nitech Japanese Speech Database &quot;NIT SONG070 F001&quot;, Nagoya Institute of Technology (<CreditLink href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</CreditLink>)
+    <br />
+    <CreditLink href="https://zenodo.org/records/1442513">VocalSet</CreditLink> — Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo (<CreditLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</CreditLink>)
+  </>],
 ]
 
 const EdgeStripe = ({ side }: { side: 'left' | 'right' }) => (
