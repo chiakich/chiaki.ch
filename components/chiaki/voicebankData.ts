@@ -17,7 +17,7 @@ export const DOWNLOADS: Record<'appWindows' | 'appMac' | 'zip' | 'phonemizers', 
 
 export const IMPROVE_EMAIL = 'voice@chiaki.ch'
 
-export const demoSrc = (code: string) => `/assets/works/voicebank/demos/${code.toLowerCase()}.m4a?v=1.8`
+export const demoSrc = (code: string) => `/assets/works/voicebank/demos/${code.toLowerCase()}.m4a?v=1.8.1`
 
 export const RENDER_STEPS: [string, number][] = [
   ['ACOUSTIC STEPS', 20],

@@ -3,10 +3,10 @@ export type Tier = 'native' | 'fluent' | 'learning'
 
 // Demo order doubles as the radio's station order
 export const LANGS: { code: string; native: string; song: string; tag: string; tier: Tier }[] = [
-  { code: 'JA', native: '日本語', song: 'さくらさくら', tag: 'ja', tier: 'native' },
+  { code: 'JA', native: '日本語', song: '鉄道唱歌', tag: 'ja', tier: 'native' },
   { code: 'ZH', native: '中文', song: '茉莉花', tag: 'zh-Hant', tier: 'native' },
   { code: 'EN', native: 'English', song: 'Scarborough Fair', tag: 'en', tier: 'native' },
-  { code: 'KO', native: '한국어', song: '아리랑', tag: 'ko', tier: 'fluent' },
+  { code: 'KO', native: '한국어', song: '도라지 타령', tag: 'ko', tier: 'fluent' },
   { code: 'FR', native: 'Français', song: 'Au clair de la lune', tag: 'fr', tier: 'fluent' },
   { code: 'ES', native: 'Español', song: 'La cucaracha', tag: 'es', tier: 'fluent' },
   { code: 'IT', native: 'Italiano', song: 'Fra Martino', tag: 'it', tier: 'fluent' },
