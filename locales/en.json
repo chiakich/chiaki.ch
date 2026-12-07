@@ -1211,31 +1211,30 @@
       ]
     },
     "terms": {
-      "updated": "2026-12-03",
+      "updated": "2026-12-07",
       "intro": "These terms apply to the CHiAKi voicebank (\"the voicebank\") and to any audio generated with it. By downloading or using the voicebank, you agree to these terms.",
       "sections": [
         {
           "title": "You may",
           "items": [
             "Create songs, speech, and other works with the voicebank, and publish or sell them, including commissions, games, advertising, and ad revenue.",
-            "Create works on any subject, including R-18 and political content.",
-            "Make derivative works of the CHiAKi character, and make and sell merchandise.",
+            "Create works on any subject, including R-18 and political content. The portrait and icon have their own rules; see [Portrait and icon].",
+            "Make derivative works of the CHiAKi character (name, personality, appearance and so on), and make and sell merchandise. Individuals and doujin circles are free to do so as doujin activity (doujin events, online shops, doujin consignment shops). For merchandise or works centered on the CHiAKi character made by companies (such as game characters, advertising or mascots), and for large-scale sales (such as wholesale to stores), email us first to discuss a collaboration. Works sung with the voicebank or that embed it are not affected.",
             "Embed the voicebank (including its portrait and icon) in games, apps, singing voice editors, notation software, online services and other works, and distribute or offer it as part of them. You may charge for the work, but not for the voicebank alone.",
-            "Train or build new models (singing, speech TTS, or voice conversion) from audio generated with the voicebank, and release them for free.",
-            "Use the portrait and icon drawn by shONe on pages and works related to the voicebank, such as introductory articles and the cover art or music video of a song made with CHiAKi."
+            "Use audio generated with the voicebank as a guide vocal, convert it into another voice with RVC or another voice conversion model, and publish or sell the result.",
+            "Train or build new models (singing, speech TTS, or voice conversion) from audio generated with the voicebank, and release them for free."
           ]
         },
         {
           "title": "When you use it",
           "items": [
-            "Credit the voicebank, e.g. \"Vocal: CHiAKi (DiffSinger)\" or \"Vocal: 千亞紀 CHiAKi (DiffSinger)\". If you can't credit it within the work, the description, end credits, or a related web page is fine.",
+            "Credit the voicebank, e.g. \"Vocal: CHiAKi (DiffSinger)\"; you may add \"千亞紀\". If you converted it into another voice, credit it as \"Guide Vocal: CHiAKi (DiffSinger)\". If you can't credit it within the work, the description, end credits, or a related web page is fine.",
             "When embedding the voicebank, show the credit and the voicebank version in the work or its documentation, and include these terms or a link to them.",
             "When embedding it, don't modify the model files (.onnx and embeds/) or deliberately change the voice. Converting, quantizing or optimizing the files to run them is fine, and so is adjusting configuration files and dictionaries for integration.",
             "If a work that embeds the voicebank charges its users, email voice@chiaki.ch with its name, publisher and a link. You don't need to wait for approval. If confidentiality prevents you from doing so beforehand, do so as soon as you can after release.",
             "Models trained on audio from the voicebank (\"derived models\") may be used for research and non-commercial purposes only. Contact us before selling a derived model or using one to make commercial works.",
             "When releasing a derived model, state that it is derived from CHiAKi, and don't name it \"CHiAKi\" or anything that could be mistaken for an official release.",
-            "A derived model's own terms must likewise prohibit impersonating CHiAKi or the creator and damaging the reputation of CHiAKi or the creator, restrict commercial use, and require the same of any further derived models.",
-            "To use the portrait or icon drawn by shONe for anything unrelated to the voicebank, contact us first. Both are copyrighted by shONe."
+            "A derived model's own terms must likewise prohibit impersonating CHiAKi or the creator and damaging the reputation of CHiAKi or the creator, restrict commercial use, and require the same of any further derived models."
           ]
         },
         {
@@ -1251,6 +1250,15 @@
           ]
         },
         {
+          "title": "Portrait and icon",
+          "items": [
+            "The voicebank's portrait and icon were drawn by shONe, who holds the copyright.",
+            "You may use them on pages and works related to the voicebank, such as introductory articles, the cover art or music video of a song made with CHiAKi, and works that embed the voicebank. For any other use, contact us first.",
+            "You may not use them on merchandise, or to express a political, religious, activist or other partisan position, or to suggest that shONe or CHiAKi supports one. For example, you may have CHiAKi sing a political song, but you may not use the portrait or icon in its cover art or music video.",
+            "Art you draw yourself from the character's settings is not restricted by this section. Tracing, editing or cropping the portrait or icon is."
+          ]
+        },
+        {
           "title": "Vocoder",
           "items": [
             "The bundled vocoder Chiaki-Vocoder is licensed under the Apache License 2.0. You may use it commercially, modify it and redistribute it, as long as LICENSE and NOTICE.txt are kept. The restrictions above on weight extraction, modifying model files and stand-alone distribution do not apply to the vocoder. Works made with the voicebank may be used commercially."
@@ -1260,7 +1268,7 @@
           "title": "Other",
           "items": [
             "If you violate these terms, the creator may ask you to fix the violation, take works down or stop using the voicebank. If it is not fixed within 30 days of notice, your permission to use the voicebank ends. For impersonation, fraud, defamation, insults or harassment, weight extraction, or illegal use, permission ends immediately.",
-            "These terms may be updated; the latest version applies to new use. Works already published and software versions already released are governed by the version in effect at that time. Later software releases and continuously offered services are governed by the latest version.",
+            "These terms may be updated. A downloaded copy of the voicebank is always governed by the terms bundled with it, regardless of later updates or the voicebank being discontinued.",
             "If you need different conditions (such as a written license), contact the creator.",
             "The voicebank is provided as is. The creator is not liable for any damage arising from its use.",
             "If translations differ, the Chinese version prevails."
@@ -1382,28 +1390,28 @@
       },
       "cards": [
         {
-          "title": "Commercial use",
+          "title": "Voicebank commercial use",
           "text": "Song sales, commissions, games and ads are all fine. No sign-up."
         },
         {
-          "title": "Fan works and merch",
-          "text": "Make and sell fan works, covers and merch."
+          "title": "Character fan works & merch",
+          "text": "Free for CHiAKi art you draw yourself. Companies or large-scale sales: email us first."
         },
         {
           "title": "R-18 & political themes",
-          "text": "No limits on subject matter."
+          "text": "Any subject, but the official art can't be used to express a partisan position."
         },
         {
           "title": "Embedding in products",
-          "text": "Fine in games, apps and editors, distributed with them. If the product is paid, let us know by email."
+          "text": "Fine in games, apps and editors. If the product is paid, email us."
         },
         {
           "title": "Training models",
           "text": "OK for research and non-profit. Ask first for commercial use."
         },
         {
-          "title": "Portrait & icon",
-          "text": "Free for anything related to the voicebank. Ask first for anything else."
+          "title": "Official art",
+          "text": "Fine for voicebank-related use; ask first otherwise. Not for merch."
         },
         {
           "title": "Impersonation & fakes",
@@ -1411,7 +1419,7 @@
         },
         {
           "title": "Redistributing",
-          "text": "To share it, link to the official download page."
+          "text": "Share this page's download link. Don't redistribute the voicebank on its own."
         }
       ],
       "creditShort": "Short",
@@ -1420,7 +1428,7 @@
       "contact": "For special licensing or collaborations, email",
       "readMore": "+ Read the full terms",
       "collapse": "− Collapse",
-      "creditNote": "When publishing, credit as “{credit}”.",
+      "creditNote": "When publishing, credit as “{credit}”. The terms bundled with your download stay valid; later updates don't change them.",
       "creditLink": "Copy the credit"
     },
     "looks": {
