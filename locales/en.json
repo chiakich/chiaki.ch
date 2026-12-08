@@ -1377,7 +1377,7 @@
       },
       "BREC": {
         "name": "Breathiness",
-        "desc": "Adds or reduces breathiness.",
+        "desc": "Adds or reduces breathiness. When you raise it, lower Tension as well for a more natural breathy voice (the +50 and +100 previews use Tension −25 and −50).",
         "low": "Less",
         "high": "More"
       }
