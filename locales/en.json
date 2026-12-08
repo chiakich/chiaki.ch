@@ -1359,9 +1359,9 @@
       },
       "GENC": {
         "name": "Gender",
-        "desc": "Voice thickness: up is more mature, down more youthful.",
+        "desc": "Up gives a boy voice: around +42 a light boy voice, +100 deeper. Down makes the voice thinner and younger, reaching its limit at −42.",
         "low": "Youthful",
-        "high": "Mature"
+        "high": "Boyish"
       },
       "VELC": {
         "name": "Consonant speed",
