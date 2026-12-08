@@ -5,7 +5,7 @@ export const PREVIEW_STEPS = 5
 // Index of the render that matches the voicebank's default for each curve
 export const PREVIEW_DEFAULT: Record<string, number> = { TENC: 2, GENC: 2, VELC: 2, PEXP: 4, BREC: 2 }
 
-const src = (code: string, step: number) => `${step === PREVIEW_DEFAULT[code] ? `${BASE}/default` : `${BASE}/${code.toLowerCase()}-${step}`}.m4a?v=1.8.1`
+const src = (code: string, step: number) => `${step === PREVIEW_DEFAULT[code] ? `${BASE}/default` : `${BASE}/${code.toLowerCase()}-${step}`}.m4a?v=1.8.2`
 
 type Voice = { sources: AudioBufferSourceNode[]; gains: GainNode[] }
 
