@@ -1,6 +1,6 @@
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { useI18n } from 'i18n'
-import { DOWNLOADS, RELEASES, ZIP_HISTORY, listOf } from './voicebankData'
+import { AGENT_GUIDE, DOWNLOADS, RELEASES, ZIP_HISTORY, listOf } from './voicebankData'
 import { umamiAttrs } from 'lib/analytics'
 import { INK, JOST, ORANGE, SNOW } from './chiakiData'
 import { Container, DownArrow, Gauge, Pill, Reveal, RightArrow } from './parts'
@@ -58,6 +58,8 @@ const AltBlock = ({ title, desc, steps, href, label, file, mirror }: { title: st
 const ChiakiSing = () => {
   const { locale, t } = useI18n()
   const [agreeBefore, agreeAfter] = t('chiakiPage.sing.agree').split('{terms}')
+  const [agentBefore, agentAfter] = t('chiakiPage.sing.agentNote').split('{link}')
+  const space = locale === 'en' ? ' ' : ''
   return (
     <Box as="section" id="download" scrollMarginTop="72px" position="relative" overflow="hidden" pt={{ base: 20, md: '130px' }} pb={{ base: 20, md: '210px' }} style={{ backgroundColor: ORANGE, color: INK }}>
       <Text aria-hidden position="absolute" left="40px" bottom="-26px" fontWeight="bold" fontSize={{ base: '5.5rem', md: 'clamp(5.5rem, 16vw, 14.5rem)' }} lineHeight="0.9" whiteSpace="nowrap" color="transparent" style={{ fontFamily: JOST, WebkitTextStroke: '1.5px rgba(22,28,38,.3)' }}>DOWNLOAD</Text>
@@ -75,7 +77,8 @@ const ChiakiSing = () => {
               <Pill href={DOWNLOADS.appMac} dot={LIGHT_DOT} track={['voicebank-download', { file: 'app-mac' }]} icon={<DownArrow />}>macOS (Apple Silicon)</Pill>
               <Pill href={DOWNLOADS.appWindows} dot={LIGHT_DOT} track={['voicebank-download', { file: 'app-windows' }]} icon={<DownArrow />}>Windows</Pill>
             </Flex>
-            <Flex mt={-5} flexWrap="wrap" columnGap={7} rowGap={1} fontSize="14px" fontWeight="bold">
+            {/* Nudged right so the links line up with the pills' rounded edge rather than their box */}
+            <Flex mt={-5} ml="10px" flexWrap="wrap" columnGap={7} rowGap={1} fontSize="14px" fontWeight="bold">
               <styled.a href={RELEASES} target="_blank" rel="noreferrer" display="inline-flex" alignItems="center" minH="44px" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }} {...umamiAttrs('voicebank-more', { target: 'releases' })}>{t('chiakiPage.sing.moreVersions')} ↗</styled.a>
               <styled.a href="#other-editors" onClick={openOtherEditors} display="inline-flex" alignItems="center" minH="44px" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }} {...umamiAttrs('voicebank-more', { target: 'voicebank-only' })}>{t('chiakiPage.sing.voicebankOnly')} ↓</styled.a>
             </Flex>
@@ -94,7 +97,11 @@ const ChiakiSing = () => {
 
           <Reveal flex="1 1 420px" minW="0" delay={0.15}>
             <Text fontWeight="medium" fontSize="22px" letterSpacing=".02em" style={{ fontFamily: JOST }}>{t('chiakiPage.sing.appTitle')}</Text>
-            <Text mt={1} mb={7} fontSize="17px" lineHeight="2">{t('chiakiPage.sing.appIntro')}{locale === 'en' ? ' ' : ''}{t('voicebankPage.app.desc')}</Text>
+            <Text mt={1} mb={7} fontSize="17px" lineHeight="2">
+              {t('chiakiPage.sing.appIntro')}{space}{t('voicebankPage.app.desc')}{space}{agentBefore}
+              <styled.a href={AGENT_GUIDE} target="_blank" rel="noreferrer" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }} {...umamiAttrs('voicebank-more', { target: 'ai-agents' })}>{t('chiakiPage.sing.forAgents')} ↗</styled.a>
+              {agentAfter}
+            </Text>
             <Steps large steps={listOf(t, 'voicebankPage.app.steps')} />
           </Reveal>
         </Flex>

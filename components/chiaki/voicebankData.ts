@@ -7,10 +7,14 @@ export const HF_REPO = 'https://huggingface.co/chiakic/chiaki-diffsinger'
 
 export const ZIP_HISTORY = `${HF_REPO}#versions`
 
+// Agents that hand-roll ONNX inference sound broken, so point them at the CLI guide
+export const AGENT_GUIDE = `${HF_REPO}#for-ai-agents`
+
 // A null URL renders the button as "coming soon".
-export const DOWNLOADS: Record<'appWindows' | 'appMac' | 'zip' | 'phonemizers', string | null> = {
+export const DOWNLOADS: Record<'appWindows' | 'appMac' | 'appLinux' | 'zip' | 'phonemizers', string | null> = {
   appWindows: `${RELEASES}/latest/download/OpenUtau-Chiaki-win-x64-Setup.exe`,
   appMac: `${RELEASES}/latest/download/OpenUtau-Chiaki-osx-arm64.dmg`,
+  appLinux: `${RELEASES}/latest/download/OpenUtau-Chiaki-linux-x64.tar.gz`,
   zip: `${HF_REPO}/resolve/main/Chiaki.zip?download=true`,
   phonemizers: `${RELEASES}/download/phonemizers-v2/ChiakiPhonemizers.zip`,
 }
