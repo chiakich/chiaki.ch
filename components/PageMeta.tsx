@@ -208,7 +208,7 @@ const PageMeta = ({ override }: { override?: PageMetaOverride }) => {
             '@type': 'Person',
             '@id': `${SITE_URL}/#chiaki`,
             name: '涼風千秋',
-            alternateName: ['千秋', 'Chiaki Suzukaze', 'Suzukaze Chiaki'],
+            alternateName: ['千秋', 'Chiaki Suzukaze', 'Suzukaze Chiaki', 'Chiaki.C'],
             url: `${SITE_URL}/profile`,
             mainEntityOfPage: `${SITE_URL}/profile`,
             sameAs: [
