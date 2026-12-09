@@ -338,6 +338,8 @@ const PageMeta = ({ override }: { override?: PageMetaOverride }) => {
       ) : override?.canonical ? null : (
         <link key="alternate-self" rel="alternate" hrefLang={inLanguage} href={canonicalUrl} />
       )}
+      {/* llms.txt v2 discovery: agents reading this page find the guide for using the voicebank */}
+      {isCharacterChiaki && <link key="describedby" rel="describedby" type="text/plain" href={`${SITE_URL}/character/chiaki/llms.txt`} />}
       <meta key="og:type" property="og:type" content={ogType} />
       <meta key="og:url" property="og:url" content={canonicalUrl} />
       <meta key="og:title" property="og:title" content={title} />

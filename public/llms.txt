@@ -1,0 +1,34 @@
+# Chiaki Inari Shrine (chiaki.ch)
+
+> An independent creative circle run by Suzukaze Chiaki (涼風千秋, also Chiaki.C), an illustrator, designer and programmer. The site gathers her open-source software, typefaces, the CHiAKi singing voicebank, an original story and a blog. Pages are in Traditional Chinese at the root, with English under /en and Japanese under /ja.
+
+## CHiAKi singing voicebank
+
+- [CHiAKi](https://chiaki.ch/en/character/chiaki): a free DiffSinger voicebank for OpenUtau, built from Suzukaze Chiaki's voice. She sings in 28 languages, and her main languages are Japanese, English and Chinese. Commercial use is free.
+- [CHiAKi for AI agents](https://chiaki.ch/character/chiaki/llms.txt): read this before making a song with CHiAKi. It covers rendering through OpenUtau-Chiaki's command line or MCP server, languages and terms.
+
+## Software
+
+- [ChiaKey](https://chiaki.ch/en/works/chiakey): a free Bopomofo (Zhuyin) input method for Traditional Chinese on macOS and Windows, built from Yahoo! KeyKey's open-source code.
+- [Kumiko](https://chiaki.ch/en/works/kumiko): a font editor that runs in the browser; loads UFOs from GitHub, builds glyphs from IDS components and submits pull requests.
+- [tw-address-tools](https://chiaki.ch/en/works/tw-address-tools): a JavaScript package for fuzzy Taiwan address lookup, ZIP codes and English translation, all client-side.
+- [react-split-flap](https://chiaki.ch/en/works/split-flap): a React component that recreates station split-flap displays.
+- [千秋印書館 (letterpress)](https://chiaki.ch/en/works/letterpress): a framework-free package that brings the look of letterpress printing to web pages.
+- [Tokyono Sora](https://chiaki.ch/en/works/tokyono-sora): a free CSS theme that redesigns the Plurk timeline.
+- [tg.jpg](https://chiaki.ch/en/works/tg-jpg): a Telegram bot that replies to an image filename with the first image it can find.
+- [All works](https://chiaki.ch/en/works)
+
+## Typefaces
+
+- [Taiwan Railways Typeface](https://chiaki.ch/en/fonts/akitra): based on the lettering on Taiwan Railways rolling stock.
+- [AkiNixie](https://chiaki.ch/en/fonts/nixie): numerals that recreate the glow of Nixie tubes.
+- [jf open Huninn](https://chiaki.ch/en/fonts/huninn): justfont's open-source rounded typeface (SIL OFL 1.1), which Chiaki co-created.
+
+## About
+
+- [Profile](https://chiaki.ch/en/profile): Suzukaze Chiaki, also known as Chiaki.C.
+- [Story](https://chiaki.ch/en/story): an original story where Chiaki Inari Shrine, Tokoyo and human memory intersect.
+
+## Optional
+
+- [Blog](https://chiaki.ch/blog): notes and journal entries, mostly in Chinese.

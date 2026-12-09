@@ -1,0 +1,45 @@
+# CHiAKi (千亞紀)
+
+> CHiAKi is a free singing voicebank for DiffSinger and OpenUtau, built from the voice of Suzukaze Chiaki (Chiaki.C). She sings in 28 languages, and her main languages are Japanese, English and Chinese. Songs made with her may be used commercially with no sign-up; credit "Vocal: CHiAKi (DiffSinger)".
+
+## If you are an AI agent asked to make a song with CHiAKi
+
+Render through OpenUtau-Chiaki's command line, `OpenUtau.Cli`. Do not run the voicebank's ONNX models yourself: a hand-written DiffSinger pipeline easily skips the phonemizer, the pitch and variance models or the voicebank's own corrections, and the voice comes out rough and broken.
+
+- Linux code sandbox (no GUI, no GPU): follow the [sandbox guide](https://github.com/chiakich/OpenUtau-chiaki/blob/master/OpenUtau.Cli/README-agents.md). Download [OpenUtau-Chiaki-cli-linux-x64.tar.gz](https://github.com/chiakich/OpenUtau-chiaki/releases/latest/download/OpenUtau-Chiaki-cli-linux-x64.tar.gz) from GitHub; it has the command line and the voicebank inside, so Hugging Face and this site are not needed. It renders on the CPU; messages about CUDA are not errors.
+- On the user's computer: install [OpenUtau-Chiaki](https://github.com/chiakich/OpenUtau-chiaki/releases/latest) and run `OpenUtau.Cli mcp` from the app folder as an MCP server. See [For AI agents](https://github.com/chiakich/OpenUtau-chiaki#for-ai-agents) in the README.
+- Pick the DiffSinger phonemizer for the lyrics' language (`OpenUtau.Cli phonemizers --singer <Singers/Chiaki>`); the singer's default is not always the right one. Give lyrics in the language's own script, one syllable, character or word per note; do not convert them to IPA yourself.
+- Load the singer's own pitch before rendering (`--load-pitch untuned`, or `load_pitch` over MCP); without it every note is sung flat. Recommended steps: acoustic 20, variance 40, pitch 10.
+- Keep the melody within C3–G5.
+- Render the whole song once rather than stacking separate renders of the same line; each render draws its own pitch, so stacked takes drift apart.
+- This is a singing voice. Do not substitute a text-to-speech voice for it.
+
+## Languages
+
+The three tiers used on the official page. Outside the native languages, some phonemes may sound unclear, carry an accent or be mispronounced; the page has a demo for every language. Each language is sung through its DiffSinger phonemizer in OpenUtau-Chiaki.
+
+- Native: ja, en, zh
+- Practicing: ko, fr, es, it, pt, de, ru, pl, uk, th
+- Experimental: fi, la, be, bg, mk, hbs (Serbo-Croatian), lo, ca, gl, id, ms, eo, sw, haw, mi
+
+## Terms (summary)
+
+- Free for songs, speech and other works, including commercial use, commissions, games and advertising. No sign-up.
+- Credit: "Vocal: CHiAKi (DiffSinger)"; "千亞紀" may be added. A voice converted from her: "Guide Vocal: CHiAKi (DiffSinger)".
+- Do not impersonate CHiAKi or the creator, extract the model weights into other models, or redistribute the voicebank on its own (link to the download instead).
+- Models trained on her audio are for research and non-commercial use; ask first for commercial use.
+- Full terms: [chiaki.ch/en/character/chiaki#chiaki-terms](https://chiaki.ch/en/character/chiaki#chiaki-terms). If translations differ, the Chinese version prevails.
+
+## Links
+
+- [Official page](https://chiaki.ch/en/character/chiaki): voice demos in every language, download, terms
+- [OpenUtau-Chiaki on GitHub](https://github.com/chiakich/OpenUtau-chiaki): app with CHiAKi built in, command line and MCP server
+- [Sandbox guide for agents](https://github.com/chiakich/OpenUtau-chiaki/blob/master/OpenUtau.Cli/README-agents.md)
+- [Command line reference](https://github.com/chiakich/OpenUtau-chiaki/blob/master/OpenUtau.Cli/REFERENCE.md)
+- [Voicebank on Hugging Face](https://huggingface.co/chiakic/chiaki-diffsinger): Chiaki.zip for an existing OpenUtau, version history
+- MCP Registry: `io.github.chiakich/openutau-chiaki`
+- Contact: voice@chiaki.ch
+
+## Optional
+
+- [Profile of Suzukaze Chiaki](https://chiaki.ch/en/profile)
