@@ -5,31 +5,31 @@ import { Box, Center, VStack, styled } from 'styled-system/jsx'
 import { Button } from 'components/ui/controls'
 import { makeStaticProps } from 'i18n/messages'
 import { carryReferrer } from 'lib/analytics'
+import { knownPathsFromSitemap, resolveNotFound } from 'lib/notFoundRedirect'
 
 const Heading = styled.h1
 const Text = styled.p
 
-// Links quoted in prose or AI answers often swallow the closing bracket or full stop, e.g. /en/character/chiaki).
-const TRAILING_PUNCTUATION = /[)\]}>.,;:!?'"，。、）」』]+$/
-
-const useTrailingPunctuationFix = () => {
+const useNotFoundRedirect = () => {
   useEffect(() => {
     const { pathname, search, hash } = window.location
-    let path = pathname
-    try {
-      path = decodeURI(pathname)
-    } catch {}
-    const fixed = path.replace(TRAILING_PUNCTUATION, '')
-    if (!fixed || fixed === path) return
-    carryReferrer()
-    window.location.replace(encodeURI(fixed) + search + hash)
+    const go = (known: string[]) => {
+      const target = resolveNotFound(pathname, known)
+      if (!target) return
+      carryReferrer()
+      window.location.replace(encodeURI(target) + search + hash)
+    }
+    fetch('/sitemap.xml')
+      .then((res) => (res.ok ? res.text() : ''))
+      .then((xml) => go(knownPathsFromSitemap(xml)))
+      .catch(() => go([]))
   }, [])
 }
 
 // Next's built-in 404 renders inside _app, so it needs a getStaticProps of its
 // own — otherwise TopBar has no messages and the nav renders as raw keys.
 const NotFound: NextPage = () => {
-  useTrailingPunctuationFix()
+  useNotFoundRedirect()
   return (
     <Box bg="black" color="white" minHeight="100vh">
       <Center minHeight="100vh" px="24px">

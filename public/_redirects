@@ -14,3 +14,13 @@
 /works/voicebank /character/chiaki 301
 /ja/works/voicebank /ja/character/chiaki 301
 /en/works/voicebank /en/character/chiaki 301
+
+# The Chinese pages live at the root; /zh/ is a common guess
+/zh         /         301
+/zh/*       /:splat   301
+/zh-tw      /         301
+/zh-tw/*    /:splat   301
+/zh-TW      /         301
+/zh-TW/*    /:splat   301
+/zh-hant    /         301
+/zh-hant/*  /:splat   301
