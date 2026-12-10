@@ -7,8 +7,8 @@ export const HF_REPO = 'https://huggingface.co/chiakic/chiaki-diffsinger'
 
 export const ZIP_HISTORY = `${HF_REPO}#versions`
 
-// Agents that hand-roll ONNX inference sound broken, so point them at the CLI guide
-export const AGENT_GUIDE = `${HF_REPO}#for-ai-agents`
+// Agents that hand-roll ONNX inference sound broken; the URL is shown as text so people can paste it to their AI
+export const AGENT_GUIDE = 'https://chiaki.ch/character/chiaki/llms.txt'
 
 // A null URL renders the button as "coming soon".
 export const DOWNLOADS: Record<'appWindows' | 'appMac' | 'appLinux' | 'zip' | 'phonemizers', string | null> = {

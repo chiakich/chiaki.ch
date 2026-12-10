@@ -99,7 +99,7 @@ const ChiakiSing = () => {
             <Text fontWeight="medium" fontSize="22px" letterSpacing=".02em" style={{ fontFamily: JOST }}>{t('chiakiPage.sing.appTitle')}</Text>
             <Text mt={1} mb={7} fontSize="17px" lineHeight="2">
               {t('chiakiPage.sing.appIntro')}{space}{t('voicebankPage.app.desc')}{space}{agentBefore}
-              <styled.a href={AGENT_GUIDE} target="_blank" rel="noreferrer" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }} {...umamiAttrs('voicebank-more', { target: 'ai-agents' })}>{t('chiakiPage.sing.forAgents')} ↗</styled.a>
+              <styled.a href={AGENT_GUIDE} target="_blank" rel="noreferrer" overflowWrap="anywhere" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }} {...umamiAttrs('voicebank-more', { target: 'ai-agents' })}>{AGENT_GUIDE.replace('https://', '')}</styled.a>
               {agentAfter}
             </Text>
             <Steps large steps={listOf(t, 'voicebankPage.app.steps')} />
