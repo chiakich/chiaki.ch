@@ -38,7 +38,7 @@
     },
     "profile": {
       "title": "關於涼風千秋",
-      "description": "您好！我是涼風千秋。畫畫、做設計、寫程式的人，永遠都在挖坑與填坑的路上。參與開源字體與同人文化。"
+      "description": "關於涼風千秋（Chiaki.C）：畫畫、做設計、寫程式的人，以個人同人社團「千秋稻荷社」創作。參與過 jf 粉圓字型與開源專案，也喜歡同人活動與 Cosplay。"
     },
     "story": {
       "title": "故事 - 千秋稻荷社",
@@ -205,10 +205,11 @@
       "eyebrow": "ABOUT  //  PROFILE_01",
       "namePart1": "涼風",
       "namePart2": "千秋",
-      "tagline": "藉算機以窮妙理，運寸彩以繪芳華",
+      "tagline": "用程式和畫筆，做讓人開心的東西。",
       "introLine1": "您好！我是涼風千秋（Chiaki.C）。",
-      "introLine2": "畫畫、做設計、寫程式的人。永遠都在挖坑與填坑的路上。喜歡近未來、科幻題材的作品，也喜歡復古的東西，特別喜歡像是機械計算機、霓虹燈這類的。justfont 的 ex-member，參與過粉圓字型的設計與開源字型專案，也喜歡參加同人活動與Cosplay。",
-      "profileAlt": "涼風千秋"
+      "introLine2": "平常畫畫、做設計、寫程式，坑永遠挖得比填得快。喜歡近未來和科幻題材的作品，也很迷復古的東西，特別喜歡機械計算機、霓虹燈這類的。以前是 justfont 的一員，參與過粉圓字型和開源字型專案；假日常常出沒在同人場，偶爾也會 Cosplay。",
+      "profileAlt": "涼風千秋",
+      "aboutPrefix": "關於我："
     },
     "characterPanel": {
       "name": "SUZUKAZE CHIAKI",
@@ -218,70 +219,70 @@
       "design": {
         "title": "設計",
         "tag": "DESIGN",
-        "description": "喜歡以人為本、機能與美觀兼顧的設計。曾參與 justfont 的粉圓字型設計，也做過一些平面與網頁設計。"
+        "description": "喜歡以人為本、好用又好看的設計。參與過 justfont 的粉圓字型，也做一些平面和網頁設計。"
       },
       "drawing": {
         "title": "繪畫",
         "tag": "DRAWING",
-        "description": "喜歡畫畫，偶爾會塗鴉。喜歡女僕裝、眼鏡、水手服、獸耳、兔女郎跟競賽泳裝！"
+        "description": "喜歡畫畫，沒事就會塗鴉。女僕裝、眼鏡、水手服、獸耳、兔女郎跟競賽泳裝都是我的好球帶！"
       },
       "photo": {
         "title": "攝影",
         "tag": "PHOTO",
-        "description": "喜歡用相機留下只存在於那個瞬間的事物。喜歡用 fujifilm，最近都在拍底片相機。"
+        "description": "喜歡用相機留下只存在那一瞬間的東西。愛用 Fujifilm，最近迷上了底片相機。"
       },
       "model": {
         "title": "模型",
         "tag": "MODEL",
-        "description": "醉心於極小比例下濃縮的力與美，家裡有空壓機可以噴漆！喜歡做船模、飛機跟迷你樂器之類的小東西"
+        "description": "超迷小小比例裡濃縮的力與美，家裡還有空壓機可以噴漆！最喜歡做船模、飛機跟迷你樂器這些小東西。"
       },
       "doujin": {
         "title": "同人活動",
         "tag": "DOUJIN",
-        "description": "固定會去 FF、CWT、Comiket 等活動，有空也會報名擺攤，喜歡和大家交流。"
+        "description": "FF、CWT、Comiket 都會固定去逛，有空也會報名擺攤，最喜歡在場子裡跟大家聊天了。"
       },
       "cosplay": {
         "title": "Cosplay",
         "tag": "COSPLAY",
-        "description": "喜歡攪拌，還在精進化妝技術，怕熱通常只在冬天場出。歡迎來交流與搭角！"
+        "description": "喜歡攪拌！妝還在努力練習中，因為怕熱，多半只出冬場。其實也很喜歡拍露出度高一點的擦邊照，尺度我自己會拿捏的♡ 歡迎來交流、一起搭角～"
       },
       "lolita": {
         "title": "蘿莉塔",
         "tag": "LOLITA",
-        "description": "喜歡可愛的小裙子，特別喜歡古典與軍 lo，也喜歡 Amavel 的學院風、地雷系的衣服！"
+        "description": "喜歡可愛的小裙子！特別愛古典和軍 lo，Amavel 的學院風跟地雷系也好喜歡。"
       },
       "travel": {
         "title": "旅行",
         "tag": "TRAVEL",
-        "description": "喜歡研究路線、探索新地方、體驗不同文化，尤其喜歡各地夜景與在地美食。曾經在東京住過一陣子"
+        "description": "喜歡研究路線、到處探險、體驗不同的文化，最愛各地的夜景和在地美食。曾經在東京住過一陣子。"
       },
       "opensource": {
         "title": "開源貢獻",
         "tag": "OPEN SOURCE",
-        "description": "喜歡寫程式、分享技術，也喜歡和社群交流；常在 COSCUP 等開源年會出沒。"
+        "description": "喜歡寫程式、分享技術，也喜歡跟社群的大家聊天；COSCUP 之類的開源年會常常可以抓到我。"
       },
       "electronics": {
         "title": "電子電路",
         "tag": "ELECTRONICS",
-        "description": "喜歡畫電路、焊各種電路板，做過擴大機、數字管時鐘等。"
+        "description": "喜歡畫電路、焊各種板子，做過擴大機和數字管時鐘。"
       },
       "food": {
         "title": "吃美食",
         "tag": "FOOD",
-        "description": "喜歡帶海象先生探索各式異國料理，自己也喜歡下廚和調酒。"
+        "description": "喜歡帶海象先生到處吃異國料理，自己也喜歡下廚跟調酒。"
       },
       "mini": {
         "title": "老咪",
         "tag": "AUSTIN MINI",
-        "description": "擁有一台 1989 年的老 Austin Mini，喜歡老 Mini 原始的機械感，歡迎老車同好來交流！"
+        "description": "有一台 1989 年的老 Austin Mini，最喜歡它原汁原味的機械感，老車同好歡迎來找我聊！"
       }
     },
     "sections": {
       "nowPlaying": {
         "tag": "NOW PLAYING",
         "title": "最近在玩的坑",
-        "item1": "最近在研究 macOS 上的注音輸入法詞庫，研究智慧選字的詞庫與語言模型。還有最近做了快速查台灣郵遞區號跟英譯地址的工具。",
-        "item2": "夏天了想拍校園泳裝的 cos，但還在減肥😭"
+        "item1": "最近在拍兔女郎寫真！",
+        "item2": "也在做聲碼器，還有 Diffusion 相關的機器學習專案。"
       },
       "interests": {
         "tag": "INTERESTS",
@@ -290,23 +291,23 @@
       "gettingAlong": {
         "tag": "GETTING ALONG",
         "title": "關於相處",
-        "line1": "事情實在太多了，我回訊息會很慢。",
-        "line2": "想找我聊、想傳訊息給我，都非常歡迎！",
-        "line3": "另外我不太常看社群軟體，也可能會漏掉訊息，還請多包涵。"
+        "line1": "要做的事情實在太多了，訊息可能會回得有點慢。",
+        "line2": "不過想找我聊天、傳訊息給我，我都會很開心喔！",
+        "line3": "社群也不太常滑，萬一漏掉你的訊息，先跟你說聲抱歉～"
       },
       "oneRequest": {
-        "tag": "ONE REQUEST",
-        "title": "一點小小的請求",
-        "line1": "個人不太聊政治，也不太喜歡說教式的交流或過度批評。",
-        "line2": "我覺得許多事情不必急著分成絕對的對錯，只是被放在不同的情境裡而已。",
-        "line3": "帶著善意與尊重來交流，我會很開心的。"
+        "tag": "LET’S CHAT",
+        "title": "喜歡的聊天方式",
+        "line1": "我比較少聊政治，比起爭論對錯，更喜歡聊彼此喜歡的東西。",
+        "line2": "每個人的經歷和背景都不太一樣，看法不同也很正常。",
+        "line3": "輕鬆、友善地聊天就好，我會很開心的！"
       },
       "contact": {
         "tag": "CONTACT",
         "title": "聯絡我",
-        "textBefore": "我的社群平台以及聯絡方式都整理在",
+        "textBefore": "我的社群和聯絡方式都整理在",
         "linkLabel": "這裡",
-        "textAfter": "！"
+        "textAfter": "，有興趣的話來看看吧！"
       }
     },
     "footer": "SUZUKAZE CHIAKI // 涼風千秋",

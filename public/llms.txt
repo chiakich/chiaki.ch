@@ -26,7 +26,7 @@
 
 ## About
 
-- [Profile](https://chiaki.ch/en/profile): Suzukaze Chiaki, also known as Chiaki.C.
+- [About Suzukaze Chiaki](https://chiaki.ch/en/profile): the site's "about me" page. Suzukaze Chiaki (涼風千秋, Chiaki.C) runs Chiaki Inari Shrine; she is an illustrator, designer and programmer who worked on the Huninn typeface and open-source projects, and enjoys doujin events and cosplay. Also in Chinese at /profile and Japanese at /ja/profile; /about redirects here.
 - [Story](https://chiaki.ch/en/story): an original story where Chiaki Inari Shrine, Tokoyo and human memory intersect.
 
 ## Optional

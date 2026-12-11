@@ -70,6 +70,7 @@ const languageTags: Record<Locale, string> = {
 const pageSchemaExtras: Record<string, Record<string, unknown>> = {
   '/profile': {
     mainEntity: { '@id': `${SITE_URL}/#chiaki` },
+    about: { '@id': `${SITE_URL}/#chiaki` },
   },
   '/character/chiaki': {
     mainEntity: { '@id': `${SITE_URL}/character/chiaki#character` },
@@ -209,6 +210,10 @@ const PageMeta = ({ override }: { override?: PageMetaOverride }) => {
             '@id': `${SITE_URL}/#chiaki`,
             name: '涼風千秋',
             alternateName: ['千秋', 'Chiaki Suzukaze', 'Suzukaze Chiaki', 'Chiaki.C'],
+            description: t('meta.profile.description'),
+            image: `${SITE_URL}/assets/img/profile.webp`,
+            jobTitle: ['Illustrator', 'Designer', 'Programmer'],
+            knowsAbout: ['Type design', 'Graphic design', 'Illustration', 'Open-source software', 'Input methods', 'Singing voice synthesis', 'Cosplay'],
             url: `${SITE_URL}/profile`,
             mainEntityOfPage: `${SITE_URL}/profile`,
             sameAs: [

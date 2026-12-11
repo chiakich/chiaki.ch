@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Home",
-    "profile": "Profile",
+    "profile": "About",
     "characters": "Characters",
     "chiaki": "CHiAKi",
     "story": "Story",
@@ -37,8 +37,8 @@
       "description": "An independent circle exploring technology, type design, and subculture. Run by Chiaki Suzukaze, it also creates illustration and open-source software."
     },
     "profile": {
-      "title": "Suzukaze Chiaki - Chiaki Inari Shrine",
-      "description": "Hello, I’m Chiaki Suzukaze: an illustrator, designer, and programmer. I also work across open-source type, independent creative work, and fan culture."
+      "title": "About Chiaki Suzukaze - Chiaki Inari Shrine",
+      "description": "About Chiaki Suzukaze (Chiaki.C), who runs Chiaki Inari Shrine: an illustrator, designer and programmer who worked on the Huninn typeface and open-source projects, and loves doujin events and cosplay."
     },
     "story": {
       "title": "Story - Chiaki Inari Shrine",
@@ -311,10 +311,11 @@
       "eyebrow": "ABOUT  //  PROFILE_01",
       "namePart1": "Chiaki",
       "namePart2": "Suzukaze",
-      "tagline": "Exploring reason through computation, painting grace one stroke at a time",
-      "introLine1": "Hello, I’m Chiaki Suzukaze (Chiaki.C).",
-      "introLine2": "I draw, design, and write code—always taking on new projects and slowly working through the backlog. I love near-future and sci-fi works, as well as retro things, especially mechanical calculators and neon signs. I’m a former member of justfont and contributed to the Huninn typeface and open-source font projects. I also enjoy doujin events and cosplay.",
-      "profileAlt": "Chiaki Suzukaze"
+      "tagline": "Making things that make people happy, with code and a brush.",
+      "introLine1": "Hello! I’m Chiaki Suzukaze (Chiaki.C).",
+      "introLine2": "I draw, design and write code, and I always start new projects faster than I finish them. I love near-future sci-fi and anything retro; mechanical calculators and neon signs get me every time. I used to be part of justfont, where I worked on the Huninn typeface and open-source font projects, and you’ll often find me at doujin events, sometimes in cosplay.",
+      "profileAlt": "Chiaki Suzukaze",
+      "aboutPrefix": "About me: "
     },
     "characterPanel": {
       "name": "SUZUKAZE CHIAKI",
@@ -324,70 +325,70 @@
       "design": {
         "title": "Design",
         "tag": "DESIGN",
-        "description": "I like human-centered design that balances function and beauty. I contributed to justfont’s Huninn typeface and have also worked on graphic and web design."
+        "description": "I like human-centered design that’s both useful and pretty. I worked on justfont’s Huninn typeface, and I do some graphic and web design too."
       },
       "drawing": {
         "title": "Drawing",
         "tag": "DRAWING",
-        "description": "I love drawing and occasional doodling—especially maid outfits, glasses, sailor uniforms, animal ears, bunny girls, and competitive swimsuits!"
+        "description": "I love drawing and doodle whenever I can. Maid outfits, glasses, sailor uniforms, animal ears, bunny girls and competitive swimsuits are all my weakness!"
       },
       "photo": {
         "title": "Photography",
         "tag": "PHOTO",
-        "description": "I like using a camera to preserve things that only exist in a particular instant. I shoot Fujifilm, and lately I mainly shoot film."
+        "description": "I like catching things with a camera that only exist for that one moment. I shoot Fujifilm, and lately I’ve fallen for film."
       },
       "model": {
         "title": "Models",
         "tag": "MODEL",
-        "description": "I’m fascinated by the power and beauty condensed into tiny scales. I even have an airbrush at home for painting! I love building small things like ship models, planes, and miniature instruments."
+        "description": "Tiny scales packed with power and beauty are my thing, and I even have an airbrush at home! My favorites are ship models, planes and miniature instruments."
       },
       "doujin": {
         "title": "Doujin events",
         "tag": "DOUJIN",
-        "description": "I regularly attend FF, CWT, Comiket, and the like, and I set up a booth when I can. I love joining these events and chatting with everyone."
+        "description": "I’m a regular at FF, CWT and Comiket, and I run a booth when I can. Chatting with everyone there is the best part."
       },
       "cosplay": {
         "title": "Cosplay",
         "tag": "COSPLAY",
-        "description": "I love cosplay and I’m still sharpening my makeup skills. I don’t handle heat well, so I usually cosplay at winter events. Let’s chat!"
+        "description": "I love cosplay! My makeup is still a work in progress, and I melt in the heat, so I mostly cosplay at winter events. I also have a soft spot for slightly risqué, more revealing photoshoots, but I decide where the line is ♡ Come say hi, or let’s do a group cosplay!"
       },
       "lolita": {
         "title": "Lolita fashion",
         "tag": "LOLITA",
-        "description": "I love cute little dresses, especially Classic and Military Lolita, and also Amavel’s academic style and jirai-kei outfits!"
+        "description": "I love cute little dresses! Classic and Military Lolita are my favorites, and I adore Amavel’s academic style and jirai-kei outfits too."
       },
       "travel": {
         "title": "Travel",
         "tag": "TRAVEL",
-        "description": "I enjoy researching routes, exploring new places, and experiencing different cultures—especially night views and local food. I once lived in Tokyo for a while."
+        "description": "I love planning routes, wandering somewhere new and trying different cultures, especially night views and local food. I lived in Tokyo for a while, too."
       },
       "opensource": {
         "title": "Open source",
         "tag": "OPEN SOURCE",
-        "description": "I love writing code, and I also love sharing what I’ve learned and connecting with people. You’ll often spot me at open-source conferences such as COSCUP!"
+        "description": "I love writing code, sharing what I’ve learned and chatting with the community. You can often catch me at open-source conferences like COSCUP!"
       },
       "electronics": {
         "title": "Electronics",
         "tag": "ELECTRONICS",
-        "description": "I love drawing circuits and soldering all kinds of boards. I’ve built things like amplifiers and a Nixie-tube clock."
+        "description": "I love drawing circuits and soldering all kinds of boards. I’ve built amplifiers and a Nixie-tube clock."
       },
       "food": {
         "title": "Good food",
         "tag": "FOOD",
-        "description": "I love taking Mr. Walrus to explore cuisines from around the world. I also enjoy cooking and mixing cocktails myself."
+        "description": "I love taking Mr. Walrus out to try food from all over the world, and I enjoy cooking and mixing cocktails myself."
       },
       "mini": {
         "title": "Austin Mini",
         "tag": "AUSTIN MINI",
-        "description": "I own a 1989 classic Austin Mini and love the raw, mechanical feel of the old Mini. Fellow classic-car enthusiasts are always welcome to chat!"
+        "description": "I have a 1989 classic Austin Mini and love its raw, mechanical feel. Fellow classic-car fans, come chat with me!"
       }
     },
     "sections": {
       "nowPlaying": {
         "tag": "NOW RESEARCHING",
         "title": "What I’m exploring lately",
-        "item1": "I’ve been researching Bopomofo (Zhuyin) input-method dictionaries for macOS, including dictionaries and language models for intelligent candidate selection. I also recently made a tool to quickly look up Taiwanese postal codes and English address translations.",
-        "item2": "It’s summer, and I want to do a school-swimsuit cosplay photoshoot, but I’m still losing weight 😭"
+        "item1": "Lately I’ve been shooting a bunny-girl photo set!",
+        "item2": "I’m also working on machine-learning projects around vocoders and diffusion models."
       },
       "interests": {
         "tag": "INTERESTS",
@@ -396,23 +397,23 @@
       "gettingAlong": {
         "tag": "GETTING ALONG",
         "title": "Keeping in touch",
-        "line1": "I have a lot on my plate, so I can be slow to reply.",
-        "line2": "You’re always welcome to chat or send me a message!",
-        "line3": "I also don’t check social media very often, so I may miss messages. Thank you for understanding."
+        "line1": "I’ve got a lot going on, so my replies can be a bit slow.",
+        "line2": "But I’m always happy when someone wants to chat, so message me anytime!",
+        "line3": "I don’t check social media much either, so sorry in advance if I miss yours."
       },
       "oneRequest": {
-        "tag": "ONE REQUEST",
-        "title": "A small request",
-        "line1": "I don’t talk about politics much, and I’m not fond of preachy exchanges or excessive criticism.",
-        "line2": "I don’t think we need to rush to divide things into absolute right and wrong; often, it’s simply a matter of context.",
-        "line3": "I’d be happy to connect with kindness and respect."
+        "tag": "LET’S CHAT",
+        "title": "How I like to chat",
+        "line1": "I rarely talk about politics; I’d much rather chat about the things we both enjoy.",
+        "line2": "Everyone has different experiences and backgrounds, so it’s natural to see things differently.",
+        "line3": "Let’s keep it easygoing and friendly, and I’ll be really happy!"
       },
       "contact": {
         "tag": "CONTACT",
         "title": "Contact",
-        "textBefore": "My social profiles and contact details are collected",
+        "textBefore": "My socials and contact details are all",
         "linkLabel": "here",
-        "textAfter": "."
+        "textAfter": ". Come take a look!"
       }
     },
     "footer": "SUZUKAZE CHIAKI // Chiaki Suzukaze",

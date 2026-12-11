@@ -168,17 +168,6 @@ const Profile: NextPage = () => {
         position="relative"
         zIndex={1}
       >
-        {/* Mobile-first: character hero on top for small screens */}
-        <Box
-          display={{ base: 'block', lg: 'none' }}
-          order={0}
-          // Contains the panel's raised labels so none of them paint over the copy.
-          position="relative"
-          zIndex={0}
-        >
-          <CharacterPanel x={x} y={y} />
-        </Box>
-
         {/* Content column */}
         <Box
           order={{ base: 1, lg: 0 }}
@@ -236,6 +225,8 @@ const Profile: NextPage = () => {
               letterSpacing="-0.02em"
               mb={4}
             >
+              {/* Tells crawlers and AI readers this is the about page */}
+              <Span srOnly>{t('profilePage.header.aboutPrefix')}</Span>
               {t('profilePage.header.namePart1')}
               <Span position="relative" display="inline-block" mx="0.1em">
                 {/* Offset outline echo */}
@@ -374,6 +365,17 @@ const Profile: NextPage = () => {
               </Text>
             </Section>
           </VStack>
+        </Box>
+
+        {/* Mobile: character hero shown on top via order, but after the copy in the DOM so text extractors read the intro first */}
+        <Box
+          display={{ base: 'block', lg: 'none' }}
+          order={0}
+          // Contains the panel's raised labels so none of them paint over the copy.
+          position="relative"
+          zIndex={0}
+        >
+          <CharacterPanel x={x} y={y} />
         </Box>
 
         {/* Desktop: sticky character on the right */}
