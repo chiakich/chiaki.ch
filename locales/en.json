@@ -38,7 +38,7 @@
     },
     "profile": {
       "title": "About Chiaki Suzukaze - Chiaki Inari Shrine",
-      "description": "About Chiaki Suzukaze (Chiaki.C), who runs Chiaki Inari Shrine: an illustrator, designer and programmer who worked on the Huninn typeface and open-source projects, and loves doujin events and cosplay."
+      "description": "About Chiaki Suzukaze (Chiaki.C), who creates as the circle Chiaki Inari Shrine: an illustrator, designer and programmer who worked on the Huninn typeface and open-source projects, and loves doujin events and cosplay."
     },
     "story": {
       "title": "Story - Chiaki Inari Shrine",
@@ -330,27 +330,27 @@
       "drawing": {
         "title": "Drawing",
         "tag": "DRAWING",
-        "description": "I love drawing and doodle whenever I can. Maid outfits, glasses, sailor uniforms, animal ears, bunny girls and competitive swimsuits are all my weakness!"
+        "description": "I love drawing and doodle whenever I can. Maid outfits, glasses, sailor uniforms, animal ears, bunny girls and competition swimsuits are my favorite things to draw!"
       },
       "photo": {
         "title": "Photography",
         "tag": "PHOTO",
-        "description": "I like catching things with a camera that only exist for that one moment. I shoot Fujifilm, and lately I’ve fallen for film."
+        "description": "I love using my camera to catch moments that only last an instant. I shoot Fujifilm, and lately I’ve fallen for film."
       },
       "model": {
-        "title": "Models",
+        "title": "Scale models",
         "tag": "MODEL",
         "description": "Tiny scales packed with power and beauty are my thing, and I even have an airbrush at home! My favorites are ship models, planes and miniature instruments."
       },
       "doujin": {
         "title": "Doujin events",
         "tag": "DOUJIN",
-        "description": "I’m a regular at FF, CWT and Comiket, and I run a booth when I can. Chatting with everyone there is the best part."
+        "description": "I’m a regular at Taiwan’s FF and CWT and at Comiket, and I run a booth when I can. Chatting with everyone there is the best part."
       },
       "cosplay": {
         "title": "Cosplay",
         "tag": "COSPLAY",
-        "description": "I love cosplay! My makeup is still a work in progress, and I melt in the heat, so I mostly cosplay at winter events. I also have a soft spot for slightly risqué, more revealing photoshoots, but I decide where the line is ♡ Come say hi, or let’s do a group cosplay!"
+        "description": "I love cosplay! My makeup is still a work in progress, and I melt in the heat, so you’ll mostly catch me at winter events. I’m also into spicy, slightly revealing shoots, tastefully done, of course ♡ Group cosplays are always welcome!"
       },
       "lolita": {
         "title": "Lolita fashion",
@@ -387,7 +387,7 @@
       "nowPlaying": {
         "tag": "NOW RESEARCHING",
         "title": "What I’m exploring lately",
-        "item1": "Lately I’ve been shooting a bunny-girl photo set!",
+        "item1": "Lately I’ve been doing a bunny-girl photoshoot!",
         "item2": "I’m also working on machine-learning projects around vocoders and diffusion models."
       },
       "interests": {
@@ -398,7 +398,7 @@
         "tag": "GETTING ALONG",
         "title": "Keeping in touch",
         "line1": "I’ve got a lot going on, so my replies can be a bit slow.",
-        "line2": "But I’m always happy when someone wants to chat, so message me anytime!",
+        "line2": "But I’m always happy to hear from people!",
         "line3": "I don’t check social media much either, so sorry in advance if I miss yours."
       },
       "oneRequest": {
@@ -406,7 +406,7 @@
         "title": "How I like to chat",
         "line1": "I rarely talk about politics; I’d much rather chat about the things we both enjoy.",
         "line2": "Everyone has different experiences and backgrounds, so it’s natural to see things differently.",
-        "line3": "Let’s keep it easygoing and friendly, and I’ll be really happy!"
+        "line3": "Easygoing, friendly chats make me happiest!"
       },
       "contact": {
         "tag": "CONTACT",
