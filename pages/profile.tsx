@@ -16,6 +16,7 @@ import CharacterPanel from 'components/profile/CharacterPanel'
 import InterestCard from 'components/profile/InterestCard'
 import Section from 'components/profile/Section'
 import { useI18n } from 'i18n'
+import { umamiAttrs, useSectionViews } from 'lib/analytics'
 import { makeStaticProps } from 'i18n/messages'
 
 const Heading = styled.h2
@@ -55,12 +56,15 @@ const DeferredStickerSheet = () => {
   )
 }
 
+const TRACKED_SECTIONS = ['now-playing', 'interests', 'getting-along', 'chat', 'contact', 'stickers']
+
 const interestIds = [
   'design', 'drawing', 'photo', 'model', 'doujin', 'cosplay', 'lolita', 'travel', 'opensource', 'electronics', 'food', 'mini',
 ]
 
 const Profile: NextPage = () => {
   const { t } = useI18n()
+  useSectionViews(TRACKED_SECTIONS)
   const rootRef = useRef<HTMLDivElement>(null)
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -303,7 +307,7 @@ const Profile: NextPage = () => {
           </MotionBox>
 
           <VStack gap={16} alignItems="start">
-            <Section en={t('profilePage.sections.nowPlaying.tag')} code="SEC.01" title={t('profilePage.sections.nowPlaying.title')}>
+            <Section id="now-playing" en={t('profilePage.sections.nowPlaying.tag')} code="SEC.01" title={t('profilePage.sections.nowPlaying.title')}>
               <List display="flex" flexDirection="column" gap={3} pl="1.5rem">
                 <ListItem>
                   {t('profilePage.sections.nowPlaying.item1')}
@@ -314,7 +318,7 @@ const Profile: NextPage = () => {
               </List>
             </Section>
 
-            <Section en={t('profilePage.sections.interests.tag')} code="SEC.02" title={t('profilePage.sections.interests.title')}>
+            <Section id="interests" en={t('profilePage.sections.interests.tag')} code="SEC.02" title={t('profilePage.sections.interests.title')}>
               <Grid columns={{ base: 1, md: 2 }} gap={4} mt={2}>
                 {interests.map((item, i) => (
                   <InterestCard
@@ -329,7 +333,7 @@ const Profile: NextPage = () => {
               </Grid>
             </Section>
 
-            <Section en={t('profilePage.sections.gettingAlong.tag')} code="SEC.03" title={t('profilePage.sections.gettingAlong.title')}>
+            <Section id="getting-along" en={t('profilePage.sections.gettingAlong.tag')} code="SEC.03" title={t('profilePage.sections.gettingAlong.title')}>
               <Text>
                 {t('profilePage.sections.gettingAlong.line1')}
                 <br />
@@ -339,7 +343,7 @@ const Profile: NextPage = () => {
               </Text>
             </Section>
 
-            <Section en={t('profilePage.sections.oneRequest.tag')} code="SEC.04" title={t('profilePage.sections.oneRequest.title')}>
+            <Section id="chat" en={t('profilePage.sections.oneRequest.tag')} code="SEC.04" title={t('profilePage.sections.oneRequest.title')}>
               <Text>
                 {t('profilePage.sections.oneRequest.line1')}
                 <br />
@@ -349,11 +353,12 @@ const Profile: NextPage = () => {
               </Text>
             </Section>
 
-            <Section en={t('profilePage.sections.contact.tag')} code="SEC.05" title={t('profilePage.sections.contact.title')}>
+            <Section id="contact" en={t('profilePage.sections.contact.tag')} code="SEC.05" title={t('profilePage.sections.contact.title')}>
               <Text>
                 {t('profilePage.sections.contact.textBefore')}{' '}
                 <NextLink
                   href="/sns"
+                  {...umamiAttrs('contact-click', { target: 'sns' })}
                   style={{
                     color: 'var(--colors-profile-accent)',
                     borderBottom: '1px solid color-mix(in srgb, var(--colors-profile-accent) 40%, transparent)',
@@ -392,6 +397,7 @@ const Profile: NextPage = () => {
 
       {/* Full-bleed sticker map, kept outside the two-column layout. */}
       <MotionBox
+        id="stickers"
         width="100%"
         maxWidth="1800px"
         marginX="auto"

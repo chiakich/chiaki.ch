@@ -2,6 +2,7 @@ import { m } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { Box, Flex, styled } from 'styled-system/jsx'
 import { useI18n } from 'i18n'
+import { track } from 'lib/analytics'
 
 const Text = styled.p
 
@@ -624,11 +625,24 @@ const StickerTooltip = ({
   )
 }
 
+const STICKER_DWELL_MS = 800
+
 const StickerSheet = () => {
   const { t } = useI18n()
   const containerRef = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState<{ width: number; height: number } | null>(null)
   const [activeSticker, setActiveSticker] = useState<string | null>(null)
+  const viewedStickers = useRef(new Set<string>())
+
+  // Counts a sticker once its tooltip stays open long enough to read, not when the mouse just sweeps across it
+  useEffect(() => {
+    if (!activeSticker || viewedStickers.current.has(activeSticker)) return
+    const timer = window.setTimeout(() => {
+      viewedStickers.current.add(activeSticker)
+      track('sticker-view', { sticker: activeSticker })
+    }, STICKER_DWELL_MS)
+    return () => window.clearTimeout(timer)
+  }, [activeSticker])
 
   // Measure the container and re-measure on resize / orientation change.
   useEffect(() => {

@@ -4,7 +4,7 @@ import { css, cx } from 'styled-system/css'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { IMPROVE_EMAIL } from './voicebankData'
 import { useI18n } from 'i18n'
-import { track } from 'lib/analytics'
+import { useSectionViews } from 'lib/analytics'
 import { INK, JOST, LANGS, LINE_LIGHT, MIST, NIGHT, ORANGE, RUINS_FAR, SNOW } from './chiakiData'
 import { LINES } from './songData'
 import { Container, Reveal, Snow } from './parts'
@@ -155,33 +155,6 @@ const BackToTop = () => {
 }
 
 const TRACKED_SECTIONS = ['profile', 'listen', 'languages', 'design', 'spec', 'download', 'terms', 'song', 'vocoder', 'producer']
-// A section counts once it holds the middle of the viewport for a second, so smooth-scroll fly-throughs from the hero CTAs don't register
-const DWELL_MS = 1000
-
-const useSectionViews = () => {
-  useEffect(() => {
-    const timers = new Map<Element, number>()
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        window.clearTimeout(timers.get(target))
-        timers.delete(target)
-        if (!isIntersecting) return
-        timers.set(target, window.setTimeout(() => {
-          track('section-view', { section: target.id })
-          observer.unobserve(target)
-        }, DWELL_MS))
-      })
-    }, { rootMargin: '-45% 0px -45% 0px' })
-    TRACKED_SECTIONS.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-    return () => {
-      observer.disconnect()
-      timers.forEach((timer) => window.clearTimeout(timer))
-    }
-  }, [])
-}
 
 // The margin lets the snow re-raster before it scrolls into view
 const useOffscreenPause = () => {
@@ -196,7 +169,7 @@ const useOffscreenPause = () => {
 
 const ChiakiPage = () => {
   const { locale } = useI18n()
-  useSectionViews()
+  useSectionViews(TRACKED_SECTIONS)
   useOffscreenPause()
   return (
     // Long page exceeds justfont's per-font subset cap, so skip the loader and use Google's Noto

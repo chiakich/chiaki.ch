@@ -88,3 +88,34 @@ export const useTrackOnView = (
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ref, event, key])
 }
+
+// A section counts once it holds the middle of the viewport for a second, so smooth-scroll fly-throughs don't register
+const SECTION_DWELL_MS = 1000
+
+export const useSectionViews = (ids: readonly string[]) => {
+  const key = ids.join(',')
+
+  useEffect(() => {
+    const timers = new Map<Element, number>()
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        window.clearTimeout(timers.get(target))
+        timers.delete(target)
+        if (!isIntersecting) return
+        timers.set(target, window.setTimeout(() => {
+          track('section-view', { section: target.id })
+          observer.unobserve(target)
+        }, SECTION_DWELL_MS))
+      })
+    }, { rootMargin: '-45% 0px -45% 0px' })
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => {
+      observer.disconnect()
+      timers.forEach((timer) => window.clearTimeout(timer))
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key])
+}

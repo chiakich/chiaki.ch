@@ -73,17 +73,20 @@ const SectionTitle = ({
 )
 
 const Section = ({
+  id,
   en,
   code,
   title,
   children,
 }: {
+  id?: string
   en: string
   code: string
   title: string
   children: React.ReactNode
 }) => (
   <MotionBox
+    id={id}
     width="100%"
     initial={{ opacity: 0, y: 32 }}
     whileInView={{ opacity: 1, y: 0 }}
