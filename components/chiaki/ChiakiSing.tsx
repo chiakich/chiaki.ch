@@ -1,9 +1,10 @@
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import { useI18n } from 'i18n'
 import { AGENT_GUIDE, DOWNLOADS, RELEASES, ZIP_HISTORY, listOf } from './voicebankData'
 import { umamiAttrs } from 'lib/analytics'
 import { INK, JOST, ORANGE, SNOW } from './chiakiData'
-import { Container, DownArrow, Gauge, Pill, Reveal, RightArrow } from './parts'
+import { Container, DownArrow, Gauge, Pill, Reveal, RightArrow, Spinner } from './parts'
 import { HashtagRow, shareUrl } from './Hashtags'
 import { CreditRow, DownloadCredit } from './Credits'
 
@@ -45,12 +46,48 @@ const KitLabel = ({ label, badge, required = false }: { label: string; badge: st
   </Flex>
 )
 
+// Pages can't see when a cross-origin download starts, so the wait is a fixed guess at the GitHub redirect
+const STALL_MS = 5000
+
+const DownloadPill = ({ href, file, stretch = false, children }: { href: string | null; file: string; stretch?: boolean; children: ReactNode }) => {
+  const { locale, t } = useI18n()
+  const [state, setState] = useState<'idle' | 'pending' | 'stalled'>('idle')
+  const timerRef = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), [])
+
+  const start = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (state === 'pending') {
+      event.preventDefault()
+      return
+    }
+    setState('pending')
+    window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => setState('stalled'), STALL_MS)
+  }
+
+  const pending = state === 'pending'
+  return (
+    <Flex flexDirection="column" alignItems={stretch ? { base: 'stretch', md: 'flex-start' } : 'flex-start'} gap={2}>
+      <Pill href={href} dot={LIGHT_DOT} busy={pending} onClick={start} track={['voicebank-download', { file }]} icon={pending ? <Spinner /> : <DownArrow />}>
+        <Span aria-live="polite">{pending ? t('chiakiPage.sing.downloadWait') : children}</Span>
+      </Pill>
+      {state === 'stalled' && href && (
+        <Text pl="10px" fontSize="14px" lineHeight="1.6">
+          {t('chiakiPage.sing.downloadStalled')}{locale === 'en' ? ' ' : ''}
+          <styled.a href={href} onClick={start} fontWeight="bold" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }} {...umamiAttrs('voicebank-download-retry', { file })}>{t('chiakiPage.sing.downloadRetry')}</styled.a>
+        </Text>
+      )}
+    </Flex>
+  )
+}
+
 const AltBlock = ({ title, desc, steps, href, label, file, mirror }: { title: string; desc: string; steps: string[]; href: string | null; label: string; file: string; mirror?: { href: string; label: string } }) => (
   <Flex flexDirection="column" alignItems="flex-start" gap={4}>
     <Heading3 fontWeight="medium" fontSize="1.75rem" lineHeight="1.2" style={{ fontFamily: JOST }}>{title}</Heading3>
     <Text fontSize="15px" lineHeight="1.8">{desc}</Text>
     <Box alignSelf="stretch"><Steps steps={steps} /></Box>
-    <Pill href={href} dot={LIGHT_DOT} track={['voicebank-download', { file }]} icon={<DownArrow />}>{label}</Pill>
+    <DownloadPill href={href} file={file}>{label}</DownloadPill>
     {mirror && <styled.a href={mirror.href} target="_blank" rel="noreferrer" fontSize="14px" textDecoration="underline" textUnderlineOffset="4px" _hover={{ opacity: 0.7 }}>{mirror.label}</styled.a>}
   </Flex>
 )
@@ -72,10 +109,12 @@ const ChiakiSing = () => {
               <Span>SING WITH ME</Span>
             </Flex>
             <Heading fontWeight="black" fontSize={{ base: '2.125rem', md: 'clamp(2.125rem, 4.6vw, 4rem)' }} lineHeight="1.4" letterSpacing={{ base: '.06em', _en: '0' }} whiteSpace="pre-line">{t('chiakiPage.sing.heading')}</Heading>
+            {/* Phones and tablets can't run OpenUtau, yet 12% of downloads came from them */}
+            <Text display="none" pl={4} fontSize="15px" fontWeight="bold" lineHeight="1.8" css={{ '@media (hover: none) and (pointer: coarse)': { display: 'block' } }} style={{ borderLeft: `3px solid ${INK}` }}>{t('chiakiPage.sing.desktopOnly')}</Text>
             <Text mt={4} mb={-3} fontFamily="mono" fontSize="xs" letterSpacing={{ base: '.18em', _en: '.04em' }}>{t('chiakiPage.sing.downloadLabel')}</Text>
             <Flex flexDirection={{ base: 'column', md: 'row' }} flexWrap="wrap" gap={{ base: 3, md: '14px 16px' }} style={{ fontFamily: JOST }}>
-              <Pill href={DOWNLOADS.appMac} dot={LIGHT_DOT} track={['voicebank-download', { file: 'app-mac' }]} icon={<DownArrow />}>macOS (Apple Silicon)</Pill>
-              <Pill href={DOWNLOADS.appWindows} dot={LIGHT_DOT} track={['voicebank-download', { file: 'app-windows' }]} icon={<DownArrow />}>Windows</Pill>
+              <DownloadPill href={DOWNLOADS.appMac} file="app-mac" stretch>macOS (Apple Silicon)</DownloadPill>
+              <DownloadPill href={DOWNLOADS.appWindows} file="app-windows" stretch>Windows</DownloadPill>
             </Flex>
             {/* Nudged right so the links line up with the pills' rounded edge rather than their box */}
             <Flex mt={-5} ml="10px" flexWrap="wrap" columnGap={7} rowGap={1} fontSize="14px" fontWeight="bold">
