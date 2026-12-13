@@ -1235,7 +1235,7 @@
         {
           "title": "使用時請",
           "items": [
-            "標示 credit，例如「Vocal: CHiAKi (DiffSinger)」，也可以加上「千亞紀」；用變聲模型轉換成其他聲音時，請標示「Guide Vocal: CHiAKi (DiffSinger)」。無法在作品中標示時，標示在說明欄、製作人員名單或相關網頁即可。",
+            "標示 credit，註明歌聲是千亞紀（CHiAKi）即可，寫法與排版不拘，例如「千亞紀」「CHiAKi」「Vocal: 千亞紀 CHiAKi (DiffSinger)」都可以；用變聲模型轉換成其他聲音時，請註明是導唱，例如「Guide Vocal: CHiAKi (DiffSinger)」。無法在作品中標示時，標示在說明欄、製作人員名單或相關網頁即可。",
             "內嵌本聲庫時，請在作品或其文件中標示 credit 與聲庫版本，並附上本規約或其連結。",
             "內嵌時不得修改模型檔案（.onnx 與 embeds/）或刻意改變音色。為了執行而轉換格式、量化或最佳化，以及為了整合而調整設定檔與字典，都可以。",
             "內嵌本聲庫的作品如果向使用者收費，請寄信到 voice@chiaki.ch 告知名稱、發行者與連結。不需要等待同意；因保密無法事先通知時，請在公開後盡快通知。",
@@ -1332,7 +1332,7 @@
       "heading": "請讓我來唱，\n您寫的歌。",
       "free": "免費 / 可商用 / 不需申請",
       "agree": "下載即表示同意{terms}。",
-      "creditAsk": "發表作品時須標示 credit：",
+      "creditAsk": "發表作品時須標示 credit，例如：",
       "moreVersions": "Linux 與更多版本",
       "voicebankOnly": "單獨下載聲庫",
       "agentNote": "也內建給 AI 用的指令列與 MCP。要搭配 Claude 等 AI 使用，把 {link} 貼給你的 AI，它就知道怎麼用 CHiAKi 寫歌、算圖。",
@@ -1432,11 +1432,12 @@
       ],
       "creditShort": "精簡版",
       "creditFull": "簡介欄用（含連結）",
+      "creditPlatform": "平台藝人欄位",
       "creditCopy": "複製 credit",
       "contact": "需要特別授權或合作，請來信",
       "readMore": "+ 閱讀全文",
       "collapse": "− 收合",
-      "creditNote": "發表作品時，請標示「{credit}」。下載時隨附的規約永遠有效，之後的更新不影響已下載的版本。",
+      "creditNote": "發表作品時，請註明歌聲是千亞紀（CHiAKi），寫法不拘，例如「{credit}」。下載時隨附的規約永遠有效，之後的更新不影響已下載的版本。",
       "creditLink": "複製標示文字"
     },
     "looks": {

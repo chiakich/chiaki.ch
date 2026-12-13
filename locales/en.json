@@ -1229,7 +1229,7 @@
         {
           "title": "When you use it",
           "items": [
-            "Credit the voicebank, e.g. \"Vocal: CHiAKi (DiffSinger)\"; you may add \"千亞紀\". If you converted it into another voice, credit it as \"Guide Vocal: CHiAKi (DiffSinger)\". If you can't credit it within the work, the description, end credits, or a related web page is fine.",
+            "Credit CHiAKi (千亞紀) as the singing voice. Any wording or layout is fine, e.g. \"CHiAKi\", \"千亞紀\" or \"Vocal: CHiAKi (DiffSinger)\". If you converted it into another voice, make clear it was the guide vocal, e.g. \"Guide Vocal: CHiAKi (DiffSinger)\". If you can't credit it within the work, the description, end credits, or a related web page is fine.",
             "When embedding the voicebank, show the credit and the voicebank version in the work or its documentation, and include these terms or a link to them.",
             "When embedding it, don't modify the model files (.onnx and embeds/) or deliberately change the voice. Converting, quantizing or optimizing the files to run them is fine, and so is adjusting configuration files and dictionaries for integration.",
             "If a work that embeds the voicebank charges its users, email voice@chiaki.ch with its name, publisher and a link. You don't need to wait for approval. If confidentiality prevents you from doing so beforehand, do so as soon as you can after release.",
@@ -1326,7 +1326,7 @@
       "heading": "Let me sing\nthe songs you write.",
       "free": "Free / Commercial OK / No sign-up",
       "agree": "By downloading, you agree to the {terms}.",
-      "creditAsk": "Credit required when publishing:",
+      "creditAsk": "Credit required when publishing, e.g.:",
       "moreVersions": "Linux and more versions",
       "voicebankOnly": "Voicebank only",
       "agentNote": "It also has a command line and MCP server built in. To use it with an AI agent such as Claude, give your AI {link}; it explains how to write and render songs with CHiAKi.",
@@ -1426,11 +1426,12 @@
       ],
       "creditShort": "Short",
       "creditFull": "Description (with link)",
+      "creditPlatform": "Streaming artist field",
       "creditCopy": "Copy credit",
       "contact": "For special licensing or collaborations, email",
       "readMore": "+ Read the full terms",
       "collapse": "− Collapse",
-      "creditNote": "When publishing, credit as “{credit}”. The terms bundled with your download stay valid; later updates don't change them.",
+      "creditNote": "When publishing, credit CHiAKi as the singing voice, in any wording, e.g. “{credit}”. The terms bundled with your download stay valid; later updates don't change them.",
       "creditLink": "Copy the credit"
     },
     "looks": {

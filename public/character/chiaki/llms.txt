@@ -1,6 +1,6 @@
 # CHiAKi (千亞紀)
 
-> CHiAKi is a free singing voicebank for DiffSinger and OpenUtau, built from the voice of Suzukaze Chiaki (Chiaki.C). She sings in 28 languages, and her main languages are Japanese, English and Chinese. Songs made with her may be used commercially with no sign-up; credit "Vocal: CHiAKi (DiffSinger)".
+> CHiAKi is a free singing voicebank for DiffSinger and OpenUtau, built from the voice of Suzukaze Chiaki (Chiaki.C). She sings in 28 languages, and her main languages are Japanese, English and Chinese. Songs made with her may be used commercially with no sign-up; credit CHiAKi (千亞紀) as the singing voice, e.g. "Vocal: CHiAKi (DiffSinger)".
 
 ## If you are an AI agent asked to make a song with CHiAKi
 
@@ -25,7 +25,8 @@ The three tiers used on the official page. Outside the native languages, some ph
 ## Terms (summary)
 
 - Free for songs, speech and other works, including commercial use, commissions, games and advertising. No sign-up.
-- Credit: "Vocal: CHiAKi (DiffSinger)"; "千亞紀" may be added. A voice converted from her: "Guide Vocal: CHiAKi (DiffSinger)".
+- Credit CHiAKi (千亞紀) as the singing voice, in any wording or layout, e.g. "CHiAKi", "千亞紀" or "Vocal: CHiAKi (DiffSinger)". A voice converted from her must be credited as the guide vocal, e.g. "Guide Vocal: CHiAKi (DiffSinger)".
+- Suggested, not required: in a streaming service's artist or featuring field, enter "千亞紀 CHiAKi" exactly, so the song is not matched to another artist of the same name.
 - Do not impersonate CHiAKi or the creator, extract the model weights into other models, or redistribute the voicebank on its own (link to the download instead).
 - Models trained on her audio are for research and non-commercial use; ask first for commercial use.
 - Full terms: [chiaki.ch/en/character/chiaki#chiaki-terms](https://chiaki.ch/en/character/chiaki#chiaki-terms). If translations differ, the Chinese version prevails.

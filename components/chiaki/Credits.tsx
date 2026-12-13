@@ -8,7 +8,9 @@ const Span = styled.span
 const Button = styled.button
 const Code = styled.code
 
-const useCopy = (variant: 'short' | 'full', from: 'publish' | 'download') => {
+type CreditVariant = 'short' | 'full' | 'platform'
+
+const useCopy = (variant: CreditVariant, from: 'publish' | 'download') => {
   const [copied, setCopied] = useState(false)
   const timerRef = useRef<number | undefined>(undefined)
 
@@ -30,6 +32,9 @@ export const CREDIT_SHORT: Record<Locale, string> = {
   en: 'Vocal: CHiAKi (DiffSinger)',
 }
 
+// One spelling for every locale: streaming services match artist pages by exact name
+export const CREDIT_PLATFORM = '千亞紀 CHiAKi'
+
 const CREDIT_FULL_HEAD: Record<Locale, string> = {
   tw: 'Vocal: 千亞紀 CHiAKi (DiffSinger)',
   ja: 'Vocal: 千亜紀 CHiAKi (DiffSinger)',
@@ -37,7 +42,7 @@ const CREDIT_FULL_HEAD: Record<Locale, string> = {
 }
 
 // Styled to match HashtagChip so the two rows read as one kit on the dark panel
-const CreditChip = ({ variant, lines }: { variant: 'short' | 'full'; lines: string[] }) => {
+const CreditChip = ({ variant, lines }: { variant: CreditVariant; lines: string[] }) => {
   const { t } = useI18n()
   const [copied, copy] = useCopy(variant, 'publish')
 
@@ -77,9 +82,10 @@ const CreditChip = ({ variant, lines }: { variant: 'short' | 'full'; lines: stri
 export const CreditRow = () => {
   const { t, locale } = useI18n()
   const pageUrl = `https://chiaki.ch${localizedPath('/character/chiaki', locale)}`
-  const items: { variant: 'short' | 'full'; labelKey: string; lines: string[] }[] = [
+  const items: { variant: CreditVariant; labelKey: string; lines: string[] }[] = [
     { variant: 'short', labelKey: 'chiakiPage.terms.creditShort', lines: [CREDIT_SHORT[locale]] },
     { variant: 'full', labelKey: 'chiakiPage.terms.creditFull', lines: [CREDIT_FULL_HEAD[locale], pageUrl] },
+    { variant: 'platform', labelKey: 'chiakiPage.terms.creditPlatform', lines: [CREDIT_PLATFORM] },
   ]
   return (
     <Flex flexDirection="column" alignItems="flex-start" gap={3}>
