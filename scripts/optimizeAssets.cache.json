@@ -30,7 +30,7 @@
     "height": 1024
   },
   "blog/letterpress-on-the-web/01": {
-    "sourceHash": "90da4c417567e045",
+    "sourceHash": "a30648b62c320ed7",
     "width": 1920,
     "height": 1051
   },
@@ -84,8 +84,13 @@
     "width": 1024,
     "height": 248
   },
+  "blog/when-the-machine-starts-singing/01": {
+    "sourceHash": "c28cd9f783ec0a0c",
+    "width": 1920,
+    "height": 1138
+  },
   "blog/writing-an-input-method-in-2026/01": {
-    "sourceHash": "bdd06e9cbc0f42c7",
+    "sourceHash": "c70b9d44139ea8fa",
     "width": 1920,
     "height": 1199
   },
@@ -1043,5 +1048,20 @@
     "sourceHash": "d2bfae4354491195",
     "width": 820,
     "height": 1023
+  },
+  "works/voicebank/portrait": {
+    "sourceHash": "5e55b37e119cd5cb",
+    "width": 609,
+    "height": 1200
+  },
+  "works/voicebank/theme/watashiuta-1200": {
+    "sourceHash": "767a658812c2fead",
+    "width": 1200,
+    "height": 670
+  },
+  "works/voicebank/theme/watashiuta-2000": {
+    "sourceHash": "402fe49d321235c1",
+    "width": 2000,
+    "height": 1116
   }
 }
