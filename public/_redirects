@@ -1,8 +1,24 @@
 /about       /profile       301
 /en/about    /en/profile    301
 /ja/about    /ja/profile    301
-/en/blog/:slug /blog/:slug 301
-/ja/blog/:slug /blog/:slug 301
+
+# Posts without a translation only: a wildcard would also catch the translated pages
+/en/blog/acf-akihabara-fes-2026 /blog/acf-akihabara-fes-2026 301
+/en/blog/blocto-js-sdk-monorepo /blog/blocto-js-sdk-monorepo 301
+/en/blog/comiket-horizon-doujin /blog/comiket-horizon-doujin 301
+/en/blog/letterpress-on-the-web /blog/letterpress-on-the-web 301
+/en/blog/plurk-ui-redesign-tokyono-sora /blog/plurk-ui-redesign-tokyono-sora 301
+/en/blog/so-many-input-methods-in-2026 /blog/so-many-input-methods-in-2026 301
+/en/blog/when-the-machine-starts-singing /blog/when-the-machine-starts-singing 301
+/en/blog/writing-an-input-method-in-2026 /blog/writing-an-input-method-in-2026 301
+/ja/blog/acf-akihabara-fes-2026 /blog/acf-akihabara-fes-2026 301
+/ja/blog/blackout-world /blog/blackout-world 301
+/ja/blog/blocto-js-sdk-monorepo /blog/blocto-js-sdk-monorepo 301
+/ja/blog/comiket-horizon-doujin /blog/comiket-horizon-doujin 301
+/ja/blog/letterpress-on-the-web /blog/letterpress-on-the-web 301
+/ja/blog/plurk-ui-redesign-tokyono-sora /blog/plurk-ui-redesign-tokyono-sora 301
+/ja/blog/so-many-input-methods-in-2026 /blog/so-many-input-methods-in-2026 301
+/ja/blog/writing-an-input-method-in-2026 /blog/writing-an-input-method-in-2026 301
 
 /works/tw-fuzzy-zipcode /works/tw-address-tools 301
 /ja/works/tw-fuzzy-zipcode /ja/works/tw-address-tools 301
