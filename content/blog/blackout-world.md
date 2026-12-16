@@ -892,3 +892,7 @@ Neon 沒有留下這個餘地。它在群組裡宣布「千瑜已於今天凌晨
 希望到那個時候，有人已經找到以晴了。
 
 也希望麻糬有人餵。
+
+---
+
+*模擬器的程式碼、各輪的完整紀錄和事後訪談，都放在 [GitHub：blackout-world](https://github.com/chiakich/blackout-world)。引用結果之前，請先看裡面的 `LIMITATIONS.md`。*
