@@ -9,6 +9,11 @@
     "width": 1024,
     "height": 768
   },
+  "blog/blackout-world/01": {
+    "sourceHash": "f9ba870f70690139",
+    "width": 1920,
+    "height": 1080
+  },
   "blog/blocto-js-sdk-monorepo/01": {
     "sourceHash": "883f3554dbb961bc",
     "width": 1024,

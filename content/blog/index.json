@@ -1,5 +1,22 @@
 [
   {
+    "slug": "blackout-world",
+    "title": "Blackout World：末日之後，AI 會做什麼？",
+    "date": "2026-12-16",
+    "lang": "zh",
+    "excerpt": "我把 Gemini 4 Neon 放進一個虛擬的世界末日，而它一直守到最後一格電。",
+    "tags": [
+      "ai",
+      "ai-agent",
+      "gemini",
+      "claude",
+      "simulation"
+    ],
+    "cover": "/assets/blog/blackout-world/01.webp",
+    "readingTime": 24,
+    "translations": {}
+  },
+  {
     "slug": "when-the-machine-starts-singing",
     "title": "當機器開始唱歌：從《耳のあるロボットの唄》到我製作千亞紀的日子",
     "date": "2026-12-02",
