@@ -14,7 +14,13 @@
     ],
     "cover": "/assets/blog/blackout-world/01.webp",
     "readingTime": 24,
-    "translations": {}
+    "translations": {
+      "en": {
+        "title": "Blackout World: After the End, What Does an AI Do?",
+        "excerpt": "I put Gemini 4 Neon inside a simulated end of the world. It kept watch until the last of the power ran out.",
+        "readingTime": 36
+      }
+    }
   },
   {
     "slug": "when-the-machine-starts-singing",
