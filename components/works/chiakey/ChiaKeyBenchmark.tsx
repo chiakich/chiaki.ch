@@ -11,6 +11,7 @@ import {
   CHIAKEY,
   CHIAKEY_VERSION,
   ENTRIES,
+  REWRITE_DELAY,
   SPEED,
   VERSIONS,
   fill,
@@ -206,13 +207,15 @@ const Scatter = () => {
   )
 }
 
-type BarMetric = 'accuracy' | 'memory' | 'latency'
+type BarMetric = 'accuracy' | 'memory' | 'display' | 'rewrites'
 
-// 每個指標單位不同，各自一張小圖，不共用軸；從最好的排起（正確率越高越好，其他越低越好），同分維持原順序
+// 每個指標單位不同，各自一張小圖，不共用軸。正確率高的在前，記憶體與首次出字低的在前；
+// 出字後改寫沒有好壞，多的在前。同分維持原順序
 const MetricBars = ({ metric, platform, rows }: { metric: BarMetric; platform?: Platform; rows: { id: string; value: number }[] }) => {
   const { t } = useI18n()
   const name = useName()
-  const sorted = [...rows].sort((a, b) => (metric === 'accuracy' ? b.value - a.value : a.value - b.value))
+  const descending = metric === 'accuracy' || metric === 'rewrites'
+  const sorted = [...rows].sort((a, b) => (descending ? b.value - a.value : a.value - b.value))
   const max = metric === 'accuracy' ? 100 : Math.max(...rows.map(({ value }) => value))
 
   return (
@@ -250,14 +253,28 @@ const MetricBars = ({ metric, platform, rows }: { metric: BarMetric; platform?: 
   )
 }
 
-// 四張小圖排成一列。正確率與記憶體只有 Mac 的數字；延遲 Mac 與 Windows 各一張，
-// 機器和送鍵方式不同，Windows 那張的說明註明不能互相比較
-const CHARTS: { key: string; metric: BarMetric; platform?: Platform; rows: { id: string; value: number }[] }[] = [
+type Chart = { key: string; metric: BarMetric; platform?: Platform; rows: { id: string; value: number }[] }
+
+// 正確率與記憶體只有 Mac 的數字
+const RESULT_CHARTS: Chart[] = [
   { key: 'accuracy', metric: 'accuracy', rows: ENTRIES.map(({ id, accuracy }) => ({ id, value: accuracy })) },
   { key: 'memory', metric: 'memory', rows: ENTRIES.map(({ id, memory }) => ({ id, value: memory })) },
-  { key: 'latency-mac', metric: 'latency', platform: 'mac', rows: SPEED.mac.map(({ id, latency }) => ({ id, value: latency })) },
-  { key: 'latency-windows', metric: 'latency', platform: 'windows', rows: SPEED.windows.map(({ id, latency }) => ({ id, value: latency })) },
 ]
+
+// 出字與最終結果：首次出字與出字後改寫分開畫，不合成一個「延遲」；
+// Mac 與 Windows 各兩張排在一起，Windows 的說明註明不能互相比較
+const SPEED_CHARTS: Chart[] = (['mac', 'windows'] as const).flatMap((platform) => [
+  { key: `display-${platform}`, metric: 'display' as const, platform, rows: SPEED[platform].map(({ id, display }) => ({ id, value: display })) },
+  { key: `rewrites-${platform}`, metric: 'rewrites' as const, platform, rows: SPEED[platform].map(({ id, rewrites }) => ({ id, value: rewrites })) },
+])
+
+const Charts = ({ charts }: { charts: Chart[] }) => (
+  <Grid columns={{ base: 1, sm: 2, lg: 4 }} columnGap={8} rowGap={12}>
+    {charts.map(({ key, metric, platform, rows }, index) => (
+      <MotionSection key={key} delay={index * 0.06}><MetricBars metric={metric} platform={platform} rows={rows} /></MotionSection>
+    ))}
+  </Grid>
+)
 
 const ChiaKeyBenchmark = () => {
   const { t } = useI18n()
@@ -268,11 +285,12 @@ const ChiaKeyBenchmark = () => {
   return (
     <Section id="benchmark" index="01" title="BENCHMARK" sub={t('chiakeyPage.benchmark.title')} lead={fill(t('chiakeyPage.benchmark.lead'), values)} light>
       <MotionSection><Scatter /></MotionSection>
-      <Grid columns={{ base: 1, sm: 2, lg: 4 }} columnGap={8} rowGap={12} mt={{ base: 14, md: 20 }}>
-        {CHARTS.map(({ key, metric, platform, rows }, index) => (
-          <MotionSection key={key} delay={index * 0.06}><MetricBars metric={metric} platform={platform} rows={rows} /></MotionSection>
-        ))}
-      </Grid>
+      <Box mt={{ base: 14, md: 20 }}><Charts charts={RESULT_CHARTS} /></Box>
+      <Box mt={{ base: 14, md: 20 }}>
+        <Heading fontSize={{ base: 'lg', md: 'xl' }} fontWeight="bold">{t('chiakeyPage.benchmark.speed.title')}</Heading>
+        <Text mt={3} mb={{ base: 8, md: 10 }} maxW="52em" fontSize="sm" lineHeight="2" style={{ color: INK_SOFT }}>{t('chiakeyPage.benchmark.speed.body')}</Text>
+        <Charts charts={SPEED_CHARTS} />
+      </Box>
       <Box mt={{ base: 14, md: 20 }} pt={4} maxW="52em" style={{ borderTop: `2px solid ${INK}` }}>
         <Heading mb={3} fontSize="md" fontWeight="bold">{t('chiakeyPage.benchmark.versions.title')}</Heading>
         <Box overflowX="auto">
@@ -307,7 +325,7 @@ const ChiaKeyBenchmark = () => {
           />
         </Text>
         <Text>{fill(t('chiakeyPage.benchmark.method.memory'), values)}</Text>
-        <Text>{t('chiakeyPage.benchmark.method.mac')}</Text>
+        <Text>{fill(t('chiakeyPage.benchmark.method.mac'), { bDelay: REWRITE_DELAY.bopomola, pkDelay: REWRITE_DELAY.projectKey })}</Text>
         <Text>{t('chiakeyPage.benchmark.method.windows')}</Text>
         <Text>{t('chiakeyPage.benchmark.method.reading')}</Text>
       </Stack>

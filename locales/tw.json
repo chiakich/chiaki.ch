@@ -949,10 +949,15 @@
           "name": "記憶體",
           "note": "峰值 MB，越低越好"
         },
-        "latency": {
-          "name": "組字延遲",
-          "note": "p95 毫秒，越低越好",
-          "noteWindows": "p95 毫秒，越低越好；不能和 Mac 比較"
+        "display": {
+          "name": "首次出字",
+          "note": "p95 毫秒：按鍵到第一個字出現在畫面上",
+          "noteWindows": "p95 毫秒：按鍵到第一個字出現；不能和 Mac 比較"
+        },
+        "rewrites": {
+          "name": "出字後改寫",
+          "note": "每 100 字：沒有新按鍵時，已顯示的字又被改掉的次數",
+          "noteWindows": "每 100 字，已顯示的字被改掉的次數；不能和 Mac 比較"
         }
       },
       "versions": {
@@ -967,14 +972,18 @@
       "method": {
         "accuracy": "正確率用的是 Project Key（PK）公開的盲測，三組測試集共 {sentences} 句：注音逐鍵打完整句、中途不選字，整句全對才算對。其他輸入法的正確率與記憶體取自 PK 公布的結果（M1 Pro、macOS 27.3）。ChiaKey {version} 是我們在 2026 年 12 月 18 日用 PK 公開的測試工具自測，條件與 PK 相同；抽查其中 300 句，安裝版與組字核心的輸出完全相同。",
         "memory": "記憶體是 PK 測試工具量到的峰值（footprint）。ChiaKey 是在 M5 Pro、macOS 26.7.3 上跑 300 句的峰值，其他輸入法是 PK 跑完 {sentences} 句的結果，機器與題數都不同。",
-        "mac": "Mac 的速度是 2026 年 12 月 18 日在 MacBook Pro（M5 Pro、macOS 26.7.3）上實測：照作者實際的打字節奏，打 PK 公開測試句中的 50 句（加上 2 句暖身，共 1,947 鍵），每套一輪。組字延遲是按下聲調鍵到畫面不再變動的時間，取 p95。",
-        "windows": "Windows 在 ASUS VivoBook S13（i7-8565U、16 GB、Windows 11 Pro）上實測：同樣 50 句（602 個音節），鍵距 30 ms、每打完一個字等畫面靜止，測兩輪合併，數字含測試程式本身約 6 ms 的開銷。",
-        "reading": "Mac 與 Windows 的機器和送鍵方式不同，兩邊的數字不能互相比較。"
+        "mac": "Mac 的速度是 2026 年 12 月 18 日在 MacBook Pro（M5 Pro、macOS 26.7.3）上實測：照作者實際的打字節奏，打 PK 公開測試句中的 50 句（加上 2 句暖身，共 1,947 鍵），每套一輪。首次出字是按下聲調鍵到第一個字出現在畫面上的時間，取 p95；出字後改寫是沒有新按鍵時，畫面上已顯示的字又被改掉的次數，換算成每 100 字。善解與 Project Key 的改寫發生在按鍵後 {bDelay} 毫秒與 {pkDelay} 毫秒（中位數至 p95）。",
+        "windows": "Windows 在 ASUS VivoBook S13（i7-8565U、16 GB、Windows 11 Pro）上實測：用同一份打字節奏打同樣的 50 句，每套 602 個聲調鍵。",
+        "reading": "Mac 與 Windows 的機器和系統不同，兩邊的數字不能互相比較。"
       },
       "source": "<link>PK 總表</link>・<report>完整報告與受測版本</report>",
       "platforms": {
         "mac": "Mac",
         "windows": "Windows（i7-8565U）"
+      },
+      "speed": {
+        "title": "出字與最終結果",
+        "body": "有些輸入法會先把字顯示出來，再依後面的上下文改寫前面的字，所以我們把兩件事分開看：第一個字多快出現，以及出字後被改寫的頻率。在 Mac 與 Windows 上，首次出字最快的都是善解。出字後改寫是依上下文修正的設計，能提高正確率，善解和 Project Key 的正確率也比較高；這些數字描述的是打字時看到的情形，不代表好壞。Mac 與 Windows 的數字不能互相比較，數字含測試程式本身的開銷。"
       }
     },
     "engine": {
@@ -1258,7 +1267,7 @@
         },
         "accuracy": {
           "q": "為什麼正確率比 Project Key 和善解低？",
-          "a": "Project Key 和善解都在電腦上跑 AI 模型，整句正確率分別是 {pkAccuracy}% 和 {bAccuracy}%；千秋輸入法是 {accuracy}%。千秋輸入法的記憶體峰值是 {memory} MB（Project Key {pkMemory} MB、善解 {bMemory} MB），在 Mac 上的組字延遲是 {latency} 毫秒（Project Key {pkLatency} 毫秒、善解 {bLatency} 毫秒）。測試方式與限制見上方的 BENCHMARK。"
+          "a": "Project Key 和善解都在電腦上跑 AI 模型，整句正確率分別是 {pkAccuracy}% 和 {bAccuracy}%；千秋輸入法是 {accuracy}%，記憶體峰值則是 {memory} MB（Project Key {pkMemory} MB、善解 {bMemory} MB）。測試方式與限制見上方的 BENCHMARK。"
         },
         "support": {
           "q": "我很喜歡這個專案！要怎麼支持你呢？",

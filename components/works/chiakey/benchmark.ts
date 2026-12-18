@@ -4,11 +4,11 @@
 //   其他輸入法取自 PK 公布的結果（M1 Pro、macOS 27.3），BENCHMARK_URL 是固定 commit 的總表。
 //   ChiaKey 2.0.0 是 2026-12-18 用 PK 的公開工具自測：正確率 5,700 句；記憶體在 M5 Pro、
 //   macOS 26.7.3 上跑 300 句取峰值。抽查 300 句，安裝版與組字核心的輸出完全相同。
-// 速度（2026-12-18）：同一份 50 句，取自 PK 公開的測試句。
-//   Mac：MacBook Pro M5 Pro、macOS 26.7.3，照作者的打字節奏打 50 句加 2 句暖身（1,947 鍵），每套一輪。
-//   Windows：ASUS VivoBook S13（i7-8565U、16 GB）、Windows 11 Pro build 26300。
-//        延遲：50 句、602 音節，鍵距 30 ms，每打完一個字等畫面靜止，兩輪合併；含測試程式約 6 ms。
-//   Mac 與 Windows 條件不同，數字不能互相比較。
+// 速度（2026-12-18）：同一份 50 句，取自 PK 公開的測試句，照作者的打字節奏送鍵。
+//   Mac：MacBook Pro M5 Pro、macOS 26.7.3，50 句加 2 句暖身（1,947 鍵），每套一輪。
+//   Windows：ASUS VivoBook S13（i7-8565U、16 GB）、Windows 11 Pro build 26300，每套 602 個聲調鍵。
+//   兩項分開記：首次出字 p95（按鍵到第一個字出現）、出字後改寫（沒有新按鍵時已顯示的字被改掉，每 100 字）。
+//   數字含測試程式本身的開銷。Mac 與 Windows 條件不同，數字不能互相比較。
 // 打字節奏檔來自作者本人的打字紀錄，不公開。
 export const CHIAKEY_VERSION = '2.0.0'
 export const BENCHMARK_SENTENCES = '5,700'
@@ -40,36 +40,40 @@ export const ENTRIES: Entry[] = [
 
 export interface SpeedEntry {
   id: string
-  latency: number // ms，p95：按下聲調鍵到畫面不再變動
+  display: number // ms，p95：按下聲調鍵到第一個字出現在畫面上
+  rewrites: number // 每 100 字：沒有新按鍵時，已顯示的字又被改掉的次數
 }
 
+// 出字與最終結果分開呈現，不合成一個「延遲」：有些輸入法先出字、再依上下文改寫前面的字，
+// 舊的「到畫面不再變動」把改寫前的時間也算成延遲，對這類設計不公平。0c 依作者決定不列。
 export const SPEED: Record<Platform, SpeedEntry[]> = {
   mac: [
-    { id: 'chiakey', latency: 7.0 },
-    { id: 'mcbopomofo', latency: 7.5 },
-    { id: 'vchewing', latency: 7.8 },
-    { id: 'system', latency: 12.2 },
-    { id: '0c', latency: 43.5 },
-    { id: 'projectKey', latency: 48.0 },
-    { id: 'bopomola', latency: 49.8 },
+    { id: 'bopomola', display: 6.6, rewrites: 20.3 },
+    { id: 'chiakey', display: 7.0, rewrites: 0.3 },
+    { id: 'mcbopomofo', display: 7.5, rewrites: 0 },
+    { id: 'vchewing', display: 7.8, rewrites: 0 },
+    { id: 'system', display: 12.3, rewrites: 0 },
+    { id: 'projectKey', display: 24.3, rewrites: 21.3 },
   ],
   windows: [
-    { id: 'chiakey', latency: 20.9 },
-    { id: 'msime', latency: 22.9 },
-    { id: 'chewing', latency: 24.0 },
-    { id: 'qiqi', latency: 32.2 },
-    { id: 'projectKey', latency: 66.8 },
-    { id: 'bopomola', latency: 94.4 },
+    { id: 'bopomola', display: 11.7, rewrites: 17.9 },
+    { id: 'chiakey', display: 15.3, rewrites: 0 },
+    { id: 'msime', display: 17.0, rewrites: 0 },
+    { id: 'projectKey', display: 32.2, rewrites: 20.9 },
+    { id: 'chewing', display: 33.6, rewrites: 0.2 },
+    { id: 'qiqi', display: 33.6, rewrites: 0 },
   ],
 }
 
+// 改寫發生在按鍵後多久（Mac，中位數–p95，ms）
+export const REWRITE_DELAY = { bopomola: '41–57', projectKey: '32–71' }
+
 // 受測版本：正確率與記憶體一欄、Mac 速度一欄、Windows 速度一欄；沒測的留 null。
-// 0c 在 PK 報告寫 0.2.19，測速那台 Mac 上顯示 0.9.1，無法確認是否同一版，分開記。
 export const VERSIONS: { id: string; accuracy: string | null; mac: string | null; windows: string | null }[] = [
   { id: 'chiakey', accuracy: CHIAKEY_VERSION, mac: CHIAKEY_VERSION, windows: CHIAKEY_VERSION },
   { id: 'projectKey', accuracy: '0.19.3', mac: '0.19.5', windows: '0.19.4' },
   { id: 'bopomola', accuracy: '1.2.2', mac: '1.2.2', windows: '1.2.2' },
-  { id: '0c', accuracy: '0.2.19', mac: '0.9.1', windows: null },
+  { id: '0c', accuracy: '0.2.19', mac: null, windows: null },
   { id: 'system', accuracy: 'macOS 27.3', mac: 'macOS 26.7.3', windows: null },
   { id: 'vchewing', accuracy: '5.1.5', mac: '5.1.5', windows: null },
   { id: 'mcbopomofo', accuracy: '3.1.1', mac: '3.1.1', windows: null },
@@ -83,8 +87,8 @@ export const format = (value: number) => value.toFixed(1)
 
 const own = <T extends { id: string }>(list: T[]) => list.find(({ id }) => id === 'chiakey')!
 
-// 首屏、引擎段落與常見問題用的 ChiaKey 數字；延遲取 Mac
-export const CHIAKEY = { ...own(ENTRIES), latency: own(SPEED.mac).latency }
+// 首屏與引擎段落用的 ChiaKey 數字；出字速度取 Mac 的首次出字 p95
+export const CHIAKEY = { ...own(ENTRIES), latency: own(SPEED.mac).display }
 
 // 詞庫規模，取自 ChiaKey-Lexicon-V2 2026.12.7 各檔案檔頭與建置紀錄
 export const LEXICON = {

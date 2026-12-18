@@ -3,7 +3,7 @@ import Head from 'next/head'
 import { Box, Stack, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
 import { Trans, useI18n } from 'i18n'
-import { CHIAKEY, ENTRIES, SPEED, fill, format } from './benchmark'
+import { CHIAKEY, ENTRIES, fill, format } from './benchmark'
 import { LINE_DARK, Section } from './parts'
 
 const Button = styled.button
@@ -75,20 +75,17 @@ const QUESTIONS = [
 ]
 
 // 正確率那題的數字直接取自 benchmark.ts，重測時不必改文案
-const pick = (id: string) => ({ ...ENTRIES.find((entry) => entry.id === id)!, ...SPEED.mac.find((entry) => entry.id === id)! })
+const pick = (id: string) => ENTRIES.find((entry) => entry.id === id)!
 const projectKey = pick('projectKey')
 const bopomola = pick('bopomola')
 const VALUES: Record<string, Record<string, string>> = {
   accuracy: {
     accuracy: format(CHIAKEY.accuracy),
     memory: format(CHIAKEY.memory),
-    latency: format(CHIAKEY.latency),
     pkAccuracy: format(projectKey.accuracy),
     pkMemory: format(projectKey.memory),
-    pkLatency: format(projectKey.latency),
     bAccuracy: format(bopomola.accuracy),
     bMemory: format(bopomola.memory),
-    bLatency: format(bopomola.latency),
   },
 }
 
