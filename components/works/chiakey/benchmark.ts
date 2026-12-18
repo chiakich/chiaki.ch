@@ -5,11 +5,9 @@
 //   ChiaKey 2.0.0 是 2026-12-18 用 PK 的公開工具自測：正確率 5,700 句；記憶體在 M5 Pro、
 //   macOS 26.7.3 上跑 300 句取峰值。抽查 300 句，安裝版與組字核心的輸出完全相同。
 // 速度（2026-12-18）：同一份 50 句，取自 PK 公開的測試句。
-//   Mac：MacBook Pro M5 Pro、macOS 26.7.3，照作者的打字節奏打 50 句加 2 句暖身（1,947 鍵），
-//        每套一輪；延遲與跳字都出自這一批。
+//   Mac：MacBook Pro M5 Pro、macOS 26.7.3，照作者的打字節奏打 50 句加 2 句暖身（1,947 鍵），每套一輪。
 //   Windows：ASUS VivoBook S13（i7-8565U、16 GB）、Windows 11 Pro build 26300。
 //        延遲：50 句、602 音節，鍵距 30 ms，每打完一個字等畫面靜止，兩輪合併；含測試程式約 6 ms。
-//        跳字：照真人節奏打的那一批，每套一輪。
 //   Mac 與 Windows 條件不同，數字不能互相比較。
 // 打字節奏檔來自作者本人的打字紀錄，不公開。
 export const CHIAKEY_VERSION = '2.0.0'
@@ -43,26 +41,25 @@ export const ENTRIES: Entry[] = [
 export interface SpeedEntry {
   id: string
   latency: number // ms，p95：按下聲調鍵到畫面不再變動
-  jumps: number // 每 100 音節：字出現後、沒有按鍵卻被改掉的次數
 }
 
 export const SPEED: Record<Platform, SpeedEntry[]> = {
   mac: [
-    { id: 'chiakey', latency: 7.0, jumps: 0.3 },
-    { id: 'mcbopomofo', latency: 7.5, jumps: 0 },
-    { id: 'vchewing', latency: 7.8, jumps: 0 },
-    { id: 'system', latency: 12.2, jumps: 0 },
-    { id: '0c', latency: 43.5, jumps: 0 },
-    { id: 'projectKey', latency: 48.0, jumps: 21.3 },
-    { id: 'bopomola', latency: 49.8, jumps: 20.3 },
+    { id: 'chiakey', latency: 7.0 },
+    { id: 'mcbopomofo', latency: 7.5 },
+    { id: 'vchewing', latency: 7.8 },
+    { id: 'system', latency: 12.2 },
+    { id: '0c', latency: 43.5 },
+    { id: 'projectKey', latency: 48.0 },
+    { id: 'bopomola', latency: 49.8 },
   ],
   windows: [
-    { id: 'chiakey', latency: 20.9, jumps: 0 },
-    { id: 'msime', latency: 22.9, jumps: 0 },
-    { id: 'chewing', latency: 24.0, jumps: 0.2 },
-    { id: 'qiqi', latency: 32.2, jumps: 0 },
-    { id: 'projectKey', latency: 66.8, jumps: 20.9 },
-    { id: 'bopomola', latency: 94.4, jumps: 17.9 },
+    { id: 'chiakey', latency: 20.9 },
+    { id: 'msime', latency: 22.9 },
+    { id: 'chewing', latency: 24.0 },
+    { id: 'qiqi', latency: 32.2 },
+    { id: 'projectKey', latency: 66.8 },
+    { id: 'bopomola', latency: 94.4 },
   ],
 }
 

@@ -19,7 +19,7 @@ import {
   type Entry,
   type Platform,
 } from './benchmark'
-import { GRAPE, INK, INK_SOFT, LILAC, LINE_INK, Micro, Section } from './parts'
+import { GRAPE, INK, INK_SOFT, LILAC, LINE_INK, Section } from './parts'
 
 const Text = styled.p
 const Span = styled.span
@@ -206,10 +206,10 @@ const Scatter = () => {
   )
 }
 
-type BarMetric = 'accuracy' | 'memory' | 'latency' | 'jumps'
+type BarMetric = 'accuracy' | 'memory' | 'latency'
 
 // 每個指標單位不同，各自一張小圖，不共用軸；從最好的排起（正確率越高越好，其他越低越好），同分維持原順序
-const MetricBars = ({ metric, rows }: { metric: BarMetric; rows: { id: string; value: number }[] }) => {
+const MetricBars = ({ metric, platform, rows }: { metric: BarMetric; platform?: Platform; rows: { id: string; value: number }[] }) => {
   const { t } = useI18n()
   const name = useName()
   const sorted = [...rows].sort((a, b) => (metric === 'accuracy' ? b.value - a.value : a.value - b.value))
@@ -217,8 +217,14 @@ const MetricBars = ({ metric, rows }: { metric: BarMetric; rows: { id: string; v
 
   return (
     <Box pt={4} style={{ borderTop: `2px solid ${INK}` }}>
-      <Heading fontSize="md" fontWeight="bold">{t(`chiakeyPage.benchmark.metrics.${metric}.name`)}</Heading>
-      <Text mb={5} fontSize="xs" lineHeight="1.8" style={{ color: INK_SOFT }}>{t(`chiakeyPage.benchmark.metrics.${metric}.note`)}</Text>
+      <Heading fontSize="md" fontWeight="bold">
+        {t(`chiakeyPage.benchmark.metrics.${metric}.name`)}
+        {platform && <Span ml={2} fontSize="xs" fontWeight="regular" style={{ color: INK_SOFT }}>{t(`chiakeyPage.benchmark.platforms.${platform}`)}</Span>}
+      </Heading>
+      {/* 說明在桌面版一律留兩行高，四張圖的長條才會對齊 */}
+      <Text mb={5} minHeight={{ lg: '3.6em' }} fontSize="xs" lineHeight="1.8" style={{ color: INK_SOFT }}>
+        {t(`chiakeyPage.benchmark.metrics.${metric}.${platform === 'windows' ? 'noteWindows' : 'note'}`)}
+      </Text>
       <Grid as="dl" gridTemplateColumns="auto minmax(0, 1fr)" columnGap={3} rowGap={2} alignItems="center" fontSize="xs">
         {sorted.map(({ id, value }) => {
           const own = id === 'chiakey'
@@ -244,24 +250,13 @@ const MetricBars = ({ metric, rows }: { metric: BarMetric; rows: { id: string; v
   )
 }
 
-// 依平台分組：Mac 與 Windows 的機器和送鍵方式不同，數字不能互相比較
-const GROUPS: { platform: Platform; charts: { metric: BarMetric; rows: { id: string; value: number }[] }[] }[] = [
-  {
-    platform: 'mac',
-    charts: [
-      { metric: 'accuracy', rows: ENTRIES.map(({ id, accuracy }) => ({ id, value: accuracy })) },
-      { metric: 'memory', rows: ENTRIES.map(({ id, memory }) => ({ id, value: memory })) },
-      { metric: 'latency', rows: SPEED.mac.map(({ id, latency }) => ({ id, value: latency })) },
-      { metric: 'jumps', rows: SPEED.mac.map(({ id, jumps }) => ({ id, value: jumps })) },
-    ],
-  },
-  {
-    platform: 'windows',
-    charts: [
-      { metric: 'latency', rows: SPEED.windows.map(({ id, latency }) => ({ id, value: latency })) },
-      { metric: 'jumps', rows: SPEED.windows.map(({ id, jumps }) => ({ id, value: jumps })) },
-    ],
-  },
+// 四張小圖排成一列。正確率與記憶體只有 Mac 的數字；延遲 Mac 與 Windows 各一張，
+// 機器和送鍵方式不同，Windows 那張的說明註明不能互相比較
+const CHARTS: { key: string; metric: BarMetric; platform?: Platform; rows: { id: string; value: number }[] }[] = [
+  { key: 'accuracy', metric: 'accuracy', rows: ENTRIES.map(({ id, accuracy }) => ({ id, value: accuracy })) },
+  { key: 'memory', metric: 'memory', rows: ENTRIES.map(({ id, memory }) => ({ id, value: memory })) },
+  { key: 'latency-mac', metric: 'latency', platform: 'mac', rows: SPEED.mac.map(({ id, latency }) => ({ id, value: latency })) },
+  { key: 'latency-windows', metric: 'latency', platform: 'windows', rows: SPEED.windows.map(({ id, latency }) => ({ id, value: latency })) },
 ]
 
 const ChiaKeyBenchmark = () => {
@@ -273,16 +268,11 @@ const ChiaKeyBenchmark = () => {
   return (
     <Section id="benchmark" index="01" title="BENCHMARK" sub={t('chiakeyPage.benchmark.title')} lead={fill(t('chiakeyPage.benchmark.lead'), values)} light>
       <MotionSection><Scatter /></MotionSection>
-      {GROUPS.map(({ platform, charts }) => (
-        <Box key={platform} mt={{ base: 14, md: 20 }}>
-          <Box mb={5}><Micro light>{t(`chiakeyPage.benchmark.platforms.${platform}`)}</Micro></Box>
-          <Grid columns={{ base: 1, sm: 2, lg: 4 }} columnGap={8} rowGap={12}>
-            {charts.map(({ metric, rows }, index) => (
-              <MotionSection key={metric} delay={index * 0.06}><MetricBars metric={metric} rows={rows} /></MotionSection>
-            ))}
-          </Grid>
-        </Box>
-      ))}
+      <Grid columns={{ base: 1, sm: 2, lg: 4 }} columnGap={8} rowGap={12} mt={{ base: 14, md: 20 }}>
+        {CHARTS.map(({ key, metric, platform, rows }, index) => (
+          <MotionSection key={key} delay={index * 0.06}><MetricBars metric={metric} platform={platform} rows={rows} /></MotionSection>
+        ))}
+      </Grid>
       <Box mt={{ base: 14, md: 20 }} pt={4} maxW="52em" style={{ borderTop: `2px solid ${INK}` }}>
         <Heading mb={3} fontSize="md" fontWeight="bold">{t('chiakeyPage.benchmark.versions.title')}</Heading>
         <Box overflowX="auto">
@@ -319,7 +309,6 @@ const ChiaKeyBenchmark = () => {
         <Text>{fill(t('chiakeyPage.benchmark.method.memory'), values)}</Text>
         <Text>{t('chiakeyPage.benchmark.method.mac')}</Text>
         <Text>{t('chiakeyPage.benchmark.method.windows')}</Text>
-        <Text>{t('chiakeyPage.benchmark.method.jumps')}</Text>
         <Text>{t('chiakeyPage.benchmark.method.reading')}</Text>
       </Stack>
     </Section>

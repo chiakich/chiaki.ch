@@ -945,11 +945,8 @@
         },
         "latency": {
           "name": "Latency",
-          "note": "p95 in ms, lower is better"
-        },
-        "jumps": {
-          "name": "Characters that change on their own",
-          "note": "Times per 100 syllables, lower is better"
+          "note": "p95 in ms, lower is better",
+          "noteWindows": "p95 in ms, lower is better; not comparable with the Mac"
         }
       },
       "versions": {
@@ -964,14 +961,13 @@
       "method": {
         "accuracy": "Accuracy uses Project Key’s (PK) public blind test, three sets totalling {sentences} sentences: each sentence is typed key by key in Bopomofo with no manual selection, and counts only if every character is right. Accuracy and memory for the other input methods are the results PK published (M1 Pro, macOS 27.3). We tested ChiaKey {version} ourselves on December 18, 2026, with PK’s public tool under the same conditions; in a spot check of 300 sentences, the installed app and the conversion engine produced identical output.",
         "memory": "Memory is the peak footprint measured by PK’s tool. ChiaKey’s figure is the peak over 300 sentences on an M5 Pro with macOS 26.7.3; the others are PK’s results over all {sentences} sentences, on a different machine and sentence count.",
-        "mac": "Mac latency and characters changing on their own were measured on December 18, 2026, on a MacBook Pro (M5 Pro, macOS 26.7.3), typing 50 of PK’s public test sentences (plus 2 warm-up sentences, 1,947 keys in all) at the author’s real typing pace, one round per input method. Latency runs from pressing the tone key until the screen stops changing, taken at p95.",
-        "windows": "Windows was measured on an ASUS VivoBook S13 (i7-8565U, 16 GB, Windows 11 Pro). Latency uses the same 50 sentences (602 syllables), with 30 ms between keys and a wait for the screen to settle after each character, over two rounds combined; it includes about 6 ms of overhead from the test tool itself. Characters changing on their own were measured by typing the same sentences at a real pace, one round each.",
-        "jumps": "“Characters that change on their own” counts how often a character already on screen is changed without another key being pressed, per 100 syllables.",
+        "mac": "Mac speed was measured on December 18, 2026, on a MacBook Pro (M5 Pro, macOS 26.7.3), typing 50 of PK’s public test sentences (plus 2 warm-up sentences, 1,947 keys in all) at the author’s real typing pace, one round per input method. Latency runs from pressing the tone key until the screen stops changing, taken at p95.",
+        "windows": "Windows was measured on an ASUS VivoBook S13 (i7-8565U, 16 GB, Windows 11 Pro) with the same 50 sentences (602 syllables), 30 ms between keys and a wait for the screen to settle after each character, over two rounds combined; the figures include about 6 ms of overhead from the test tool itself.",
         "reading": "The Mac and Windows tests use different machines and ways of sending keys, so their figures cannot be compared with each other."
       },
       "source": "<link>PK summary</link> · <report>Full report and versions</report>",
       "platforms": {
-        "mac": "macOS",
+        "mac": "Mac",
         "windows": "Windows (i7-8565U)"
       }
     },
