@@ -927,12 +927,10 @@
       },
       "metrics": {
         "accuracy": {
-          "name": "正答率",
-          "note": "%、高いほど良い"
+          "name": "正答率"
         },
         "memory": {
-          "name": "メモリ",
-          "note": "最大 MB、低いほど良い"
+          "name": "メモリ"
         }
       },
       "versions": {

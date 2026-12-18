@@ -933,12 +933,10 @@
       },
       "metrics": {
         "accuracy": {
-          "name": "Accuracy",
-          "note": "%, higher is better"
+          "name": "Accuracy"
         },
         "memory": {
-          "name": "Memory",
-          "note": "Peak MB, lower is better"
+          "name": "Memory"
         }
       },
       "versions": {

@@ -206,57 +206,6 @@ const Scatter = () => {
   )
 }
 
-type BarMetric = 'accuracy' | 'memory'
-
-// 每個指標單位不同，各自一張小圖，不共用軸。正確率高的在前，記憶體低的在前，同分維持原順序
-const MetricBars = ({ metric, rows }: { metric: BarMetric; rows: { id: string; value: number }[] }) => {
-  const { t } = useI18n()
-  const name = useName()
-  const sorted = [...rows].sort((a, b) => (metric === 'accuracy' ? b.value - a.value : a.value - b.value))
-  const max = metric === 'accuracy' ? 100 : Math.max(...rows.map(({ value }) => value))
-
-  return (
-    <Box pt={4} style={{ borderTop: `2px solid ${INK}` }}>
-      <Heading fontSize="md" fontWeight="bold">
-        {t(`chiakeyPage.benchmark.metrics.${metric}.name`)}
-      </Heading>
-      {/* 說明在桌面版一律留兩行高，四張圖的長條才會對齊 */}
-      <Text mb={5} fontSize="xs" lineHeight="1.8" style={{ color: INK_SOFT }}>
-        {t(`chiakeyPage.benchmark.metrics.${metric}.note`)}
-      </Text>
-      <Grid as="dl" gridTemplateColumns="auto minmax(0, 1fr)" columnGap={3} rowGap={2} alignItems="center" fontSize="xs">
-        {sorted.map(({ id, value }) => {
-          const own = id === 'chiakey'
-          const style = { color: own ? INK : INK_SOFT, fontWeight: own ? 700 : 400 }
-          return [
-            <Box as="dt" key={`${id}-name`} whiteSpace="nowrap" style={style}>{name(id)}</Box>,
-            <Flex as="dd" key={`${id}-value`} alignItems="center" gap={2} pr="36px">
-              <Box flexShrink={0} style={{ width: `${(value / max) * 100}%` }}>
-                <m.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ height: 12, minWidth: 2, borderRadius: '0 4px 4px 0', transformOrigin: 'left', backgroundColor: own ? GRAPE : GREY }}
-                />
-              </Box>
-              <Span style={style}>{format(value)}</Span>
-            </Flex>,
-          ]
-        })}
-      </Grid>
-    </Box>
-  )
-}
-
-type Chart = { key: string; metric: BarMetric; rows: { id: string; value: number }[] }
-
-// 正確率與記憶體只有 Mac 的數字
-const RESULT_CHARTS: Chart[] = [
-  { key: 'accuracy', metric: 'accuracy', rows: ENTRIES.map(({ id, accuracy }) => ({ id, value: accuracy })) },
-  { key: 'memory', metric: 'memory', rows: ENTRIES.map(({ id, memory }) => ({ id, value: memory })) },
-]
-
 const REWRITE = '#f0b48a'
 const REWRITE_TEXT = '#a8480f'
 
@@ -371,14 +320,6 @@ const SettleLegend = () => {
   )
 }
 
-const Charts = ({ charts }: { charts: Chart[] }) => (
-  <Grid columns={{ base: 1, sm: 2, lg: 4 }} columnGap={8} rowGap={12}>
-    {charts.map(({ key, metric, rows }, index) => (
-      <MotionSection key={key} delay={index * 0.06}><MetricBars metric={metric} rows={rows} /></MotionSection>
-    ))}
-  </Grid>
-)
-
 const ChiaKeyBenchmark = () => {
   const { t } = useI18n()
   const name = useName()
@@ -388,7 +329,6 @@ const ChiaKeyBenchmark = () => {
   return (
     <Section id="benchmark" index="01" title="BENCHMARK" sub={t('chiakeyPage.benchmark.title')} lead={fill(t('chiakeyPage.benchmark.lead'), values)} light>
       <MotionSection><Scatter /></MotionSection>
-      <Box mt={{ base: 14, md: 20 }}><Charts charts={RESULT_CHARTS} /></Box>
       <Box mt={{ base: 14, md: 20 }}>
         <Heading fontSize={{ base: 'lg', md: 'xl' }} fontWeight="bold">{t('chiakeyPage.benchmark.speed.title')}</Heading>
         <Text mt={3} mb={{ base: 8, md: 10 }} maxW="52em" fontSize="sm" lineHeight="2" style={{ color: INK_SOFT }}>{t('chiakeyPage.benchmark.speed.body')}</Text>

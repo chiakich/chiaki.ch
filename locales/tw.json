@@ -939,12 +939,10 @@
       },
       "metrics": {
         "accuracy": {
-          "name": "正確率",
-          "note": "%，越高越好"
+          "name": "正確率"
         },
         "memory": {
-          "name": "記憶體",
-          "note": "峰值 MB，越低越好"
+          "name": "記憶體"
         }
       },
       "versions": {
