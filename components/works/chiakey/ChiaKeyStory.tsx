@@ -1,119 +1,42 @@
-import { Box, Flex, Grid, Stack, styled } from 'styled-system/jsx'
+import { Box, Grid, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
-import SectionHeading from 'components/portfolio/SectionHeading'
 import { useI18n } from 'i18n'
 import { LazyImg as Image } from 'components/ui/LazyImg'
+import { JOST, LILAC, LINE_DARK, MIST, Section, VIOLET } from './parts'
 
 const Heading = styled.h3
 const Text = styled.p
-const Code = styled.code
-const Link = styled.a
+
+const YEARS = ['2008', '2013', '2026', '2.0']
 
 const ChiaKeyStory = () => {
   const { t } = useI18n()
-  const lineage = ['2008', '2013', '2026', ''].map((year, index) => [year, t(`chiakeyPage.history.timeline.${index}.title`), t(`chiakeyPage.history.timeline.${index}.description`)])
-  const principles = [0, 1, 2].map((index) => [t(`chiakeyPage.history.principles.${index}.title`), t(`chiakeyPage.history.principles.${index}.description`)])
 
   return (
-  <Stack gap={{ base: 14, md: 20 }}>
-    <MotionSection>
-      <SectionHeading
-        en={t('chiakeyPage.history.english')}
-        accent="#c77dff"
-        center
-        sub={t('chiakeyPage.history.description')}
-      >
-        {t('chiakeyPage.history.title')}
-      </SectionHeading>
-      <Grid
-        columns={{ base: 1, md: 2 }}
-        gap={{ base: 8, md: 12 }}
-        alignItems="start"
-        mt={{ base: 2, md: 6 }}
-      >
-        <Stack gap={0} pt={2}>
-          {lineage.map(([year, title, description], index) => (
-            <Flex key={title} gap={5}>
-              <Flex
-                direction="column"
-                alignItems="center"
-                width="14px"
-                flexShrink={0}
-              >
-                <Box
-                  width="10px"
-                  height="10px"
-                  borderRadius="full"
-                  backgroundColor={
-                    index === lineage.length - 1 ? '#c77dff' : '#4c3564'
-                  }
-                  boxShadow={
-                    index === lineage.length - 1 ? '0 0 12px #c77dff' : 'none'
-                  }
-                  mt="6px"
-                />
-                {index < lineage.length - 1 && (
-                  <Box
-                    width="2px"
-                    flex="1"
-                    backgroundColor="#34244a"
-                    minHeight="52px"
-                  />
-                )}
-              </Flex>
-              <Box pb={index < lineage.length - 1 ? 6 : 0}>
-                <Text
-                  fontFamily="mono"
-                  fontSize="xs"
-                  color="#c77dff"
-                  letterSpacing=".2em"
-                  mb={1}
-                >
-                  {year}
-                </Text>
-                <Heading fontSize="md" mb={1}>
-                  {title}
-                </Heading>
-                <Text fontSize="xs" opacity={0.6} lineHeight="1.8">
-                  {description}
-                </Text>
-              </Box>
-            </Flex>
-          ))}
-        </Stack>
-        <Stack gap={4}>
-          <Box backgroundColor="#160e23" borderRadius="24px" p={5} overflow="hidden">
-            <Image
-              src="/assets/works/chiakey/about.webp"
-              alt={t('chiakeyPage.history.imageAlt')}
-              width="100%"
-              display="block"
-              borderRadius="12px"
-            />
-          </Box>
-        </Stack>
+    <Section id="history" index="05" title="HISTORY" sub={t('chiakeyPage.history.title')}>
+      <Grid columns={{ base: 1, lg: 12 }} columnGap={12} rowGap={10} alignItems="center">
+        <Box gridColumn={{ lg: 'span 7' }}>
+          <MotionSection>
+            <Text fontSize={{ base: 'md', md: 'lg' }} lineHeight="2.05" style={{ color: LILAC }}>{t('chiakeyPage.history.body')}</Text>
+            <Text mt={5} fontSize="15px" lineHeight="2.05" style={{ color: MIST }}>{t('chiakeyPage.history.migrate')}</Text>
+          </MotionSection>
+        </Box>
+        <Box gridColumn={{ lg: 'span 5' }}>
+          <MotionSection delay={0.1}>
+            <Image src="/assets/works/chiakey/about.webp" alt={t('chiakeyPage.history.imageAlt')} width="100%" display="block" borderRadius="14px" />
+          </MotionSection>
+        </Box>
       </Grid>
-    </MotionSection>
-    <MotionSection>
-      <Text>
-        {t('chiakeyPage.history.body')}
-      </Text>
-    </MotionSection>
-    <Grid columns={{ base: 1, md: 3 }} gap={4} mb={20}>
-      {principles.map(([title, description], index) => (
-        <MotionSection key={title} delay={index * 0.08}>
-          <Box backgroundColor="#150d20" borderRadius="24px" p={7} height="100%">
-            <Heading mb={3} fontSize="xl" letterSpacing="-.01em">
-              {title}
-            </Heading>
-            <Text opacity={0.65} lineHeight="1.8" fontSize="sm">
-              {description}
-            </Text>
+      <Grid as="ol" columns={{ base: 1, sm: 2, lg: 4 }} columnGap={8} rowGap={9} mt={{ base: 14, md: 20 }}>
+        {YEARS.map((year, index) => (
+          <Box as="li" key={year} pt={4} listStyle="none" style={{ borderTop: `1px solid ${LINE_DARK}` }}>
+            <Text fontWeight="medium" fontSize="2.1rem" lineHeight="1.2" style={{ fontFamily: JOST, color: VIOLET }}>{year}</Text>
+            <Heading fontWeight="bold" mt={2} mb={1} fontSize="md">{t(`chiakeyPage.history.timeline.${index}.title`)}</Heading>
+            <Text fontSize="sm" lineHeight="1.9" style={{ color: MIST }}>{t(`chiakeyPage.history.timeline.${index}.description`)}</Text>
           </Box>
-        </MotionSection>
-      ))}
-    </Grid>
-  </Stack>
+        ))}
+      </Grid>
+    </Section>
   )
 }
 

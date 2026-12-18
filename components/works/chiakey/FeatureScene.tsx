@@ -1,5 +1,6 @@
 import { Box, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
+import { INK, INK_SOFT } from './parts'
 
 const Heading = styled.h3
 const Text = styled.p
@@ -8,20 +9,14 @@ interface FeatureSceneProps {
   title: string
   description: string
   children: React.ReactNode
-  wide?: boolean
 }
 
-// Apple 產品頁式的功能卡：大圓角、無邊框、示範畫面在上、標題與說明在下。
-const FeatureScene = ({ title, description, children, wide }: FeatureSceneProps) => (
-  <MotionSection spanColumns={wide}>
-    <Box height="100%">
-      <Box backgroundColor="#150d20" borderRadius="28px" overflow="hidden" height="100%" _hover={{ transform: 'translateY(-4px)' }} style={{ transition: 'transform .35s ease' }}>
-        <Box aspectRatio="640 / 300" backgroundColor="#dcd2ea">{children}</Box>
-        <Box px={{ base: 6, md: 8 }} py={7}>
-          <Heading fontSize={{ base: 'xl', md: '1.4rem' }} mb={2} letterSpacing="-.01em">{title}</Heading>
-          <Text lineHeight="1.8" opacity={.62} fontSize="sm">{description}</Text>
-        </Box>
-      </Box>
+const FeatureScene = ({ title, description, children }: FeatureSceneProps) => (
+  <MotionSection>
+    <Box pt={4} style={{ borderTop: `2px solid ${INK}` }}>
+      <Heading fontWeight="bold" fontSize={{ base: 'lg', md: 'xl' }} mb={4}>{title}</Heading>
+      <Box aspectRatio="640 / 300" borderRadius="18px" overflow="hidden" backgroundColor="#dcd2ea">{children}</Box>
+      <Text mt={4} fontSize="sm" lineHeight="1.95" style={{ color: INK_SOFT }}>{description}</Text>
     </Box>
   </MotionSection>
 )

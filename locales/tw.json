@@ -57,8 +57,8 @@
       "description": "千秋設計與開發的軟體、工具與介面作品，包括開源工具、字體編輯器與 React 元件。"
     },
     "chiakey": {
-      "title": "千秋輸入法 ChiaKey — Yahoo 奇摩輸入法（KeyKey）的現代 Mac 與 Windows 版 - 千秋稻荷社",
-      "description": "Yahoo! 奇摩輸入法（KeyKey）在現代電腦上的延續：以其開源程式碼為起點的免費繁體中文注音輸入法，支援 macOS（Apple Silicon 與 Intel）與 Windows 10／11。延續熟悉的組字手感，並持續打造更貼近台灣用語的詞庫與 bigram 語言模型。"
+      "title": "千秋輸入法 ChiaKey — 選字準、沒有本地 AI 的輕巧注音輸入法（Mac／Windows）- 千秋稻荷社",
+      "description": "免費開源的繁體中文注音輸入法，支援 macOS 與 Windows 10／11。純統計模型、沒有本地 AI，整句依前後文選字，正確率接近使用 AI 模型的輸入法，記憶體用量比系統內建注音還低。源自 Yahoo! 奇摩輸入法（KeyKey）開源程式碼，可匯入舊詞庫。"
     },
     "kumiko": {
       "title": "Kumiko Font Editor - 千秋稻荷社",
@@ -127,7 +127,7 @@
     "items": {
       "chiakey": {
         "title": "千秋輸入法",
-        "description": "以 Yahoo! 奇摩輸入法／KeyKey 的開源程式碼為基礎的注音輸入法，保留原本的組字手感與候選窗，在現代系統上繼續維護；支援 macOS（Apple Silicon 與 Intel）與 Windows。",
+        "description": "沒有本地 AI 的注音輸入法：純統計模型，整句依前後文選字，準確又幾乎不占記憶體。源自 Yahoo! 奇摩輸入法的開源程式碼，支援 macOS 與 Windows。",
         "tag": "輸入法",
         "tag2": "開源持續開發"
       },
@@ -908,65 +908,162 @@
     "hero": {
       "iconAlt": "ChiaKey 輸入法圖示",
       "title": "千秋輸入法 ChiaKey",
-      "srSubtitle": "— 為現代 macOS 與 Windows 持續演進的 Yahoo 奇摩輸入法",
-      "lead": "熟悉的組字手感與候選窗，支援 Apple Silicon Mac 與 Windows",
-      "source": "瀏覽原始碼",
+      "downloadMac": "下載 macOS 版",
+      "downloadWindows": "下載 Windows 版",
+      "version": "最新版本 {version}，macOS 與 Windows 同步更新",
+      "srSubtitle": "— 沒有本地 AI、選字準又輕巧的 macOS 與 Windows 注音輸入法",
+      "tagline": "選得準，跑得輕。",
+      "lead": "純統計模型的注音輸入法，沒有本地 AI。整句依前後文選字，打字時幾乎不占資源。",
+      "stats": {
+        "accuracy": "整句完全正確率",
+        "memory": "打字時的記憶體峰值",
+        "latency": "95% 的音節在這個時間內顯示"
+      },
+      "seconds": "秒",
+      "statsNote": "ChiaKey {version} 在 Mac 上的實測，方法見下方。"
+    },
+    "benchmark": {
+      "title": "準，而且輕",
+      "lead": "正確率和使用本機 AI 模型的輸入法相近，記憶體卻比系統內建的注音還少。內建注音整句答對 {systemAccuracy}%，用 {systemMemory} MB；ChiaKey 答對 {accuracy}%，只用 {memory} MB。",
+      "yAxis": "整句正確率（越高越好）",
+      "xAxis": "記憶體峰值（越左越省）",
+      "withModel": "使用本機 AI 模型",
+      "others": "其他",
+      "names": {
+        "projectKey": "Project Key",
+        "0c": "0c",
+        "bopomola": "善解",
+        "system": "系統注音",
+        "vchewing": "唯音",
+        "mcbopomofo": "小麥"
+      },
+      "metrics": {
+        "accuracy": {
+          "name": "正確率",
+          "note": "%，越高越好"
+        },
+        "memory": {
+          "name": "記憶體",
+          "note": "峰值 MB，越低越好"
+        },
+        "latency": {
+          "name": "組字延遲",
+          "note": "p95 毫秒，越低越好"
+        },
+        "cpu": {
+          "name": "CPU",
+          "note": "每音節毫秒，越低越好"
+        }
+      },
+      "versions": {
+        "title": "受測版本",
+        "name": "輸入法",
+        "accuracy": "正確率",
+        "speed": "延遲、CPU、記憶體"
+      },
+      "method": {
+        "accuracy": "正確率使用 Project Key（PK）公開的測試集 {sentences} 句：注音連續打完整句、中途不選字，整句全對才算對。ChiaKey 由我們用同一份題目與計分方式自行測試，其中半數題目曾用來調整參數；其他輸入法取自 PK 在 2026 年 12 月 11 日公布的結果，多半比測速度時的版本舊。",
+        "speed": "延遲、CPU 與記憶體是 2026 年 12 月 17 日在同一台 MacBook Pro（M5 Pro、24 GB、macOS 26.7.3）上，用同樣 50 句、602 個音節逐鍵實測。延遲是按下完成一個音節的鍵，到畫面上的字更新完成的時間；CPU 已扣掉閒置時的用量；記憶體是短時間測試的峰值，ChiaKey 的數字包含在背景等待的詞庫檢查程式。0c 的 CPU 與記憶體是三個程序合計。",
+        "reading": "ChiaKey 與系統注音測一輪，其他各測兩輪，延遲與 CPU 取平均，記憶體取較高的一輪。系統注音起伏較大，另外兩輪的延遲是 6.7 與 7.3 ms，記憶體 14 MB。差距很小的數字，例如 ChiaKey 與小麥的延遲和 CPU，應視為同一級。"
+      },
+      "source": "<link>測試集與完整結果</link>"
+    },
+    "engine": {
+      "title": "沒有本地 AI，只有統計",
+      "lead": "千秋輸入法不在你的電腦上跑任何 AI 模型。它查的是一份事先算好的機率表：哪個詞常用、哪些詞常接在一起。查表比跑模型快得多，也不需要顯示卡。",
       "notes": {
-        "toneSpace": "一聲是空白鍵",
-        "guess": "還沒有下文，先猜「書」",
-        "correction": "「入」出現，書 → 輸",
+        "guess": "先用目前的前後文猜",
+        "revised": "後面的音進來，前面的字跟著改",
         "done": "整句組好"
       },
-      "downloadMac": "下載 macOS 版",
-      "downloadWindows": "下載 Windows 版"
+      "revise": {
+        "title": "打到後面，前面會自己改對",
+        "body": "每打一個音，引擎就重新比較整句的各種組法，留下機率最高的那一種。所以「行駛」遇到「主權」會改成「行使」，「其中」遇到「報告」會改成「期中」，不必回頭選字。"
+      },
+      "sameReading": "同樣打 ㄍㄨㄥ ㄕˋ，前一個詞不同，結果就不同",
+      "layers": {
+        "unigram": {
+          "title": "每個詞有多常用",
+          "body": "詞表裡的每個詞與讀音，都有從語料算出的機率。"
+        },
+        "bigram": {
+          "title": "兩個詞怎麼接",
+          "body": "v1 只挑會改變結果的 39 萬筆來修補，v2 把語料中出現兩次以上的詞對都收進來。"
+        },
+        "trigram": {
+          "title": "三個詞一起看",
+          "body": "再往前多看一個詞；沒見過的詞對，另外用 {charPairs}組字與字的搭配補上。"
+        }
+      },
+      "limitation": "統計也有極限。「我們在做」「我們再做」「我們在座」讀音相同、各自都說得通，只看這幾個字無法判斷你要哪一個，這時仍需要手動選字。聊天裡的同音詞和長句，也是目前比較弱的地方。"
     },
-    "precision": {
-      "english": "Precision",
-      "unitSuffix": "條",
-      "unit": "參考前文的選字規則",
-      "lead": "從 4.7 億字的台灣文本裡，找出 3,200 萬個前後相連的詞，萃取出近 40 萬條能幫忙選對字的搭配。",
-      "stateOff": "「{a}」單獨的頻率高於「{b}」",
-      "stateOn": "藉由前後文校正",
-      "replay": "再看一次校正",
-      "limitation": "※ 仍有許多無法推斷意圖的情況，如：我們在做／我們再做／我們在座，三種各自意思都正確，無法自動處理。"
+    "lexicon": {
+      "iconAlt": "ChiaKey-Lexicon 圖示",
+      "title": "從台灣的文字重新算起",
+      "corpus": {
+        "value": "5.9",
+        "unit": "億字的語料"
+      },
+      "body": "當年 Yahoo! 奇摩輸入法選字準，靠的是一份語言模型，但它沒有跟著程式碼一起公開。v2 的詞庫從頭做起：把大量台灣人寫的文字整份拿來計數，同音詞該選哪個，由語料決定。",
+      "contribute": "查看詞庫專案",
+      "rows": {
+        "sources": {
+          "label": "語料來源",
+          "body": "政府新聞稿、立法院公報、司法院裁判書、全國法規資料庫、PTT、噗浪與正體中文維基百科，並混入新酷音公開的語言模型。只散佈統計結果，不散佈原文。"
+        },
+        "method": {
+          "label": "加權",
+          "body": "公文和判決書的量很大，但權重壓低，免得公文用語蓋過日常聊天。"
+        },
+        "trending": {
+          "label": "熱門詞",
+          "body": "定期觀測網路上的熱門話題與人名，隨詞庫更新加入。"
+        },
+        "update": {
+          "label": "更新",
+          "body": "詞庫獨立於輸入法本體更新，簽章與內容都驗證通過才會啟用，不必重裝。"
+        },
+        "yours": {
+          "label": "你的詞",
+          "body": "自己加的詞和選字習慣只留在這台電腦，自訂詞可以匯入、匯出。"
+        }
+      }
     },
     "features": {
-      "english": "Features",
-      "title": "熟悉的那套，更易用",
-      "description": "在原本的基礎上稍加改造，保留熟悉的手感，並改善安全性與效能。",
-      "items": [
-        {
-          "title": "選字學習",
-          "description": "輸入法會參考整句和你的選字紀錄來排列候選。常選的字下次會排前面。"
+      "title": "熟悉的手感，順手的功能",
+      "description": "組字與候選窗維持 Yahoo! 奇摩輸入法的節奏，再補上每天用得到的功能。以下快捷鍵以 macOS 為例。",
+      "items": {
+        "completion": {
+          "title": "詞語補全",
+          "description": "打了前半個詞，候選窗就列出可能的後半，按 Tab 補上；按住 Shift 再按 Tab 可以換下一個。由偏好設定的「聯想詞提示」開關控制。"
         },
-        {
+        "learning": {
+          "title": "智慧學習",
+          "description": "選過的字會連同前文一起記住，下次打到同樣的前後文就直接出現。不想被記錄時，可以在偏好設定關閉。"
+        },
+        "conversion": {
+          "description": "Control+Command+G 切換，注音照打，送出時轉成簡體。轉換以詞為單位，不是逐字替換。",
+          "title": "繁體中文轉簡體"
+        },
+        "addPhrase": {
           "title": "加入新詞",
           "description": "按住 Shift、每按一次 ← 就往前多選一個字，選好按 Enter 加入使用者詞庫；或按 Ctrl+3 直接取游標前三個字（Ctrl+1～9 對應字數）。"
         },
-        {
+        "symbols": {
           "title": "符號表",
           "description": "Control+Command+. 開啟符號表。組字區是空的時候，按 Ctrl+0 也會列出標點符號候選。"
         },
-        {
-          "title": "繁體中文轉簡體",
-          "description": "Control+Command+G 切換輸出濾鏡，注音照打、送出簡體。另外 Command+Shift+Space 可切換全形英數。"
-        },
-        {
-          "title": "Tab 斷詞",
-          "description": "組字中把游標移到想斷開的位置按 Tab，就在那裡強制斷詞。「查相干純」在相干之間按一下，整句重組成「茶香甘醇」。"
-        },
-        {
+        "engines": {
           "title": "老朋友都還在",
-          "description": "預設是好打注音的智慧組字，但傳統注音、倉頡、簡易這些 OpenVanilla 時代的輸入模組也一併保留。也可以自己匯入 .cin 表格，加上粵語、客語這類表格輸入法。"
+          "description": "預設是好打注音的智慧組字。習慣ㄅ半的人可以切到傳統注音，一次打一個字，候選字照倚天中文系統的順序排列。倉頡和簡易也都在，還可以自己匯入 .cin 表格，加上粵語、客語這類輸入法。"
         }
-      ]
+      }
     },
     "history": {
-      "english": "History",
-      "title": "什麼是千秋輸入法？",
-      "description": "千秋輸入法以 Yahoo! 奇摩輸入法的開源程式碼為起點，延續熟悉體驗，並持續修復、改進與打造新的詞庫和語言模型。",
+      "title": "從 Yahoo! 奇摩輸入法開始",
       "imageAlt": "ChiaKey About 畫面",
-      "body": "Yahoo 奇摩官方在專案停止後，大方地將程式碼開源。千秋輸入法從這份程式碼出發，替換過時 API、修復遺漏內容，並持續改善功能、效能與詞庫，讓熟悉的輸入體驗在現代 macOS 上繼續演進。",
+      "body": "Yahoo! 奇摩停止維護輸入法之後，把程式碼開源了出來。千秋輸入法從這份程式碼出發，留下熟悉的組字手感與候選窗，再把引擎和詞庫一步步換新。",
+      "migrate": "還留著舊版的話，可以把當年的自訂詞和學習記錄一起搬過來，做法見常見問題。",
       "timeline": [
         {
           "title": "Yahoo! 奇摩輸入法推出",
@@ -977,76 +1074,37 @@
           "description": "採用 BSD-style 開源保存在 GitHub（YahooArchive/KeyKey）。最後一代安裝包經過社群不斷改造，延續至今。"
         },
         {
-          "title": "蘋果宣布終止支援 x86 架構",
-          "description": "最後一代安裝包將無法在 macOS 26 之後的版本安裝。"
-        },
-        {
           "title": "千秋輸入法",
-          "description": "修復本體、持續打造選字詞庫，支援 Apple Silicon 與現代 macOS。"
-        }
-      ],
-      "principles": [
-        {
-          "title": "維持熟悉的手感",
-          "description": "首要目標是延續 Yahoo! 奇摩輸入法的組字與候選窗體驗；同時以新的詞庫，讓這份熟悉感更貼近今天的台灣用語。"
+          "description": "接手開源程式碼，翻新後支援 Apple Silicon，之後也推出 Windows 版。"
         },
         {
-          "title": "現代化改造",
-          "description": "改進安全性與演算法，以新 API 改寫，並為 Apple Silicon 編譯。"
-        },
-        {
-          "title": "保守步調",
-          "description": "千秋輸入法的目標，並非與現代輸入法比拼功能。本輸入法將專注在穩定性上。"
+          "title": "引擎與詞庫重做",
+          "description": "改用從台灣語料算出的機率模型，整句選字更準，資源用得更少。"
         }
       ]
     },
-    "lexicon": {
-      "english": "Lexicon",
-      "title": "層層詞庫，更懂你",
-      "description": "詞庫不只是一份單一清單。千秋輸入法融合多來源詞庫，在保留熟悉手感的同時，持續選擇更貼近台灣日常使用的詞彙；裝進你的電腦之後，再疊上屬於你的兩層。",
-      "iconAlt": "ChiaKey-Lexicon 圖示",
-      "localMachine": "你的機器",
-      "layers": [
-        {
-          "title": "常用字詞資料",
-          "description": "整合常用字、詞與讀音，讓輸入法能順暢地輸入日常中文。"
-        },
-        {
-          "title": "前後文校正層",
-          "description": "遇到同音字詞時，參考前後文，協助選出更符合句意的候選。"
-        },
-        {
-          "title": "近期熱門詞",
-          "description": "自動收集網路熱門話題與人名，並更新詞庫。"
-        },
-        {
-          "title": "台灣用語調整",
-          "description": "調整台灣常用的寫法和候選順序，也減少字詞被錯誤拆開或併走的情況。"
-        },
-        {
-          "title": "使用者詞庫＋學習快取",
-          "description": "你自己加入的詞和選字習慣都留在你的電腦；自訂詞可匯入或匯出。"
-        }
-      ],
-      "highlights": {
-        "intro": "詞庫，是這份專案最難的關卡。",
-        "items": [
-          {
-            "title": "4.7 億字，為了更準的一次選字",
-            "body": "原 Yahoo 奇摩輸入法的前後文詞庫與相關資料沒有隨程式碼公開。千秋輸入法從政府新聞、立法院公報、公開網路內容與正體中文維基等約 4.7 億字真實台灣文本，整理出在台灣語境中，前後詞能幫忙分辨同音字的搭配。"
-          },
-          {
-            "title": "熱門詞，即時入庫",
-            "body": "語言是會隨時間演進的。千秋輸入法嘗試捕捉語言的及時變化，定時觀測熱門字詞與人名，並隨每次詞庫更新自動載入。延續的，不只是程式碼；詞庫也持續向前。"
-          }
-        ]
+    "download": {
+      "title": "免費下載",
+      "source": "瀏覽原始碼",
+      "rows": {
+        "requires": "系統需求",
+        "install": "安裝",
+        "note": "備註"
       },
-      "update": {
-        "title": "詞庫更新，不用重裝輸入法",
-        "before": "內建的字詞資料會在",
-        "after": "整理完成後獨立更新。輸入法會自動檢查最新版本，確認無誤才會啟用；你的自訂詞與選字紀錄則一直留在本機。",
-        "contribute": "參與補詞"
-      }
+      "mac": {
+        "label": "下載 macOS 版",
+        "requires": "macOS 12 以上，Apple Silicon 與 Intel Mac",
+        "install": "打開 .pkg 安裝，再到「系統設定 → 鍵盤 → 輸入方式」加入千秋輸入法。",
+        "note": "安裝後找不到輸入法時，登出再登入一次。"
+      },
+      "windows": {
+        "label": "下載 Windows 版",
+        "requires": "Windows 10／11（x64），32 與 64 位元程式都能用",
+        "install": "執行 Setup.exe，再用 Win＋空白鍵切換到千秋輸入法。",
+        "note": "安裝檔尚未簽章，若跳出 SmartScreen 警告，請按「其他資訊 → 仍要執行」。"
+      },
+      "disclaimer": "ChiaKey 不是 Yahoo 官方產品。原始碼依 BSD-style 授權釋出；Yahoo! 名稱與貢獻者姓名不得在未取得書面同意時用於背書衍生產品。",
+      "imageAlt": "千秋角色動畫"
     },
     "scenes": {
       "addPhrase": {
@@ -1087,74 +1145,92 @@
         }
       },
       "learning": {
-        "title": "選字學習",
-        "ariaLabel": "選過再之後，下次輸入時再排到候選第一位",
-        "first": "第一次：選第 2 個「再」",
-        "next": "下一次：「再」已在第 1 位"
-      },
-      "segmentation": {
-        "title": "Tab 斷詞",
-        "ariaLabel": "游標移到相干之間按 Tab，重新斷詞成茶香甘醇",
-        "note": "在游標處強制斷詞，整句重新組字"
+        "title": "智慧學習",
+        "ariaLabel": "在「我們在做」把在改選為再，下次直接出現「我們再做」",
+        "first": "這次：改選「再」",
+        "next": "下次：直接就是「再」"
       },
       "symbols": {
         "title": "符號表",
         "ariaLabel": "按 Control、Command 與句點開啟符號表"
+      },
+      "completion": {
+        "title": "詞語補全",
+        "ariaLabel": "輸入自動之後，候選窗列出化、駕駛、販賣機，按 Tab 補成自動化",
+        "hint": "TAB選取，shift+TAB切換",
+        "note": "補上的字保留讀音，仍然可以選字和刪除"
       }
     },
-    "download": {
-      "english": "DOWNLOAD",
-      "title": "安裝",
-      "description": "macOS：下載 .pkg 安裝，然後到「系統設定 → 鍵盤 → 輸入方式」加入千秋輸入法，支援 Apple Silicon 與 Intel Mac。\nWindows：下載 Setup.exe 執行安裝，支援 Windows 10／11（x64）；安裝檔尚未簽章，若跳出 SmartScreen 警告，請按「其他資訊 → 仍要執行」。",
-      "source": "原始碼",
-      "disclaimer": "ChiaKey 不是 Yahoo 官方產品。原始碼依 BSD-style 授權釋出；Yahoo! 名稱與貢獻者姓名不得在未取得書面同意時用於背書衍生產品。",
-      "audienceTitle": "適合這樣的你",
-      "imageAlt": "千秋角色動畫",
-      "audiences": [
-        "想要一套選字準、貼近台灣用語的注音輸入法",
-        "懷念 Yahoo! 奇摩輸入法／KeyKey 的組字手感與候選窗",
-        "想要本體保守可預期、詞庫卻持續更新的輸入法"
-      ],
-      "mac": "macOS 版",
-      "windows": "Windows 版"
-    },
     "faq": {
-      "english": "FAQ",
       "title": "常見問題",
-      "items": [
-        {
+      "items": {
+        "ai": {
+          "q": "千秋輸入法有用 AI 嗎？",
+          "a": "沒有任何本地 AI。安裝檔裡不含 AI 模型，選字靠的是事先統計好的詞頻與詞的前後搭配，也不會把內容送到雲端處理。製作詞庫時，我們用過 g2pW 這個模型來標注多音字的讀音，留在詞庫裡的只有統計後的數字。"
+        },
+        "privacy": {
+          "q": "我打的字會被傳出去嗎？",
+          "a": "不會。打字、選字與學習都在你的電腦上完成。只有檢查和下載更新時會連網，不會傳送輸入內容、自訂詞或學習記錄。"
+        },
+        "yahoo": {
           "q": "千秋輸入法和「Yahoo! 奇摩輸入法」有什麼關係？",
           "a": "千秋輸入法（ChiaKey）以 Yahoo! 奇摩輸入法（KeyKey）停止維護後開源的程式碼為起點，延續熟悉的輸入體驗，並大規模修復、改進與打造新的詞庫和語言模型，並盡可能的進行相容。它不是 Yahoo 官方產品；原始碼依 BSD-style 授權釋出。"
         },
-        {
+        "oldYahoo": {
           "q": "「Yahoo 奇摩輸入法」為什麼不能繼續在新的 Mac 上用？",
-          "a": "原版最後一代安裝包只有 Intel（x86）版本，在 Apple Silicon 上需透過 Rosetta 執行。但蘋果已經宣布 macOS 26 之後將不再支援 Intel 架構。千秋輸入法原生支援 Apple Silicon 與現代 macOS。"
+          "a": "原版最後一代安裝包只有 Intel（x86）版本，在 Apple Silicon 上需透過 Rosetta 執行，而蘋果已宣布將逐步停止支援 Intel 程式。千秋輸入法原生支援 Apple Silicon，不需要 Rosetta。"
         },
-        {
-          "q": "舊的 Intel Mac 能使用千秋輸入法嗎？",
-          "a": "可以。目前編譯目標設定為最低極限 macOS 10.13 High Sierra，2009 年後的 Intel Mac 幾乎都能升到這版。"
+        "traditional": {
+          "q": "我習慣用ㄅ半逐字選字，可以用嗎？",
+          "a": "可以。切換到「傳統注音」，就能一次打一個字、逐字挑選。候選字照倚天中文系統（ㄅ半）的順序排列，如果你早就記得哪個字要按第幾個，不用重新適應。自己加入的單字會排在最前面。"
         },
-        {
-          "q": "千秋輸入法是免費的嗎？",
-          "a": "是，完全免費且開源。下載安裝檔即可使用，原始碼公開在 GitHub。"
-        },
-        {
+        "import": {
           "q": "支援 Yahoo 奇摩輸入法的詞庫匯入嗎？",
           "a": "完全相容 Yahoo 奇摩輸入法的詞庫，包含智慧學習累積下的資料。請到「偏好設定 → 詞彙管理 → 匯入 Yahoo 輸入法資料」匯入。請注意：受限於 Yahoo 輸入法的架構，Yahoo 輸入法需處於啟動狀態才可使用。"
         },
-        {
+        "system": {
+          "q": "舊電腦可以用嗎？",
+          "a": "可以。Mac 需要 macOS 12 以上，Apple Silicon 和 Intel 都支援；Windows 需要 10 或 11 的 x64 版本。不需要顯示卡或 AI 加速晶片。"
+        },
+        "free": {
+          "q": "千秋輸入法是免費的嗎？",
+          "a": "是，完全免費且開源。下載安裝檔即可使用，原始碼公開在 GitHub。"
+        },
+        "cin": {
           "q": "可以加入例如廣東話輸入法、台語輸入法等外掛輸入法嗎？",
           "a": "可以，以前的 .cin 表格輸入法都能自己匯入。千秋輸入法保留了 OpenVanilla 的表格引擎，在「偏好設定 → 自訂輸入法」按 + 或直接把 .cin 表格檔拖進清單即可匯入，之後就會出現在輸入選單中。粵語、客語、台語、行列、大易等表格可以在 cin-tables 這類專案取得。"
         },
-        {
-          "q": "我很喜歡這個專案！要怎麼支持你呢？",
-          "a": "謝謝你的喜歡！你可以透過以下方式支持這個專案：<koFi>Ko-fi.com</koFi>（台灣以外）・<ecpay>綠界贊助</ecpay>（僅適用台灣信用卡／Apple Pay／ATM／超商代碼）"
-        },
-        {
+        "report": {
           "q": "選字怪怪的或缺少詞彙，要怎麼回報？",
           "a": "可以到 <report>GitHub 回報頁面</report>回報缺詞或選字問題。"
         }
-      ]
+      }
+    },
+    "support": {
+      "title": "讓注音繼續有人顧",
+      "lead": "輸入法每天都在用，順手的時候，反而不會特別想起它。Yahoo! 奇摩輸入法停止維護之後，還能延續到今天，是因為程式碼留了下來，也有人願意接著做。我想把這件事繼續做下去。",
+      "costs": "千秋輸入法和詞庫永久免費，功能全部開放。維持它有一些固定的開銷：Apple 每年約 100 美元的開發者費用，還有整理語料、更新詞庫所需的機器與時間。如果你也覺得這件事值得有人做，有幾種方式可以幫忙。",
+      "ways": {
+        "report": {
+          "title": "告訴我哪裡選錯",
+          "body": "打到缺詞或選錯的字，回報一聲，就是讓詞庫變好最直接的方式。"
+        },
+        "share": {
+          "title": "介紹給打注音的朋友",
+          "body": "用得順手的話，跟朋友提一下，或到 GitHub 按個星星，讓更多人找得到它。"
+        },
+        "fund": {
+          "title": "分擔一點開銷",
+          "body": "金額隨意，有餘裕再說就好。"
+        }
+      },
+      "links": {
+        "report": "回報選字問題",
+        "github": "前往 GitHub",
+        "ecpay": "綠界（台灣）",
+        "koFi": "Ko-fi（海外）"
+      },
+      "closing": "你每天用它打字，對我來說就是最大的鼓勵了！"
     }
   },
   "voicebankPage": {

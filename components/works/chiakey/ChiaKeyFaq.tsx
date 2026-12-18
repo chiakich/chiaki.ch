@@ -1,9 +1,9 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactElement, type ReactNode, useState } from 'react'
 import Head from 'next/head'
 import { Box, Stack, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
-import SectionHeading from 'components/portfolio/SectionHeading'
 import { Trans, useI18n } from 'i18n'
+import { LINE_DARK, Section } from './parts'
 
 const Button = styled.button
 const Heading = styled.h3
@@ -17,7 +17,7 @@ const FaqItem = ({ q, a }: { q: string; a: ReactNode }) => {
   const [open, setOpen] = useState(false)
 
   return (
-    <Box backgroundColor="#150d20" borderRadius="18px">
+    <Box style={{ borderBottom: `1px solid ${LINE_DARK}` }}>
       <Button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
@@ -28,8 +28,7 @@ const FaqItem = ({ q, a }: { q: string; a: ReactNode }) => {
         gap={4}
         cursor="pointer"
         textAlign="left"
-        px={{ base: 5, md: 7 }}
-        py={5}
+        py={6}
       >
         <Heading fontSize="md" letterSpacing="-.01em">
           {q}
@@ -54,8 +53,8 @@ const FaqItem = ({ q, a }: { q: string; a: ReactNode }) => {
       >
         <Box overflow="hidden" minHeight={0}>
           <Text
-            px={{ base: 5, md: 7 }}
-            pb={6}
+            maxW="60em"
+            pb={7}
             fontSize="sm"
             lineHeight="1.9"
             opacity={0.7}
@@ -68,6 +67,8 @@ const FaqItem = ({ q, a }: { q: string; a: ReactNode }) => {
   )
 }
 
+const QUESTIONS = ['ai', 'privacy', 'yahoo', 'oldYahoo', 'traditional', 'import', 'system', 'free', 'cin', 'report']
+
 const ChiaKeyFaq = () => {
   const { t } = useI18n()
   const linkProps = {
@@ -78,25 +79,15 @@ const ChiaKeyFaq = () => {
     textUnderlineOffset: '3px',
     _hover: { color: '#f1d8ff' },
   }
-  const items = [0, 1, 2, 3, 4, 5, 6, 7].map((index) => ({
-    q: t(`chiakeyPage.faq.items.${index}.q`),
-    answerKey: `chiakeyPage.faq.items.${index}.a`,
-    a: index === 6 ? (
-      <Trans
-        i18nKey="chiakeyPage.faq.items.6.a"
-        components={{
-          koFi: <Link href="https://ko-fi.com/A0A21UAIV9" {...linkProps} />,
-          ecpay: <Link href="https://p.ecpay.com.tw/2A3B186" {...linkProps} />,
-        }}
-      />
-    ) : index === 7 ? (
-      <Trans
-        i18nKey="chiakeyPage.faq.items.7.a"
-        components={{
-          report: <Link href="https://github.com/chiakich/ChiaKey-Lexicon/issues/new/choose" {...linkProps} />,
-        }}
-      />
-    ) : t(`chiakeyPage.faq.items.${index}.a`),
+  const links: Record<string, Record<string, ReactElement>> = {
+    report: {
+      report: <Link href="https://github.com/chiakich/ChiaKey-Lexicon-V2/issues/new" {...linkProps} />,
+    },
+  }
+  const items = QUESTIONS.map((id) => ({
+    q: t(`chiakeyPage.faq.items.${id}.q`),
+    answerKey: `chiakeyPage.faq.items.${id}.a`,
+    a: <Trans i18nKey={`chiakeyPage.faq.items.${id}.a`} components={links[id]} />,
   }))
 
   const structuredData = {
@@ -113,7 +104,7 @@ const ChiaKeyFaq = () => {
   }
 
   return (
-    <MotionSection>
+    <Section id="faq" index="07" title="FAQ" sub={t('chiakeyPage.faq.title')}>
       <Head>
         <script
           key="chiakey-faq-schema"
@@ -121,15 +112,14 @@ const ChiaKeyFaq = () => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </Head>
-      <SectionHeading en={t('chiakeyPage.faq.english')} accent="#c77dff">
-        {t('chiakeyPage.faq.title')}
-      </SectionHeading>
-      <Stack gap={3}>
-        {items.map(({ q, a }) => (
-          <FaqItem key={q} q={q} a={a} />
-        ))}
-      </Stack>
-    </MotionSection>
+      <MotionSection>
+        <Stack gap={0}>
+          {items.map(({ q, a }) => (
+            <FaqItem key={q} q={q} a={a} />
+          ))}
+        </Stack>
+      </MotionSection>
+    </Section>
   )
 }
 
