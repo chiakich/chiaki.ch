@@ -9,7 +9,7 @@
 
 ## Software
 
-- [ChiaKey](https://chiaki.ch/en/works/chiakey): a free Bopomofo (Zhuyin) input method for Traditional Chinese on macOS and Windows, built from Yahoo! KeyKey's open-source code.
+- [ChiaKey](https://chiaki.ch/en/works/chiakey): a free Bopomofo (Zhuyin) input method for Traditional Chinese on macOS and Windows. Purely statistical with no local AI, accurate and light on memory; built from Yahoo! KeyKey's open-source code.
 - [Kumiko](https://chiaki.ch/en/works/kumiko): a font editor that runs in the browser; loads UFOs from GitHub, builds glyphs from IDS components and submits pull requests.
 - [tw-address-tools](https://chiaki.ch/en/works/tw-address-tools): a JavaScript package for fuzzy Taiwan address lookup, ZIP codes and English translation, all client-side.
 - [react-split-flap](https://chiaki.ch/en/works/split-flap): a React component that recreates station split-flap displays.

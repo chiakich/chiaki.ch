@@ -1,28 +1,44 @@
+import Head from 'next/head'
 import { MotionConfig } from 'framer-motion'
-import { Box, Container, Stack } from 'styled-system/jsx'
+import { Box } from 'styled-system/jsx'
+import { useSectionViews } from 'lib/analytics'
+import ChiaKeyBenchmark from './ChiaKeyBenchmark'
+import ChiaKeyDownload from './ChiaKeyDownload'
+import ChiaKeyEngine from './ChiaKeyEngine'
 import ChiaKeyFaq from './ChiaKeyFaq'
 import ChiaKeyFeatures from './ChiaKeyFeatures'
 import ChiaKeyHero from './ChiaKeyHero'
 import ChiaKeyLexicon from './ChiaKeyLexicon'
-import ChiaKeyLinks from './ChiaKeyLinks'
-import ChiaKeyPrecision from './ChiaKeyPrecision'
 import ChiaKeyStory from './ChiaKeyStory'
+import ChiaKeySupport from './ChiaKeySupport'
+import { NIGHT } from './parts'
 
-// Precision 是整頁唯一的滿版段落，所以它插在兩個 Container 中間——
-// 寬度的變化就是 Apple 產品頁的換氣點。
-const ChiaKeyPage = () => (
-  <MotionConfig reducedMotion="user">
-    <Box backgroundColor="#0e0716" color="white" minHeight="100vh">
-      <ChiaKeyHero />
-      <Container maxW="1080px" px={{ base: '24px', md: '40px' }} pt={{ base: 16, md: 24 }}>
+const TRACKED_SECTIONS = ['benchmark', 'engine', 'lexicon', 'features', 'history', 'download', 'faq', 'support']
+
+const ChiaKeyPage = () => {
+  useSectionViews(TRACKED_SECTIONS)
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <Head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- Jost sets the Latin titles and numerals on this page only */}
+        <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&display=swap" rel="stylesheet" />
+      </Head>
+      <Box color="white" minHeight="100vh" style={{ backgroundColor: NIGHT }}>
+        <ChiaKeyHero />
+        <ChiaKeyBenchmark />
+        <ChiaKeyEngine />
+        <ChiaKeyLexicon />
+        <ChiaKeyFeatures />
         <ChiaKeyStory />
-      </Container>
-      <ChiaKeyPrecision />
-      <Container maxW="1080px" px={{ base: '24px', md: '40px' }} pb={{ base: 16, md: 24 }}>
-        <Stack gap={{ base: 20, md: 32 }}><ChiaKeyFeatures /><ChiaKeyLexicon /><ChiaKeyLinks /><ChiaKeyFaq /></Stack>
-      </Container>
-    </Box>
-  </MotionConfig>
-)
+        <ChiaKeyDownload />
+        <ChiaKeyFaq />
+        <ChiaKeySupport />
+      </Box>
+    </MotionConfig>
+  )
+}
 
 export default ChiaKeyPage

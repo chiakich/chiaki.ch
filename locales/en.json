@@ -57,8 +57,8 @@
       "description": "Software, tools, and interfaces designed and developed by Chiaki, including open-source tools, font editors, and React components."
     },
     "chiakey": {
-      "title": "ChiaKey — Yahoo! KeyKey, Evolving for Modern macOS and Windows",
-      "description": "A free input method for macOS and Windows for typing Traditional Chinese with Bopomofo (also known as Zhuyin), the phonetic script commonly used in Taiwan. Built from Yahoo! KeyKey’s open-source code, it supports Apple Silicon and Intel Macs as well as Windows 10 and 11, while its lexicon and language model keep evolving for Taiwanese usage."
+      "title": "ChiaKey — Accurate, Lightweight Bopomofo Input for macOS and Windows",
+      "description": "A free, open-source input method for typing Traditional Chinese with Bopomofo (Zhuyin) on macOS and Windows. Purely statistical with no local AI, it picks characters from sentence context, comes close to AI-based input methods in accuracy, and uses less memory than the one built into macOS. Built from Yahoo! KeyKey’s open-source code."
     },
     "kumiko": {
       "title": "Kumiko Font Editor - Chiaki Inari Shrine",
@@ -127,7 +127,7 @@
     "items": {
       "chiakey": {
         "title": "ChiaKey",
-        "description": "An input method for macOS and Windows for Traditional Chinese that uses Bopomofo (Zhuyin), the phonetic script commonly used in Taiwan. Based on the open-source Yahoo! KeyKey codebase, it preserves the familiar composing experience and candidate window on modern systems, including Apple Silicon and Intel Macs and Windows.",
+        "description": "A Bopomofo (Zhuyin) input method for Traditional Chinese with no local AI: a purely statistical model that picks characters from sentence context, accurately and with very little memory. Built from Yahoo! KeyKey’s open-source code, for macOS and Windows.",
         "tag": "Input method",
         "tag2": "Open-source, evolving"
       },
@@ -902,65 +902,162 @@
     "hero": {
       "iconAlt": "ChiaKey input method icon",
       "title": "ChiaKey",
-      "srSubtitle": "— Yahoo! KeyKey, evolving for modern macOS and Windows",
-      "lead": "The familiar Bopomofo (Zhuyin) composing experience and candidate window, on Apple Silicon Macs and Windows.",
-      "source": "View source",
-      "notes": {
-        "toneSpace": "First tone is the space bar",
-        "guess": "No context yet, so it guesses 書",
-        "correction": "Once 入 appears, 書 becomes 輸",
-        "done": "The whole sentence comes together"
-      },
       "downloadMac": "Download for macOS",
-      "downloadWindows": "Download for Windows"
+      "downloadWindows": "Download for Windows",
+      "version": "Latest version {version}, for both macOS and Windows",
+      "srSubtitle": "— an accurate, lightweight Bopomofo input method for macOS and Windows, with no local AI",
+      "tagline": "Accurate. And barely there.",
+      "lead": "A Bopomofo (Zhuyin) input method built purely on statistics, with no local AI. It picks characters from the context of the whole sentence and uses almost no resources while you type.",
+      "stats": {
+        "accuracy": "of sentences entirely correct",
+        "memory": "peak memory while typing",
+        "latency": "to appear, for 95% of syllables"
+      },
+      "seconds": "s",
+      "statsNote": "ChiaKey {version}, measured on a Mac. Method below."
     },
-    "precision": {
-      "english": "Precision",
-      "unitSuffix": "",
-      "unit": "rules that refer to earlier words",
-      "lead": "From 470 million characters of real Taiwanese text, we found 32 million neighboring word pairs and distilled nearly 400,000 pairings that can help choose the right character.",
-      "stateOff": "On its own, “{a}” occurs more often than “{b}”",
-      "stateOn": "Corrected using surrounding context",
-      "replay": "Replay the correction",
-      "limitation": "Note: many cases still do not reveal intent. For example, 我們在做, 我們再做, and 我們在座 can all be correct, so they cannot be resolved automatically."
+    "benchmark": {
+      "title": "Accurate and light",
+      "lead": "ChiaKey’s accuracy is close to that of input methods that run an AI model on your computer, yet it uses less memory than the Bopomofo input built into macOS. The built-in one gets {systemAccuracy}% of sentences right with {systemMemory} MB; ChiaKey gets {accuracy}% with {memory} MB.",
+      "yAxis": "Sentences entirely correct (higher is better)",
+      "xAxis": "Peak memory (further left is lighter)",
+      "withModel": "Runs a local AI model",
+      "others": "Others",
+      "names": {
+        "projectKey": "Project Key",
+        "0c": "0c",
+        "bopomola": "BopoMola",
+        "system": "macOS built-in",
+        "vchewing": "vChewing",
+        "mcbopomofo": "McBopomofo"
+      },
+      "metrics": {
+        "accuracy": {
+          "name": "Accuracy",
+          "note": "%, higher is better"
+        },
+        "memory": {
+          "name": "Memory",
+          "note": "Peak MB, lower is better"
+        },
+        "latency": {
+          "name": "Latency",
+          "note": "p95 in ms, lower is better"
+        },
+        "cpu": {
+          "name": "CPU",
+          "note": "ms per syllable, lower is better"
+        }
+      },
+      "versions": {
+        "title": "Versions tested",
+        "name": "Input method",
+        "accuracy": "Accuracy",
+        "speed": "Latency, CPU, memory"
+      },
+      "method": {
+        "accuracy": "Accuracy uses the public Project Key (PK) test set of {sentences} sentences: each is typed straight through in Bopomofo with no manual selection, and counts only if every character is right. We ran ChiaKey ourselves with the same sentences and scoring; half of the sentences had been used to tune its parameters. Figures for the others are the results PK published on December 11, 2026, mostly from older versions than the ones measured for speed.",
+        "speed": "Latency, CPU and memory were measured key by key on December 17, 2026, on one MacBook Pro (M5 Pro, 24 GB, macOS 26.7.3) with the same 50 sentences, 602 syllables in all. Latency runs from pressing the key that completes a syllable until the text on screen has updated. CPU excludes idle usage. Memory is the peak during a short test, and ChiaKey’s figure includes its lexicon update checker waiting in the background. CPU and memory for 0c are the total of its three processes.",
+        "reading": "ChiaKey and the macOS built-in were measured in one round; the others in two, averaging latency and CPU and taking the higher memory figure. The built-in one varied more: two other rounds gave latencies of 6.7 and 7.3 ms and 14 MB of memory. Treat very small gaps, such as latency and CPU between ChiaKey and McBopomofo, as a tie."
+      },
+      "source": "<link>Test set and full results</link>"
+    },
+    "engine": {
+      "title": "Statistics, not a local model",
+      "lead": "ChiaKey runs no AI model on your computer. It looks things up in a table of probabilities worked out in advance: how common each word is, and which words tend to follow each other. Looking up a table is far cheaper than running a model, and it needs no GPU.",
+      "notes": {
+        "guess": "A first guess from what is there so far",
+        "revised": "A later sound arrives, and earlier characters change",
+        "done": "The phrase comes together"
+      },
+      "revise": {
+        "title": "Keep typing, and it fixes what came before",
+        "body": "With every syllable, the engine compares the ways to write the whole sentence again and keeps the most probable one. So 行駛 (to drive) becomes 行使 (to exercise) once 主權 (sovereignty) follows, and 其中 (among them) becomes 期中 (midterm) before 報告 (report). No going back to pick."
+      },
+      "sameReading": "The same sounds, ㄍㄨㄥ ㄕˋ, after three different words",
+      "layers": {
+        "unigram": {
+          "title": "How common each word is",
+          "body": "Every word and reading carries a probability counted from the corpus."
+        },
+        "bigram": {
+          "title": "Which word follows which",
+          "body": "Version 1 kept only the 390,000 pairs that changed a result. Version 2 keeps every pair seen at least twice in the corpus."
+        },
+        "trigram": {
+          "title": "Three words at a time",
+          "body": "Looks one word further back. Pairs never seen before fall back on {charPairs} character pairings."
+        }
+      },
+      "limitation": "Statistics have limits. 我們在做, 我們再做 and 我們在座 sound the same and each makes sense, so these characters alone cannot tell which you mean, and you still have to choose. Homophones in casual chat and long sentences are also weaker spots today."
+    },
+    "lexicon": {
+      "iconAlt": "ChiaKey-Lexicon icon",
+      "title": "Counted afresh from Taiwanese text",
+      "corpus": {
+        "value": "590",
+        "unit": "million characters of text"
+      },
+      "body": "Yahoo! KeyKey was known for picking the right characters thanks to a language model that was never released with its code. The version 2 lexicon starts over: it counts a large body of text written in Taiwan, and lets that text decide between homophones.",
+      "contribute": "View the lexicon project",
+      "rows": {
+        "sources": {
+          "label": "Sources",
+          "body": "Government press releases, Legislative Yuan records, court judgments, the national law database, PTT, Plurk and Traditional Chinese Wikipedia, blended with the language model published by libchewing. Only the statistics are distributed, never the text."
+        },
+        "method": {
+          "label": "Weighting",
+          "body": "Official documents and judgments are plentiful, so they are weighted down to keep their wording from drowning out everyday chat."
+        },
+        "trending": {
+          "label": "Trending words",
+          "body": "Trending topics and names are watched regularly and added with lexicon updates."
+        },
+        "update": {
+          "label": "Updates",
+          "body": "The lexicon updates separately from the app, and is used only after its signature and contents check out. No reinstall needed."
+        },
+        "yours": {
+          "label": "Your words",
+          "body": "Words you add and choices you make stay on your computer. Custom words can be imported and exported."
+        }
+      }
     },
     "features": {
-      "english": "Features",
-      "title": "The familiar way, made easier",
-      "description": "Careful refinements preserve the familiar feel while improving security and performance.",
-      "items": [
-        {
-          "title": "Adaptive candidates",
-          "description": "The input method looks at the sentence and your selection history when ordering candidates. Characters you choose often rise to the top next time."
+      "title": "Familiar feel, handy tools",
+      "description": "Composing and the candidate window keep the rhythm of Yahoo! KeyKey, with everyday features added. Shortcuts below are for macOS.",
+      "items": {
+        "completion": {
+          "title": "Phrase completion",
+          "description": "Type the first half of a phrase and the likely endings appear. Press Tab to accept, or hold Shift and press Tab to move to the next. Controlled by the associated phrases option in Preferences."
         },
-        {
+        "learning": {
+          "title": "Smart learning",
+          "description": "A character you pick is remembered together with the words before it, and comes up directly the next time. You can turn this off in Preferences."
+        },
+        "conversion": {
+          "description": "Toggle with Control+Command+G. Type Bopomofo as usual and the text is converted to Simplified Chinese when committed, word by word rather than character by character.",
+          "title": "Traditional-to-Simplified Chinese"
+        },
+        "addPhrase": {
           "title": "Add phrases",
           "description": "Hold Shift and press ← to expand the selection one character at a time, then press Enter to add it to your user dictionary. Ctrl+3 adds the three characters before the cursor directly (Ctrl+1–9 sets the length)."
         },
-        {
+        "symbols": {
           "title": "Symbol table",
           "description": "Control+Command+. opens the symbol table. When the composition area is empty, Ctrl+0 also shows punctuation candidates."
         },
-        {
-          "title": "Traditional-to-Simplified Chinese",
-          "description": "Control+Command+G toggles the output filter: type Bopomofo as usual and commit Simplified Chinese. Command+Shift+Space toggles full-width Latin characters."
-        },
-        {
-          "title": "Tab segmentation",
-          "description": "Move the cursor to where you want a break while composing and press Tab to force segmentation—the sentence is then recomposed around that boundary."
-        },
-        {
+        "engines": {
           "title": "The old friends are still here",
-          "description": "The default is smart Bopomofo composition, while the traditional Bopomofo, Cangjie, and Simple modules from the OpenVanilla era remain available. You can also import your own .cin tables to add table-based methods such as Cantonese or Hakka."
+          "description": "The default is smart Bopomofo composition. If you are used to picking characters one at a time, switch to traditional Bopomofo, which lists them in the order of the classic ETen Chinese System. Cangjie and Simple are here too, and you can import your own .cin tables for methods such as Cantonese or Hakka."
         }
-      ]
+      }
     },
     "history": {
-      "english": "History",
-      "title": "What is ChiaKey?",
-      "description": "ChiaKey is a macOS and Windows input method for Traditional Chinese that uses Bopomofo (also known as Zhuyin), the phonetic script commonly used in Taiwan. Built from Yahoo! KeyKey’s open-source code, it carries its familiar experience forward while continually repairing, improving, and building a new lexicon and language model.",
+      "title": "It began with Yahoo! KeyKey",
       "imageAlt": "ChiaKey About screen",
-      "body": "After ending the project, Yahoo! released its code as open source. ChiaKey starts from that codebase: replacing obsolete APIs, repairing missing pieces, and continually improving the app, its performance, and its lexicon so the familiar input experience can keep evolving on modern macOS.",
+      "body": "After Yahoo! stopped maintaining its input method in Taiwan, it released the code as open source. ChiaKey started from that code, kept the familiar composing feel and candidate window, and has been renewing the engine and the lexicon ever since.",
+      "migrate": "If you still have the old version, you can bring your custom words and learning history along. See the FAQ.",
       "timeline": [
         {
           "title": "Yahoo! KeyKey launches",
@@ -971,76 +1068,37 @@
           "description": "Released under a BSD-style license on GitHub (YahooArchive/KeyKey). The final installer has been continuously adapted by the community ever since."
         },
         {
-          "title": "Apple announces the end of x86 support",
-          "description": "The final-generation installer will no longer install on macOS 26 and later."
-        },
-        {
           "title": "ChiaKey",
-          "description": "Repairs the app and keeps building its word-selection lexicon for Apple Silicon and modern macOS."
-        }
-      ],
-      "principles": [
-        {
-          "title": "Keep the familiar feel",
-          "description": "The first goal is to carry forward Yahoo! KeyKey’s composition and candidate window, while a new lexicon makes that familiar feel better suited to Taiwanese usage today."
+          "description": "Picks up the open-source code, modernizes it for Apple Silicon, and later comes to Windows."
         },
         {
-          "title": "Modernize carefully",
-          "description": "Improve security and algorithms with modern APIs and compile for Apple Silicon."
-        },
-        {
-          "title": "A conservative pace",
-          "description": "ChiaKey is not trying to compete on features with modern input methods. Its focus is stability."
+          "title": "Engine and lexicon rebuilt",
+          "description": "Moves to a probability model counted from Taiwanese text: more accurate sentences, fewer resources."
         }
       ]
     },
-    "lexicon": {
-      "english": "Lexicon",
-      "title": "Layered lexicons that understand you",
-      "description": "A lexicon is more than one list. ChiaKey combines multiple sources to preserve a familiar feel while continuously choosing vocabulary suited to everyday Taiwanese usage; after installation on your computer, it adds two layers that are yours.",
-      "iconAlt": "ChiaKey-Lexicon icon",
-      "localMachine": "your machine",
-      "layers": [
-        {
-          "title": "Everyday word data",
-          "description": "Combines everyday characters, words, and readings so you can type daily Chinese smoothly."
-        },
-        {
-          "title": "Context-aware corrections",
-          "description": "When words sound alike, it refers to the surrounding context to help choose the candidate that best fits the sentence."
-        },
-        {
-          "title": "Recently trending words",
-          "description": "Automatically collects trending topics and names from the web, then updates the lexicon."
-        },
-        {
-          "title": "Taiwan usage adjustments",
-          "description": "Adjusts common Taiwanese writing and candidate order, while reducing words being split or combined incorrectly."
-        },
-        {
-          "title": "User dictionary + learning cache",
-          "description": "The words you add and your selection habits stay on your computer; custom words can be imported or exported."
-        }
-      ],
-      "highlights": {
-        "intro": "The lexicon was the hardest part of this project.",
-        "items": [
-          {
-            "title": "470 million characters for more accurate selection",
-            "body": "Yahoo! KeyKey used surrounding words to help choose characters, but that data was never released with its code. ChiaKey draws on about 470 million characters of real Taiwanese text—government news, Legislative Yuan transcripts, PTT, Plurk, and Traditional Chinese Wikipedia—to find word pairings that help distinguish homophones in context."
-          },
-          {
-            "title": "Trending words, freshly stocked",
-            "body": "Language evolves over time. ChiaKey tries to keep up by regularly watching for trending words and loading them automatically with every lexicon update. It carries forward more than the code: the lexicon keeps moving forward too."
-          }
-        ]
+    "download": {
+      "title": "Free download",
+      "source": "View source",
+      "rows": {
+        "requires": "Requires",
+        "install": "Install",
+        "note": "Note"
       },
-      "update": {
-        "title": "Update lexicons without reinstalling",
-        "before": "The built-in word data is independently updated after",
-        "after": "builds ChiaKey-Lexicon. The input method automatically checks the newest version before enabling it. Your custom phrases and selection history stay on your computer.",
-        "contribute": "Contribute words"
-      }
+      "mac": {
+        "label": "Download for macOS",
+        "requires": "macOS 12 or later, Apple Silicon or Intel",
+        "install": "Open the .pkg, then add ChiaKey in System Settings → Keyboard → Input Sources.",
+        "note": "If it does not show up after installing, log out and back in."
+      },
+      "windows": {
+        "label": "Download for Windows",
+        "requires": "Windows 10 or 11 (x64), in both 32-bit and 64-bit apps",
+        "install": "Run Setup.exe, then switch to ChiaKey with Win + Space.",
+        "note": "The installer is not signed yet. If SmartScreen warns you, choose More info → Run anyway."
+      },
+      "disclaimer": "ChiaKey is not an official Yahoo product. Its source is released under a BSD-style license; the Yahoo! name and contributor names may not endorse derivative products without written permission.",
+      "imageAlt": "Animated Chiaki character"
     },
     "scenes": {
       "addPhrase": {
@@ -1081,74 +1139,92 @@
         }
       },
       "learning": {
-        "title": "Adaptive candidates",
-        "ariaLabel": "After selecting a candidate, it moves to the first position next time",
-        "first": "First time: choose the 2nd candidate",
-        "next": "Next time: it is already 1st"
-      },
-      "segmentation": {
-        "title": "Tab segmentation",
-        "ariaLabel": "Move the cursor between words and press Tab to resegment the composition",
-        "note": "Force a boundary at the cursor and recompose the sentence"
+        "title": "Smart learning",
+        "ariaLabel": "Change 在 to 再 in 我們在做 once, and 我們再做 appears directly next time",
+        "first": "This time: pick 再",
+        "next": "Next time: 再 right away"
       },
       "symbols": {
         "title": "Symbol table",
         "ariaLabel": "Press Control, Command, and period to open the symbol table"
+      },
+      "completion": {
+        "title": "Phrase completion",
+        "ariaLabel": "After typing 自動, the endings 化, 駕駛 and 販賣機 appear; Tab completes 自動化",
+        "hint": "TAB to accept, shift+TAB to switch",
+        "note": "Completed characters keep their readings, so you can still change or delete them"
       }
     },
-    "download": {
-      "english": "DOWNLOAD",
-      "title": "Install",
-      "description": "macOS: download and install the .pkg, then add ChiaKey in System Settings → Keyboard → Input Sources. Apple Silicon and Intel Macs are supported.\nWindows: download and run Setup.exe on Windows 10 or 11 (x64). The installer is not yet signed, so if SmartScreen warns you, choose More info → Run anyway.",
-      "source": "Source code",
-      "disclaimer": "ChiaKey is not an official Yahoo product. Its source is released under a BSD-style license; the Yahoo! name and contributor names may not endorse derivative products without written permission.",
-      "audienceTitle": "Is this for you?",
-      "imageAlt": "Animated Chiaki character",
-      "audiences": [
-        "You want an accurate Bopomofo input method tuned to everyday Taiwanese usage",
-        "You miss the composing feel and candidate window of Yahoo! KeyKey",
-        "You want an app that stays conservative and stable while the lexicon keeps improving"
-      ],
-      "mac": "macOS",
-      "windows": "Windows"
-    },
     "faq": {
-      "english": "FAQ",
       "title": "Frequently asked questions",
-      "items": [
-        {
+      "items": {
+        "ai": {
+          "q": "Does ChiaKey use AI?",
+          "a": "There is no local AI. The installer contains no AI model: characters are chosen from word frequencies and word pairings counted in advance, and nothing is sent to the cloud for processing. When building the lexicon we used a model called g2pW to label the readings of characters with several pronunciations; only the resulting counts are in the lexicon."
+        },
+        "privacy": {
+          "q": "Is what I type sent anywhere?",
+          "a": "No. Typing, selection and learning all happen on your computer. It goes online only to check for and download updates, and never sends what you type, your custom words or your learning history."
+        },
+        "yahoo": {
           "q": "How is ChiaKey related to Yahoo! KeyKey?",
           "a": "ChiaKey starts from the code Yahoo! open-sourced after KeyKey was discontinued. It carries the familiar input experience forward while extensively repairing and improving it, building a new lexicon and language model, and maintaining compatibility wherever possible. It is not an official Yahoo product; the source is released under a BSD-style license."
         },
-        {
+        "oldYahoo": {
           "q": "Why can’t Yahoo! KeyKey continue to run on new Macs?",
-          "a": "The last official installer is Intel-only and needs Rosetta on Apple Silicon. Apple has announced that macOS 26 and later will no longer support Intel architecture. ChiaKey runs natively on Apple Silicon and modern macOS."
+          "a": "The last official installer is Intel-only and needs Rosetta on Apple Silicon, and Apple has announced that it is phasing out support for Intel apps. ChiaKey runs natively on Apple Silicon without Rosetta."
         },
-        {
-          "q": "Can older Intel Macs use ChiaKey?",
-          "a": "Yes. The current minimum deployment target is macOS 10.13 High Sierra, which almost every Intel Mac from 2009 onward can upgrade to."
+        "traditional": {
+          "q": "I am used to picking characters one at a time. Can I still do that?",
+          "a": "Yes. Switch to Traditional Bopomofo to type one syllable and pick one character at a time. Characters are listed in the order of the ETen Chinese System, the classic DOS-era setup in Taiwan, so if you remember which number to press, there is nothing to relearn. Characters you add yourself come first."
         },
-        {
-          "q": "Is ChiaKey free?",
-          "a": "Yes—free and open source. Download the installer to get started; the source code is on GitHub."
-        },
-        {
+        "import": {
           "q": "Can I import my Yahoo! KeyKey dictionary?",
           "a": "ChiaKey is fully compatible with Yahoo! KeyKey dictionaries, including data accumulated through smart learning. Go to Preferences → Phrase Management → Import Yahoo Input Method Data. Note: because of KeyKey’s architecture, Yahoo! KeyKey must be running to use this import."
         },
-        {
+        "system": {
+          "q": "Does it run on older computers?",
+          "a": "Yes. On a Mac you need macOS 12 or later, on Apple Silicon or Intel. On a PC you need the x64 edition of Windows 10 or 11. No GPU or AI accelerator is required."
+        },
+        "free": {
+          "q": "Is ChiaKey free?",
+          "a": "Yes—free and open source. Download the installer to get started; the source code is on GitHub."
+        },
+        "cin": {
           "q": "Can I add plug-in input methods, such as Cantonese or Taiwanese?",
           "a": "Yes. Older .cin table input methods can be imported. ChiaKey keeps OpenVanilla’s table engine: in Preferences → Custom Input Methods, click + or drag a .cin table file onto the list. It will then appear in the input menu. Tables for Cantonese, Hakka, Taiwanese, Array, Dayi and more are available from projects such as cin-tables."
         },
-        {
-          "q": "I love this project! How can I support it?",
-          "a": "Thank you! You can support the project through <koFi>Ko-fi.com</koFi> (outside Taiwan) or <ecpay>ECPay sponsorship</ecpay> (Taiwan credit cards, Apple Pay, ATM, or convenience-store payment codes only)."
-        },
-        {
+        "report": {
           "q": "A candidate looks wrong or a word is missing—how can I report it?",
           "a": "Please use the <report>GitHub report page</report> to report a missing word or candidate issue."
         }
-      ]
+      }
+    },
+    "support": {
+      "title": "Keeping Bopomofo cared for",
+      "lead": "You use an input method every day, and when it works well you hardly think about it. Yahoo! KeyKey lives on after its maintenance ended because its code was left open and someone was willing to pick it up. I would like to keep that going.",
+      "costs": "ChiaKey and its lexicon are free forever. Every feature is open to everyone. Keeping it running has some fixed costs: about US$100 a year for Apple’s developer program, plus the machines and time it takes to prepare text and update the lexicon. If you also think this is worth doing, here are a few ways to help.",
+      "ways": {
+        "report": {
+          "title": "Tell me what it got wrong",
+          "body": "Reporting a missing word or a wrong character is the most direct way to make the lexicon better."
+        },
+        "share": {
+          "title": "Mention it to a friend",
+          "body": "If it works well for you, tell someone else who types Bopomofo, or star it on GitHub so more people can find it."
+        },
+        "fund": {
+          "title": "Share a little of the cost",
+          "body": "Any amount, and only if you have it to spare."
+        }
+      },
+      "links": {
+        "report": "Report a wrong pick",
+        "github": "Go to GitHub",
+        "ecpay": "ECPay (Taiwan)",
+        "koFi": "Ko-fi (elsewhere)"
+      },
+      "closing": "You typing with it every day is the greatest encouragement I could ask for!"
     }
   },
   "voicebankPage": {
