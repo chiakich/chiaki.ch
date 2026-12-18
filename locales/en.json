@@ -918,7 +918,7 @@
     },
     "benchmark": {
       "title": "Accurate and light",
-      "lead": "ChiaKey’s accuracy is close to that of input methods that run an AI model on your computer, yet it uses less memory than the Bopomofo input built into macOS. The built-in one gets {systemAccuracy}% of sentences right with {systemMemory} MB; ChiaKey gets {accuracy}% with {memory} MB.",
+      "lead": "In Project Key’s public blind test of {sentences} sentences, ChiaKey {version} gets {accuracy}% of sentences entirely right, with peak memory of {memory} MB while typing. Below, the other input methods from the same tests are shown alongside, with each test’s conditions listed at the end.",
       "yAxis": "Sentences entirely correct (higher is better)",
       "xAxis": "Peak memory (further left is lighter)",
       "withModel": "Runs a local AI model",
@@ -929,7 +929,10 @@
         "bopomola": "BopoMola",
         "system": "macOS built-in",
         "vchewing": "vChewing",
-        "mcbopomofo": "McBopomofo"
+        "mcbopomofo": "McBopomofo",
+        "msime": "Microsoft Bopomofo",
+        "chewing": "Chewing",
+        "qiqi": "Qiqi"
       },
       "metrics": {
         "accuracy": {
@@ -944,23 +947,33 @@
           "name": "Latency",
           "note": "p95 in ms, lower is better"
         },
-        "cpu": {
-          "name": "CPU",
-          "note": "ms per syllable, lower is better"
+        "jumps": {
+          "name": "Characters that change on their own",
+          "note": "Times per 100 syllables, lower is better"
         }
       },
       "versions": {
         "title": "Versions tested",
         "name": "Input method",
-        "accuracy": "Accuracy",
-        "speed": "Latency, CPU, memory"
+        "accuracy": "Accuracy, memory",
+        "mac": "Mac speed",
+        "windows": "Windows speed",
+        "selfTested": " (our test)",
+        "untested": "—"
       },
       "method": {
-        "accuracy": "Accuracy uses the public Project Key (PK) test set of {sentences} sentences: each is typed straight through in Bopomofo with no manual selection, and counts only if every character is right. We ran ChiaKey ourselves with the same sentences and scoring; half of the sentences had been used to tune its parameters. Figures for the others are the results PK published on December 11, 2026, mostly from older versions than the ones measured for speed.",
-        "speed": "Latency, CPU and memory were measured key by key on December 17, 2026, on one MacBook Pro (M5 Pro, 24 GB, macOS 26.7.3) with the same 50 sentences, 602 syllables in all. Latency runs from pressing the key that completes a syllable until the text on screen has updated. CPU excludes idle usage. Memory is the peak during a short test, and ChiaKey’s figure includes its lexicon update checker waiting in the background. CPU and memory for 0c are the total of its three processes.",
-        "reading": "ChiaKey and the macOS built-in were measured in one round; the others in two, averaging latency and CPU and taking the higher memory figure. The built-in one varied more: two other rounds gave latencies of 6.7 and 7.3 ms and 14 MB of memory. Treat very small gaps, such as latency and CPU between ChiaKey and McBopomofo, as a tie."
+        "accuracy": "Accuracy uses Project Key’s (PK) public blind test, three sets totalling {sentences} sentences: each sentence is typed key by key in Bopomofo with no manual selection, and counts only if every character is right. Accuracy and memory for the other input methods are the results PK published (M1 Pro, macOS 27.3). We tested ChiaKey {version} ourselves on December 18, 2026, with PK’s public tool under the same conditions; in a spot check of 300 sentences, the installed app and the conversion engine produced identical output.",
+        "memory": "Memory is the peak footprint measured by PK’s tool. ChiaKey’s figure is the peak over 300 sentences on an M5 Pro with macOS 26.7.3; the others are PK’s results over all {sentences} sentences, on a different machine and sentence count.",
+        "mac": "Mac latency and characters changing on their own were measured on December 18, 2026, on a MacBook Pro (M5 Pro, macOS 26.7.3), typing 50 of PK’s public test sentences (plus 2 warm-up sentences, 1,947 keys in all) at the author’s real typing pace, one round per input method. Latency runs from pressing the tone key until the screen stops changing, taken at p95.",
+        "windows": "Windows was measured on an ASUS VivoBook S13 (i7-8565U, 16 GB, Windows 11 Pro). Latency uses the same 50 sentences (602 syllables), with 30 ms between keys and a wait for the screen to settle after each character, over two rounds combined; it includes about 6 ms of overhead from the test tool itself. Characters changing on their own were measured by typing the same sentences at a real pace, one round each.",
+        "jumps": "“Characters that change on their own” counts how often a character already on screen is changed without another key being pressed, per 100 syllables.",
+        "reading": "The Mac and Windows tests use different machines and ways of sending keys, so their figures cannot be compared with each other."
       },
-      "source": "<link>Test set and full results</link>"
+      "source": "<link>PK summary</link> · <report>Full report and versions</report>",
+      "platforms": {
+        "mac": "macOS",
+        "windows": "Windows (i7-8565U)"
+      }
     },
     "engine": {
       "title": "A lightning-fast algorithm",
@@ -1242,8 +1255,8 @@
           "a": "Yes. Older .cin table input methods can be imported. ChiaKey keeps OpenVanilla’s table engine: in Preferences → Custom Input Methods, click + or drag a .cin table file onto the list. It will then appear in the input menu. Tables for Cantonese, Hakka, Taiwanese, Array, Dayi and more are available from projects such as cin-tables."
         },
         "accuracy": {
-          "q": "Why is the accuracy lower than Project Key’s?",
-          "a": "Project Key runs an AI model on your computer and gets {pkAccuracy}% of sentences right; ChiaKey gets {accuracy}%. In exchange, ChiaKey uses {memory} MB of memory (Project Key: {pkMemory} MB) and responds in {latency} ms (Project Key: {pkLatency} ms). See BENCHMARK above for how this was measured and its limits."
+          "q": "Why is the accuracy lower than Project Key’s and BopoMola’s?",
+          "a": "Project Key and BopoMola both run an AI model on your computer and get {pkAccuracy}% and {bAccuracy}% of sentences right; ChiaKey gets {accuracy}%. ChiaKey’s peak memory is {memory} MB (Project Key: {pkMemory} MB, BopoMola: {bMemory} MB), and its latency on a Mac is {latency} ms (Project Key: {pkLatency} ms, BopoMola: {bLatency} ms). See BENCHMARK above for how this was measured and its limits."
         },
         "support": {
           "q": "I love this project! How can I support it?",

@@ -3,7 +3,7 @@ import { m } from 'framer-motion'
 import { Box, Container, Grid, HStack, Stack, styled } from 'styled-system/jsx'
 import { useI18n } from 'i18n'
 import VerticalCandidateMenu from './VerticalCandidateMenu'
-import { CHIAKEY, CHIAKEY_VERSION, fill, format, type Metric } from './benchmark'
+import { CHIAKEY, CHIAKEY_VERSION, fill, format } from './benchmark'
 import { JOST, LINE_DARK, MIST, Pill } from './parts'
 import { useLatestRelease } from './useLatestRelease'
 
@@ -113,9 +113,9 @@ const TypingTitle = () => {
 const Stats = () => {
   const { t } = useI18n()
   // 首屏的延遲用秒比較有感；下方比較圖仍用毫秒，方便看出差距
-  const stats: [Metric, string, string][] = [
-    ['accuracy', format(CHIAKEY, 'accuracy'), '%'],
-    ['memory', format(CHIAKEY, 'memory'), 'MB'],
+  const stats: [string, string, string][] = [
+    ['accuracy', format(CHIAKEY.accuracy), '%'],
+    ['memory', format(CHIAKEY.memory), 'MB'],
     ['latency', (CHIAKEY.latency / 1000).toFixed(3), t('chiakeyPage.hero.seconds')],
   ]
 

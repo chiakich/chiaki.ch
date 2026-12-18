@@ -4,8 +4,22 @@ import { css } from 'styled-system/css'
 import { Box, Flex, Grid, Stack, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
 import { Trans, useI18n } from 'i18n'
-import { BENCHMARK_SENTENCES, BENCHMARK_URL, CHIAKEY, ENTRIES, fill, format, type Entry, type Metric } from './benchmark'
-import { GRAPE, INK, INK_SOFT, LILAC, LINE_INK, Section } from './parts'
+import {
+  BENCHMARK_REPORT_URL,
+  BENCHMARK_SENTENCES,
+  BENCHMARK_URL,
+  CHIAKEY,
+  CHIAKEY_VERSION,
+  ENTRIES,
+  SPEED,
+  VERSIONS,
+  fill,
+  format,
+  usesLocalModel,
+  type Entry,
+  type Platform,
+} from './benchmark'
+import { GRAPE, INK, INK_SOFT, LILAC, LINE_INK, Micro, Section } from './parts'
 
 const Text = styled.p
 const Span = styled.span
@@ -16,35 +30,30 @@ const Table = styled.table
 
 const GREY = '#8d8199'
 
-const X = { max: 150, ticks: [0, 50, 100, 150] }
-const Y = { min: 60, max: 100, ticks: [60, 70, 80, 90, 100] }
+const X = { max: 300, ticks: [0, 100, 200, 300] }
+const Y = { min: 40, max: 100, ticks: [40, 50, 60, 70, 80, 90, 100] }
 const left = (memory: number) => (memory / X.max) * 100
 const bottom = (accuracy: number) => ((accuracy - Y.min) / (Y.max - Y.min)) * 100
 
-// 名稱標在點的上方或下方，避開隔壁的點與標籤。手機上標籤換成兩行，
-// 小麥注音標在下方會壓到底線，所以小麥和唯音在手機上對調。
+// 名稱標在點的上方或下方，避開隔壁的點與標籤（手機上標籤會換成兩行）
 const PLACE = {
   above: css({ bottom: '12px' }),
   below: css({ top: '12px' }),
   own: css({ top: '20px' }),
-  belowOnPhone: css({ top: { base: '12px', md: 'auto' }, bottom: { base: 'auto', md: '12px' } }),
-  aboveOnPhone: css({ top: { base: 'auto', md: '12px' }, bottom: { base: '12px', md: 'auto' } }),
 }
 const LABEL_PLACE: Record<string, keyof typeof PLACE> = {
   chiakey: 'own',
   system: 'below',
-  bopomola: 'below',
-  mcbopomofo: 'aboveOnPhone',
-  vchewing: 'belowOnPhone',
+  mcbopomofo: 'below',
+  '0c': 'below',
 }
-
-const UNIT: Record<Metric, string> = { accuracy: '%', memory: ' MB', latency: ' ms', cpu: ' ms' }
-const METRICS: Metric[] = ['accuracy', 'memory', 'latency', 'cpu']
 
 const useName = () => {
   const { t } = useI18n()
   return (id: string) => (id === 'chiakey' ? 'ChiaKey' : t(`chiakeyPage.benchmark.names.${id}`))
 }
+
+const linkProps = { target: '_blank', rel: 'noopener noreferrer', textDecoration: 'underline', textUnderlineOffset: '3px' } as const
 
 // 用本機 AI 模型的畫三角形，不只靠顏色分辨；三角形視覺上比圓小，放大一點
 const Mark = ({ model = false, own = false, size = 12 }: { model?: boolean; own?: boolean; size?: number }) =>
@@ -54,24 +63,23 @@ const Mark = ({ model = false, own = false, size = 12 }: { model?: boolean; own?
       <path d="M8 2.2 14.2 13.2H1.8Z" fill={LILAC} stroke={GREY} strokeWidth="2.6" strokeLinejoin="round" />
     </svg>
   ) : (
-  <Span
-    aria-hidden
-    display="block"
-    flexShrink={0}
-    borderRadius="50%"
-    style={{
-      width: size,
-      height: size,
-      backgroundColor: own ? GRAPE : GREY,
-      boxShadow: `0 0 0 2px ${LILAC}`,
-    }}
-  />
+    <Span
+      aria-hidden
+      display="block"
+      flexShrink={0}
+      borderRadius="50%"
+      style={{ width: size, height: size, backgroundColor: own ? GRAPE : GREY, boxShadow: `0 0 0 2px ${LILAC}` }}
+    />
   )
 
 const Tooltip = ({ entry }: { entry: Entry }) => {
   const { t } = useI18n()
   const name = useName()
   const x = left(entry.memory)
+  const rows: [string, string][] = [
+    [t('chiakeyPage.benchmark.metrics.accuracy.name'), `${format(entry.accuracy)}%`],
+    [t('chiakeyPage.benchmark.metrics.memory.name'), `${format(entry.memory)} MB`],
+  ]
   return (
     <Box
       position="absolute"
@@ -92,10 +100,10 @@ const Tooltip = ({ entry }: { entry: Entry }) => {
       }}
     >
       <Text fontWeight="bold" fontSize="sm" mb={1}>{name(entry.id)}</Text>
-      {METRICS.map((metric) => (
-        <Flex key={metric} justifyContent="space-between" gap={3}>
-          <Span opacity={0.7}>{t(`chiakeyPage.benchmark.metrics.${metric}.name`)}</Span>
-          <Span fontWeight="bold">{format(entry, metric)}{UNIT[metric]}</Span>
+      {rows.map(([label, value]) => (
+        <Flex key={label} justifyContent="space-between" gap={3}>
+          <Span opacity={0.7}>{label}</Span>
+          <Span fontWeight="bold">{value}</Span>
         </Flex>
       ))}
     </Box>
@@ -144,7 +152,7 @@ const Scatter = () => {
               >
                 <Button
                   type="button"
-                  aria-label={`${name(entry.id)}: ${METRICS.map((metric) => `${t(`chiakeyPage.benchmark.metrics.${metric}.name`)} ${format(entry, metric)}${UNIT[metric]}`).join(', ')}`}
+                  aria-label={`${name(entry.id)}: ${t('chiakeyPage.benchmark.metrics.accuracy.name')} ${format(entry.accuracy)}%, ${t('chiakeyPage.benchmark.metrics.memory.name')} ${format(entry.memory)} MB`}
                   onPointerEnter={() => setActive(entry.id)}
                   onPointerLeave={() => setActive(null)}
                   onFocus={() => setActive(entry.id)}
@@ -161,7 +169,7 @@ const Scatter = () => {
                   cursor="default"
                   style={{ backgroundColor: own ? 'rgba(138,43,158,.18)' : active === entry.id ? 'rgba(29,16,43,.08)' : undefined }}
                 >
-                  <Mark own={own} model={entry.localModel} size={own ? 18 : 14} />
+                  <Mark own={own} model={usesLocalModel(entry.id)} size={own ? 18 : 14} />
                 </Button>
                 <Span
                   aria-hidden
@@ -175,7 +183,7 @@ const Scatter = () => {
                   columnGap={2}
                   lineHeight="1.35"
                   style={{
-                    ...(rightEdge ? { right: -18 } : { left: edge ? -18 : 0 }),
+                    ...(rightEdge ? { right: -18 } : { left: edge ? -10 : 0 }),
                     transform: edge || rightEdge ? undefined : 'translateX(-50%)',
                     fontWeight: own ? 700 : 400,
                     color: own ? INK : INK_SOFT,
@@ -184,7 +192,7 @@ const Scatter = () => {
                   {name(entry.id)}
                   {/* 記憶體與正確率直接標在名稱旁，不必 hover 也看得到 */}
                   <Span fontSize={{ base: '10px', md: 'xs' }} fontWeight="regular" fontVariantNumeric="tabular-nums" style={{ color: INK_SOFT }}>
-                    {format(entry, 'memory')}{UNIT.memory} · {format(entry, 'accuracy')}{UNIT.accuracy}
+                    {format(entry.memory)} MB · {format(entry.accuracy)}%
                   </Span>
                 </Span>
               </m.div>
@@ -198,26 +206,27 @@ const Scatter = () => {
   )
 }
 
-// 四個指標單位不同，各自一張小圖，不共用軸
-const MetricBars = ({ metric }: { metric: Metric }) => {
+type BarMetric = 'accuracy' | 'memory' | 'latency' | 'jumps'
+
+// 每個指標單位不同，各自一張小圖，不共用軸；從最好的排起（正確率越高越好，其他越低越好），同分維持原順序
+const MetricBars = ({ metric, rows }: { metric: BarMetric; rows: { id: string; value: number }[] }) => {
   const { t } = useI18n()
   const name = useName()
-  // 每張圖各自從最好的排起：正確率越高越好，其他越低越好；同分時維持 ENTRIES 的順序
-  const sorted = [...ENTRIES].sort((a, b) => (metric === 'accuracy' ? b.accuracy - a.accuracy : a[metric] - b[metric]))
-  const max = metric === 'accuracy' ? 100 : Math.max(...ENTRIES.map((entry) => entry[metric]))
+  const sorted = [...rows].sort((a, b) => (metric === 'accuracy' ? b.value - a.value : a.value - b.value))
+  const max = metric === 'accuracy' ? 100 : Math.max(...rows.map(({ value }) => value))
 
   return (
     <Box pt={4} style={{ borderTop: `2px solid ${INK}` }}>
       <Heading fontSize="md" fontWeight="bold">{t(`chiakeyPage.benchmark.metrics.${metric}.name`)}</Heading>
       <Text mb={5} fontSize="xs" lineHeight="1.8" style={{ color: INK_SOFT }}>{t(`chiakeyPage.benchmark.metrics.${metric}.note`)}</Text>
       <Grid as="dl" gridTemplateColumns="auto minmax(0, 1fr)" columnGap={3} rowGap={2} alignItems="center" fontSize="xs">
-        {sorted.map((entry) => {
-          const own = entry.id === 'chiakey'
+        {sorted.map(({ id, value }) => {
+          const own = id === 'chiakey'
           const style = { color: own ? INK : INK_SOFT, fontWeight: own ? 700 : 400 }
           return [
-            <Box as="dt" key={`${entry.id}-name`} whiteSpace="nowrap" style={style}>{name(entry.id)}</Box>,
-            <Flex as="dd" key={`${entry.id}-value`} alignItems="center" gap={2} pr="36px">
-              <Box flexShrink={0} style={{ width: `${(entry[metric] / max) * 100}%` }}>
+            <Box as="dt" key={`${id}-name`} whiteSpace="nowrap" style={style}>{name(id)}</Box>,
+            <Flex as="dd" key={`${id}-value`} alignItems="center" gap={2} pr="36px">
+              <Box flexShrink={0} style={{ width: `${(value / max) * 100}%` }}>
                 <m.div
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
@@ -226,7 +235,7 @@ const MetricBars = ({ metric }: { metric: Metric }) => {
                   style={{ height: 12, minWidth: 2, borderRadius: '0 4px 4px 0', transformOrigin: 'left', backgroundColor: own ? GRAPE : GREY }}
                 />
               </Box>
-              <Span style={style}>{format(entry, metric)}</Span>
+              <Span style={style}>{format(value)}</Span>
             </Flex>,
           ]
         })}
@@ -235,52 +244,82 @@ const MetricBars = ({ metric }: { metric: Metric }) => {
   )
 }
 
+// 依平台分組：Mac 與 Windows 的機器和送鍵方式不同，數字不能互相比較
+const GROUPS: { platform: Platform; charts: { metric: BarMetric; rows: { id: string; value: number }[] }[] }[] = [
+  {
+    platform: 'mac',
+    charts: [
+      { metric: 'accuracy', rows: ENTRIES.map(({ id, accuracy }) => ({ id, value: accuracy })) },
+      { metric: 'memory', rows: ENTRIES.map(({ id, memory }) => ({ id, value: memory })) },
+      { metric: 'latency', rows: SPEED.mac.map(({ id, latency }) => ({ id, value: latency })) },
+      { metric: 'jumps', rows: SPEED.mac.map(({ id, jumps }) => ({ id, value: jumps })) },
+    ],
+  },
+  {
+    platform: 'windows',
+    charts: [
+      { metric: 'latency', rows: SPEED.windows.map(({ id, latency }) => ({ id, value: latency })) },
+      { metric: 'jumps', rows: SPEED.windows.map(({ id, jumps }) => ({ id, value: jumps })) },
+    ],
+  },
+]
+
 const ChiaKeyBenchmark = () => {
   const { t } = useI18n()
   const name = useName()
-  const system = ENTRIES.find(({ id }) => id === 'system')!
-  const lead = fill(t('chiakeyPage.benchmark.lead'), {
-    accuracy: format(CHIAKEY, 'accuracy'),
-    memory: CHIAKEY.memory,
-    systemAccuracy: format(system, 'accuracy'),
-    systemMemory: system.memory,
-  })
+  const values = { sentences: BENCHMARK_SENTENCES, version: CHIAKEY_VERSION, accuracy: format(CHIAKEY.accuracy), memory: format(CHIAKEY.memory) }
+  const untested = t('chiakeyPage.benchmark.versions.untested')
 
   return (
-    <Section id="benchmark" index="01" title="BENCHMARK" sub={t('chiakeyPage.benchmark.title')} lead={lead} light>
+    <Section id="benchmark" index="01" title="BENCHMARK" sub={t('chiakeyPage.benchmark.title')} lead={fill(t('chiakeyPage.benchmark.lead'), values)} light>
       <MotionSection><Scatter /></MotionSection>
-      <Grid columns={{ base: 1, sm: 2, lg: 4 }} columnGap={8} rowGap={12} mt={{ base: 14, md: 20 }}>
-        {METRICS.map((metric, index) => (
-          <MotionSection key={metric} delay={index * 0.06}><MetricBars metric={metric} /></MotionSection>
-        ))}
-      </Grid>
-      <Box mt={{ base: 14, md: 20 }} pt={4} maxW="46em" style={{ borderTop: `2px solid ${INK}` }}>
-        <Heading mb={3} fontSize="md" fontWeight="bold">{t('chiakeyPage.benchmark.versions.title')}</Heading>
-        <Table width="100%" textAlign="left" fontSize="13px" lineHeight="1.6" css={{ '& th, & td': { py: '8px', pr: 3, verticalAlign: 'top', fontWeight: 'normal' } }}>
-          <thead>
-            <tr style={{ color: INK_SOFT }}>
-              <th scope="col">{t('chiakeyPage.benchmark.versions.name')}</th>
-              <th scope="col">{t('chiakeyPage.benchmark.versions.accuracy')}</th>
-              <th scope="col">{t('chiakeyPage.benchmark.versions.speed')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ENTRIES.map(({ id, version }) => (
-              <tr key={id} style={{ borderTop: `1px solid ${LINE_INK}` }}>
-                <th scope="row" style={id === 'chiakey' ? { fontWeight: 700 } : undefined}>{name(id)}</th>
-                <td>{version.accuracy}</td>
-                <td>{version.speed}</td>
-              </tr>
+      {GROUPS.map(({ platform, charts }) => (
+        <Box key={platform} mt={{ base: 14, md: 20 }}>
+          <Box mb={5}><Micro light>{t(`chiakeyPage.benchmark.platforms.${platform}`)}</Micro></Box>
+          <Grid columns={{ base: 1, sm: 2, lg: 4 }} columnGap={8} rowGap={12}>
+            {charts.map(({ metric, rows }, index) => (
+              <MotionSection key={metric} delay={index * 0.06}><MetricBars metric={metric} rows={rows} /></MotionSection>
             ))}
-          </tbody>
-        </Table>
+          </Grid>
+        </Box>
+      ))}
+      <Box mt={{ base: 14, md: 20 }} pt={4} maxW="52em" style={{ borderTop: `2px solid ${INK}` }}>
+        <Heading mb={3} fontSize="md" fontWeight="bold">{t('chiakeyPage.benchmark.versions.title')}</Heading>
+        <Box overflowX="auto">
+          <Table width="100%" textAlign="left" fontSize="13px" lineHeight="1.6" css={{ '& th, & td': { py: '8px', pr: 3, verticalAlign: 'top', fontWeight: 'normal' } }}>
+            <thead>
+              <tr style={{ color: INK_SOFT }}>
+                <th scope="col">{t('chiakeyPage.benchmark.versions.name')}</th>
+                <th scope="col">{t('chiakeyPage.benchmark.versions.accuracy')}</th>
+                <th scope="col">{t('chiakeyPage.benchmark.versions.mac')}</th>
+                <th scope="col">{t('chiakeyPage.benchmark.versions.windows')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VERSIONS.map(({ id, accuracy, mac, windows }) => (
+                <tr key={id} style={{ borderTop: `1px solid ${LINE_INK}` }}>
+                  <th scope="row" style={id === 'chiakey' ? { fontWeight: 700 } : undefined}>{name(id)}</th>
+                  <td>{accuracy ? (id === 'chiakey' ? `${accuracy}${t('chiakeyPage.benchmark.versions.selfTested')}` : accuracy) : untested}</td>
+                  <td>{mac ?? untested}</td>
+                  <td>{windows ?? untested}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </Box>
       </Box>
       <Stack gap={4} mt={{ base: 10, md: 14 }} maxW="62em" fontSize="13px" lineHeight="2" style={{ color: INK_SOFT }}>
         <Text>
-          {fill(t('chiakeyPage.benchmark.method.accuracy'), { sentences: BENCHMARK_SENTENCES })}{' '}
-          <Trans i18nKey="chiakeyPage.benchmark.source" components={{ link: <Link href={BENCHMARK_URL} target="_blank" rel="noopener noreferrer" textDecoration="underline" textUnderlineOffset="3px" /> }} />
+          {fill(t('chiakeyPage.benchmark.method.accuracy'), values)}{' '}
+          <Trans
+            i18nKey="chiakeyPage.benchmark.source"
+            components={{ link: <Link href={BENCHMARK_URL} {...linkProps} />, report: <Link href={BENCHMARK_REPORT_URL} {...linkProps} /> }}
+          />
         </Text>
-        <Text>{t('chiakeyPage.benchmark.method.speed')}</Text>
+        <Text>{fill(t('chiakeyPage.benchmark.method.memory'), values)}</Text>
+        <Text>{t('chiakeyPage.benchmark.method.mac')}</Text>
+        <Text>{t('chiakeyPage.benchmark.method.windows')}</Text>
+        <Text>{t('chiakeyPage.benchmark.method.jumps')}</Text>
         <Text>{t('chiakeyPage.benchmark.method.reading')}</Text>
       </Stack>
     </Section>

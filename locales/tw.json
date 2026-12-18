@@ -924,7 +924,7 @@
     },
     "benchmark": {
       "title": "準，而且輕",
-      "lead": "正確率和使用本機 AI 模型的輸入法相近，記憶體卻比系統內建的注音還少。內建注音整句答對 {systemAccuracy}%，用 {systemMemory} MB；ChiaKey 答對 {accuracy}%，只用 {memory} MB。",
+      "lead": "在 Project Key 公開的 {sentences} 句盲測裡，千秋輸入法 {version} 整句完全答對 {accuracy}%，打字時記憶體峰值 {memory} MB。下面把同一份測試裡的其他輸入法並列，各自的測試條件寫在最後。",
       "yAxis": "整句正確率（越高越好）",
       "xAxis": "記憶體峰值（越左越省）",
       "withModel": "使用本機 AI 模型",
@@ -935,7 +935,10 @@
         "bopomola": "善解",
         "system": "系統注音",
         "vchewing": "唯音",
-        "mcbopomofo": "小麥"
+        "mcbopomofo": "小麥",
+        "msime": "微軟新注音",
+        "chewing": "新酷音",
+        "qiqi": "琦琦"
       },
       "metrics": {
         "accuracy": {
@@ -950,23 +953,33 @@
           "name": "組字延遲",
           "note": "p95 毫秒，越低越好"
         },
-        "cpu": {
-          "name": "CPU",
-          "note": "每音節毫秒，越低越好"
+        "jumps": {
+          "name": "字自己跳",
+          "note": "每 100 音節的次數，越低越好"
         }
       },
       "versions": {
         "title": "受測版本",
         "name": "輸入法",
-        "accuracy": "正確率",
-        "speed": "延遲、CPU、記憶體"
+        "accuracy": "正確率、記憶體",
+        "mac": "Mac 速度",
+        "windows": "Windows 速度",
+        "selfTested": "（自測）",
+        "untested": "—"
       },
       "method": {
-        "accuracy": "正確率使用 Project Key（PK）公開的測試集 {sentences} 句：注音連續打完整句、中途不選字，整句全對才算對。ChiaKey 由我們用同一份題目與計分方式自行測試，其中半數題目曾用來調整參數；其他輸入法取自 PK 在 2026 年 12 月 11 日公布的結果，多半比測速度時的版本舊。",
-        "speed": "延遲、CPU 與記憶體是 2026 年 12 月 17 日在同一台 MacBook Pro（M5 Pro、24 GB、macOS 26.7.3）上，用同樣 50 句、602 個音節逐鍵實測。延遲是按下完成一個音節的鍵，到畫面上的字更新完成的時間；CPU 已扣掉閒置時的用量；記憶體是短時間測試的峰值，ChiaKey 的數字包含在背景等待的詞庫檢查程式。0c 的 CPU 與記憶體是三個程序合計。",
-        "reading": "ChiaKey 與系統注音測一輪，其他各測兩輪，延遲與 CPU 取平均，記憶體取較高的一輪。系統注音起伏較大，另外兩輪的延遲是 6.7 與 7.3 ms，記憶體 14 MB。差距很小的數字，例如 ChiaKey 與小麥的延遲和 CPU，應視為同一級。"
+        "accuracy": "正確率用的是 Project Key（PK）公開的盲測，三組測試集共 {sentences} 句：注音逐鍵打完整句、中途不選字，整句全對才算對。其他輸入法的正確率與記憶體取自 PK 公布的結果（M1 Pro、macOS 27.3）。ChiaKey {version} 是我們在 2026 年 12 月 18 日用 PK 公開的測試工具自測，條件與 PK 相同；抽查其中 300 句，安裝版與組字核心的輸出完全相同。",
+        "memory": "記憶體是 PK 測試工具量到的峰值（footprint）。ChiaKey 是在 M5 Pro、macOS 26.7.3 上跑 300 句的峰值，其他輸入法是 PK 跑完 {sentences} 句的結果，機器與題數都不同。",
+        "mac": "Mac 的組字延遲與「字自己跳」是 2026 年 12 月 18 日在 MacBook Pro（M5 Pro、macOS 26.7.3）上實測：照作者實際的打字節奏，打 PK 公開測試句中的 50 句（加上 2 句暖身，共 1,947 鍵），每套一輪。延遲是按下聲調鍵到畫面不再變動的時間，取 p95。",
+        "windows": "Windows 在 ASUS VivoBook S13（i7-8565U、16 GB、Windows 11 Pro）上實測。組字延遲用同樣 50 句（602 個音節），鍵距 30 ms、每打完一個字等畫面靜止，測兩輪合併，數字含測試程式本身約 6 ms 的開銷。「字自己跳」照真人節奏打同樣的句子，每套一輪。",
+        "jumps": "「字自己跳」是字已經出現在畫面上、沒有再按鍵卻被改掉的次數，換算成每 100 個音節。",
+        "reading": "Mac 與 Windows 的機器和送鍵方式不同，兩邊的數字不能互相比較。"
       },
-      "source": "<link>測試集與完整結果</link>"
+      "source": "<link>PK 總表</link>・<report>完整報告與受測版本</report>",
+      "platforms": {
+        "mac": "macOS",
+        "windows": "Windows（i7-8565U）"
+      }
     },
     "engine": {
       "title": "快如閃電的演算法",
@@ -1248,8 +1261,8 @@
           "a": "可以，以前的 .cin 表格輸入法都能自己匯入。千秋輸入法保留了 OpenVanilla 的表格引擎，在「偏好設定 → 自訂輸入法」按 + 或直接把 .cin 表格檔拖進清單即可匯入，之後就會出現在輸入選單中。粵語、客語、台語、行列、大易等表格可以在 cin-tables 這類專案取得。"
         },
         "accuracy": {
-          "q": "為什麼正確率比 Project Key 低？",
-          "a": "Project Key 在電腦上跑 AI 模型，整句正確率 {pkAccuracy}%；千秋輸入法是 {accuracy}%。換來的是記憶體只用 {memory} MB（Project Key 是 {pkMemory} MB），延遲 {latency} 毫秒（Project Key 是 {pkLatency} 毫秒）。測試方式與限制見上方的 BENCHMARK。"
+          "q": "為什麼正確率比 Project Key 和善解低？",
+          "a": "Project Key 和善解都在電腦上跑 AI 模型，整句正確率分別是 {pkAccuracy}% 和 {bAccuracy}%；千秋輸入法是 {accuracy}%。千秋輸入法的記憶體峰值是 {memory} MB（Project Key {pkMemory} MB、善解 {bMemory} MB），在 Mac 上的組字延遲是 {latency} 毫秒（Project Key {pkLatency} 毫秒、善解 {bLatency} 毫秒）。測試方式與限制見上方的 BENCHMARK。"
         },
         "support": {
           "q": "我很喜歡這個專案！要怎麼支持你呢？",
