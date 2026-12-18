@@ -897,6 +897,7 @@
       "iconAlt": "ChiaKey 入力メソッドのアイコン",
       "title": "千秋入力法 ChiaKey",
       "download": "今すぐダウンロード",
+      "source": "GitHub のソースコード",
       "version": "最新バージョン {version}（macOS・Windows 共通）",
       "srSubtitle": "— ローカル AI を使わない、正確で軽い macOS・Windows 用注音入力メソッド",
       "tagline": "正確に選び、軽く動く。",

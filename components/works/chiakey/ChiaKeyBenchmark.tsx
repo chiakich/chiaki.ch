@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { m } from 'framer-motion'
+import { css } from 'styled-system/css'
 import { Box, Flex, Grid, Stack, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
 import { Trans, useI18n } from 'i18n'
@@ -20,8 +21,22 @@ const Y = { min: 60, max: 100, ticks: [60, 70, 80, 90, 100] }
 const left = (memory: number) => (memory / X.max) * 100
 const bottom = (accuracy: number) => ((accuracy - Y.min) / (Y.max - Y.min)) * 100
 
-// 窄螢幕上名稱會撞到隔壁的點，標在下方
-const LABEL_BELOW = new Set(['chiakey', 'bopomola', 'mcbopomofo'])
+// 名稱標在點的上方或下方，避開隔壁的點與標籤。手機上標籤換成兩行，
+// 小麥注音標在下方會壓到底線，所以小麥和唯音在手機上對調。
+const PLACE = {
+  above: css({ bottom: '12px' }),
+  below: css({ top: '12px' }),
+  own: css({ top: '20px' }),
+  belowOnPhone: css({ top: { base: '12px', md: 'auto' }, bottom: { base: 'auto', md: '12px' } }),
+  aboveOnPhone: css({ top: { base: 'auto', md: '12px' }, bottom: { base: '12px', md: 'auto' } }),
+}
+const LABEL_PLACE: Record<string, keyof typeof PLACE> = {
+  chiakey: 'own',
+  system: 'below',
+  bopomola: 'below',
+  mcbopomofo: 'aboveOnPhone',
+  vchewing: 'belowOnPhone',
+}
 
 const UNIT: Record<Metric, string> = { accuracy: '%', memory: ' MB', latency: ' ms', cpu: ' ms' }
 const METRICS: Metric[] = ['accuracy', 'memory', 'latency', 'cpu']
@@ -31,7 +46,14 @@ const useName = () => {
   return (id: string) => (id === 'chiakey' ? 'ChiaKey' : t(`chiakeyPage.benchmark.names.${id}`))
 }
 
-const Mark = ({ ring = false, own = false, size = 12 }: { ring?: boolean; own?: boolean; size?: number }) => (
+// 用本機 AI 模型的畫三角形，不只靠顏色分辨；三角形視覺上比圓小，放大一點
+const Mark = ({ model = false, own = false, size = 12 }: { model?: boolean; own?: boolean; size?: number }) =>
+  model ? (
+    <svg aria-hidden width={size + 4} height={size + 4} viewBox="0 0 16 16" style={{ flexShrink: 0, display: 'block', overflow: 'visible' }}>
+      <path d="M8 2.2 14.2 13.2H1.8Z" fill={LILAC} stroke={LILAC} strokeWidth="6" strokeLinejoin="round" />
+      <path d="M8 2.2 14.2 13.2H1.8Z" fill={LILAC} stroke={GREY} strokeWidth="2.6" strokeLinejoin="round" />
+    </svg>
+  ) : (
   <Span
     aria-hidden
     display="block"
@@ -40,12 +62,11 @@ const Mark = ({ ring = false, own = false, size = 12 }: { ring?: boolean; own?: 
     style={{
       width: size,
       height: size,
-      backgroundColor: own ? GRAPE : ring ? LILAC : GREY,
-      border: ring ? `3px solid ${GREY}` : undefined,
+      backgroundColor: own ? GRAPE : GREY,
       boxShadow: `0 0 0 2px ${LILAC}`,
     }}
   />
-)
+  )
 
 const Tooltip = ({ entry }: { entry: Entry }) => {
   const { t } = useI18n()
@@ -93,12 +114,12 @@ const Scatter = () => {
         <Text fontWeight="bold">{t('chiakeyPage.benchmark.yAxis')}</Text>
         <Flex flexWrap="wrap" columnGap={5} rowGap={1} style={{ color: INK_SOFT }}>
           <Flex alignItems="center" gap={2}><Mark own />ChiaKey</Flex>
-          <Flex alignItems="center" gap={2}><Mark ring />{t('chiakeyPage.benchmark.withModel')}</Flex>
+          <Flex alignItems="center" gap={2}><Mark model />{t('chiakeyPage.benchmark.withModel')}</Flex>
           <Flex alignItems="center" gap={2}><Mark />{t('chiakeyPage.benchmark.others')}</Flex>
         </Flex>
       </Flex>
       <Box pl="38px" pb="30px">
-        <Box position="relative" height={{ base: '340px', md: '460px' }} style={{ borderBottom: `1px solid ${INK}` }}>
+        <Box position="relative" height={{ base: '420px', md: '460px' }} style={{ borderBottom: `1px solid ${INK}` }}>
           {Y.ticks.map((tick) => (
             <Box key={tick} aria-hidden position="absolute" left="0" right="0" height="1px" style={{ bottom: `${bottom(tick)}%`, backgroundColor: tick === Y.min ? 'transparent' : LINE_INK }}>
               <Span position="absolute" left="-38px" top="-9px" fontSize="xs" lineHeight="18px" style={{ color: INK_SOFT }}>{tick}%</Span>
@@ -111,7 +132,7 @@ const Scatter = () => {
           {ENTRIES.map((entry, index) => {
             const own = entry.id === 'chiakey'
             const edge = left(entry.memory) < 15
-            const below = LABEL_BELOW.has(entry.id)
+            const rightEdge = left(entry.memory) > 85
             return (
               <m.div
                 key={entry.id}
@@ -140,16 +161,31 @@ const Scatter = () => {
                   cursor="default"
                   style={{ backgroundColor: own ? 'rgba(138,43,158,.18)' : active === entry.id ? 'rgba(29,16,43,.08)' : undefined }}
                 >
-                  <Mark own={own} ring={entry.localModel} size={own ? 18 : 14} />
+                  <Mark own={own} model={entry.localModel} size={own ? 18 : 14} />
                 </Button>
                 <Span
                   aria-hidden
+                  className={PLACE[LABEL_PLACE[entry.id] ?? 'above']}
                   position="absolute"
                   whiteSpace="nowrap"
                   fontSize={{ base: 'xs', md: 'sm' }}
-                  style={{ left: edge ? -18 : 0, [below ? 'top' : 'bottom']: own ? 20 : 12, transform: edge ? undefined : 'translateX(-50%)', fontWeight: own ? 700 : 400, color: own ? INK : INK_SOFT }}
+                  display="flex"
+                  flexDirection={{ base: 'column', md: 'row' }}
+                  alignItems={{ base: edge ? 'flex-start' : rightEdge ? 'flex-end' : 'center', md: 'baseline' }}
+                  columnGap={2}
+                  lineHeight="1.35"
+                  style={{
+                    ...(rightEdge ? { right: -18 } : { left: edge ? -18 : 0 }),
+                    transform: edge || rightEdge ? undefined : 'translateX(-50%)',
+                    fontWeight: own ? 700 : 400,
+                    color: own ? INK : INK_SOFT,
+                  }}
                 >
                   {name(entry.id)}
+                  {/* 記憶體與正確率直接標在名稱旁，不必 hover 也看得到 */}
+                  <Span fontSize={{ base: '10px', md: 'xs' }} fontWeight="regular" fontVariantNumeric="tabular-nums" style={{ color: INK_SOFT }}>
+                    {format(entry, 'memory')}{UNIT.memory} · {format(entry, 'accuracy')}{UNIT.accuracy}
+                  </Span>
                 </Span>
               </m.div>
             )

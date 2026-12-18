@@ -909,6 +909,7 @@
       "iconAlt": "ChiaKey 輸入法圖示",
       "title": "千秋輸入法 ChiaKey",
       "download": "立即下載",
+      "source": "GitHub 原始碼",
       "version": "最新版本 {version}，macOS 與 Windows 同步更新",
       "srSubtitle": "— 沒有本地 AI、選字準又輕巧的 macOS 與 Windows 注音輸入法",
       "tagline": "選得準，跑得輕。",

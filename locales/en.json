@@ -903,6 +903,7 @@
       "iconAlt": "ChiaKey input method icon",
       "title": "ChiaKey",
       "download": "Download now",
+      "source": "Source on GitHub",
       "version": "Latest version {version}, for both macOS and Windows",
       "srSubtitle": "— an accurate, lightweight Bopomofo input method for macOS and Windows, with no local AI",
       "tagline": "Accurate. And barely there.",

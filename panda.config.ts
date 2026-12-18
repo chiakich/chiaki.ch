@@ -399,6 +399,18 @@ export default defineConfig({
     'body > :not(script, style, #__next), #__next > :not(main), main:not(:has([data-jf-skip]))': {
       fontFamily: 'body',
     },
+    // ChiaKey page: body text is Noto (too many chars for justfont); only headings and
+    // [data-jf] display lines opt back into the webfont. Kept in the base layer so a
+    // component's own fontFamily (mono labels, Jost numerals) still wins.
+    '[data-chiakey-page]': {
+      fontFamily: '"Noto Sans TC", sans-serif',
+    },
+    'html:lang(ja) [data-chiakey-page]': {
+      fontFamily: '"Noto Sans JP", "Noto Sans TC", sans-serif',
+    },
+    'html:lang(en) [data-chiakey-page], [data-chiakey-page] :is(h1, h2, h3, [data-jf])': {
+      fontFamily: 'body',
+    },
     a: {
       color: 'inherit',
       textDecoration: 'none',

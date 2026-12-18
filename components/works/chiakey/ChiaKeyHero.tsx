@@ -59,6 +59,7 @@ const TypingTitle = () => {
         minHeight={{ base: '4.4rem', md: '7rem' }}
       >
         <Span
+          data-jf
           fontWeight="bold"
           letterSpacing=".02em"
           lineHeight="1.15"
@@ -202,6 +203,7 @@ const ChiaKeyHero = () => {
             </Heading>
             <TypingTitle />
             <Text
+              data-jf
               mt={6}
               fontSize={{ base: '1.7rem', md: '2.6rem' }}
               fontWeight="bold"
@@ -224,6 +226,7 @@ const ChiaKeyHero = () => {
             </Text>
             <HStack mt={8} gap={4} justifyContent="center" flexWrap="wrap">
               <Pill href="#download" target="hero-download" label={t('chiakeyPage.hero.download')} solid />
+              <Pill href="https://github.com/chiakich/ChiaKey" target="hero-github" label={t('chiakeyPage.hero.source')} />
             </HStack>
             {/* 版本號載入後才出現，先留一行高度避免版面跳動 */}
             <Text mt={5} minHeight="22px" fontSize="13px" lineHeight="22px" style={{ color: MIST }}>
