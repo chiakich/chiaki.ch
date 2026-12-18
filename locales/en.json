@@ -127,7 +127,7 @@
     "items": {
       "chiakey": {
         "title": "ChiaKey",
-        "description": "A Bopomofo (Zhuyin) input method for Traditional Chinese with no local AI: a purely statistical model that picks characters from sentence context, accurately and with very little memory. Built from Yahoo! KeyKey’s open-source code, for macOS and Windows.",
+        "description": "A Bopomofo (Zhuyin) input method for Traditional Chinese built on a purely statistical model that picks characters from sentence context, accurately and with very little memory. Built from Yahoo! KeyKey’s open-source code, for macOS and Windows.",
         "tag": "Input method",
         "tag2": "Open-source, evolving"
       },
@@ -905,9 +905,9 @@
       "download": "Download now",
       "source": "Source on GitHub",
       "version": "Latest version {version}, for both macOS and Windows",
-      "srSubtitle": "— an accurate, lightweight Bopomofo input method for macOS and Windows, with no local AI",
+      "srSubtitle": "— an accurate, lightweight Bopomofo input method for macOS and Windows",
       "tagline": "Accurate. And barely there.",
-      "lead": "A Bopomofo (Zhuyin) input method built purely on statistics, with no local AI. It picks characters from the context of the whole sentence and uses almost no resources while you type.",
+      "lead": "A Bopomofo (Zhuyin) input method built purely on statistics. It picks characters from the context of the whole sentence and uses almost no resources while you type.",
       "stats": {
         "accuracy": "of sentences entirely correct",
         "memory": "peak memory while typing",
@@ -929,10 +929,7 @@
         "bopomola": "BopoMola",
         "system": "macOS built-in",
         "vchewing": "vChewing",
-        "mcbopomofo": "McBopomofo",
-        "msime": "Microsoft Bopomofo",
-        "chewing": "Chewing",
-        "qiqi": "Qiqi"
+        "mcbopomofo": "McBopomofo"
       },
       "metrics": {
         "accuracy": {
@@ -942,42 +939,34 @@
         "memory": {
           "name": "Memory",
           "note": "Peak MB, lower is better"
-        },
-        "display": {
-          "name": "First character",
-          "note": "p95 in ms: from the key until the first character appears",
-          "noteWindows": "p95 in ms, key to first character; not comparable with the Mac"
-        },
-        "rewrites": {
-          "name": "Rewrites",
-          "note": "Per 100 characters: shown characters changed with no new key pressed",
-          "noteWindows": "Per 100 characters, changed after display; not comparable with the Mac"
         }
       },
       "versions": {
         "title": "Versions tested",
         "name": "Input method",
         "accuracy": "Accuracy, memory",
-        "mac": "Mac speed",
-        "windows": "Windows speed",
+        "speed": "Speed (Mac)",
         "selfTested": " (our test)",
         "untested": "—"
       },
       "method": {
         "accuracy": "Accuracy uses Project Key’s (PK) public blind test, three sets totalling {sentences} sentences: each sentence is typed key by key in Bopomofo with no manual selection, and counts only if every character is right. Accuracy and memory for the other input methods are the results PK published (M1 Pro, macOS 27.3). We tested ChiaKey {version} ourselves on December 18, 2026, with PK’s public tool under the same conditions; in a spot check of 300 sentences, the installed app and the conversion engine produced identical output.",
         "memory": "Memory is the peak footprint measured by PK’s tool. ChiaKey’s figure is the peak over 300 sentences on an M5 Pro with macOS 26.7.3; the others are PK’s results over all {sentences} sentences, on a different machine and sentence count.",
-        "mac": "Mac speed was measured on December 18, 2026, on a MacBook Pro (M5 Pro, macOS 26.7.3), typing 50 of PK’s public test sentences (plus 2 warm-up sentences, 1,947 keys in all) at the author’s real typing pace, one round per input method. First character is the time from pressing the tone key until the first character appears on screen, taken at p95; rewrites after display count characters already on screen that change with no new key pressed, per 100 characters. BopoMola’s and Project Key’s rewrites come {bDelay} ms and {pkDelay} ms after the key (median to p95).",
-        "windows": "Windows was measured on an ASUS VivoBook S13 (i7-8565U, 16 GB, Windows 11 Pro) with the same typing pace and the same 50 sentences, 602 tone keys per input method.",
-        "reading": "The Mac and Windows tests run on different machines and systems, so their figures cannot be compared with each other."
+        "mac": "Mac speed was measured on December 18, 2026, on a MacBook Pro (M5 Pro, macOS 26.7.3), typing 50 of PK’s public test sentences (plus 2 warm-up sentences, 1,947 keys in all) at the author’s real typing pace, one round per input method. First character is the time from pressing the tone key until the first character appears on screen, taken at p95; a change is a character already on screen being replaced with no new key pressed, counted per 100 characters."
       },
       "source": "<link>PK summary</link> · <report>Full report and versions</report>",
       "platforms": {
-        "mac": "Mac",
-        "windows": "Windows (i7-8565U)"
+        "mac": "Mac (M5 Pro)"
       },
       "speed": {
         "title": "First character and final result",
-        "body": "Some input methods show a character first and then rewrite earlier characters from the context that follows, so we look at two things separately: how fast the first character appears, and how often characters change after they are shown. BopoMola is the fastest to show the first character on both the Mac and Windows. Rewriting after display is a context-correction design that raises accuracy, and BopoMola and Project Key also have higher accuracy; these figures describe what you see while typing, not which is better. Mac and Windows figures cannot be compared with each other, and they include overhead from the test tool itself."
+        "body": "Some input methods show a character first and then rewrite earlier characters from the context that follows, so we look at two things separately: how fast the first character appears, and how soon and how often characters change to the final result. BopoMola is the fastest to show the first character. Rewriting after display is a context-correction design that raises accuracy, and BopoMola and Project Key also have higher accuracy; these figures describe what you see while typing, not which is better. The figures include overhead from the test tool itself.",
+        "axis": "At the author’s measured typing pace, from pressing the tone key (ms)",
+        "legendDisplay": "First character shown (p95)",
+        "legendSettle": "Time until characters change to the final result (median–p95)",
+        "stable": "No change after display",
+        "rare": "Almost never changes (1 in ~{n})",
+        "frequent": "~1 change per {n} chars"
       }
     },
     "engine": {
