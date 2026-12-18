@@ -963,8 +963,8 @@
       "source": "<link>Test set and full results</link>"
     },
     "engine": {
-      "title": "Statistics, not a local model",
-      "lead": "ChiaKey runs no AI model on your computer. It looks things up in a table of probabilities worked out in advance: how common each word is, and which words tend to follow each other. Looking up a table is far cheaper than running a model, and it needs no GPU.",
+      "title": "A lightning-fast algorithm",
+      "lead": "ChiaKey picks characters with a three-layer n-gram language model, its probabilities counted from a large body of text that people in Taiwan actually wrote: how common each word is, which two words tend to go together, and how three words run in a row. With every syllable, the engine weighs every way to write the whole sentence against those probabilities again, and 95% of syllables appear on screen within {latency} seconds. It is all table lookups, so it needs no GPU and runs no AI model on your computer.",
       "notes": {
         "guess": "A first guess from what is there so far",
         "revised": "A later sound arrives, and earlier characters change",
@@ -987,6 +987,26 @@
         "trigram": {
           "title": "Three words at a time",
           "body": "Looks one word further back. Pairs never seen before fall back on {charPairs} character pairings."
+        }
+      },
+      "speed": {
+        "title": "How it stays this fast",
+        "items": {
+          "store": {
+            "value": "4 bytes",
+            "title": "{bigrams} word pairs, mapped straight into memory",
+            "body": "Word-pair probabilities are packed into a compact binary file, where the next word’s ID and its score share a single 4-byte number. The file is mapped straight into memory and read only where a lookup lands, never loaded whole."
+          },
+          "reuse": {
+            "value": "4×",
+            "title": "Work already done is kept",
+            "body": "With every syllable the engine compares the whole sentence again, but it keeps what it has already worked out and computes only what the new sound adds. Measured on the engine alone, computing time per key for long sentences fell from 0.37 to 0.09 ms."
+          },
+          "lazy": {
+            "value": "31→10 MB",
+            "title": "Loaded only when needed",
+            "body": "Panels such as the candidate list and the symbol table load the first time they are used, and the lexicon’s database cache is smaller. On macOS, memory at idle fell from 31 MB to about 10 MB."
+          }
         }
       },
       "limitation": "Statistics have limits. 我們在做, 我們再做 and 我們在座 sound the same and each makes sense, so these characters alone cannot tell which you mean, and you still have to choose. Homophones in casual chat and long sentences are also weaker spots today."

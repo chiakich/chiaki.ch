@@ -16,23 +16,23 @@ const Image = styled.img
 // 打到 ㄕㄨ 時 unigram 先猜「書」（顯示「千秋書」），
 // ㄖㄨˋ 進來之後被「輸入」校正，最後停在「千秋輸入法」並開出候選窗。
 const frames: { buffer: string; menu?: boolean; hold: number }[] = [
-  { buffer: 'ㄑ', hold: 130 },
-  { buffer: 'ㄑㄧ', hold: 130 },
-  { buffer: 'ㄑㄧㄢ', hold: 130 },
-  { buffer: '千', hold: 340 },
-  { buffer: '千ㄑ', hold: 130 },
-  { buffer: '千ㄑㄧ', hold: 130 },
-  { buffer: '千ㄑㄧㄡ', hold: 130 },
-  { buffer: '千秋', hold: 340 },
-  { buffer: '千秋ㄕ', hold: 130 },
-  { buffer: '千秋ㄕㄨ', hold: 130 },
-  { buffer: '千秋書', hold: 620 },
-  { buffer: '千秋書ㄖ', hold: 130 },
-  { buffer: '千秋書ㄖㄨ', hold: 130 },
-  { buffer: '千秋輸入', hold: 620 },
-  { buffer: '千秋輸入ㄈ', hold: 130 },
-  { buffer: '千秋輸入ㄈㄚ', hold: 130 },
-  { buffer: '千秋輸入法', menu: true, hold: 10000 },
+  { buffer: 'ㄑ', hold: 80 },
+  { buffer: 'ㄑㄧ', hold: 80 },
+  { buffer: 'ㄑㄧㄢ', hold: 80 },
+  { buffer: '千', hold: 200 },
+  { buffer: '千ㄑ', hold: 80 },
+  { buffer: '千ㄑㄧ', hold: 80 },
+  { buffer: '千ㄑㄧㄡ', hold: 80 },
+  { buffer: '千秋', hold: 200 },
+  { buffer: '千秋ㄕ', hold: 80 },
+  { buffer: '千秋ㄕㄨ', hold: 80 },
+  { buffer: '千秋書', hold: 360 },
+  { buffer: '千秋書ㄖ', hold: 80 },
+  { buffer: '千秋書ㄖㄨ', hold: 80 },
+  { buffer: '千秋輸入', hold: 360 },
+  { buffer: '千秋輸入ㄈ', hold: 80 },
+  { buffer: '千秋輸入ㄈㄚ', hold: 80 },
+  { buffer: '千秋輸入法', menu: true, hold: 0 },
 ]
 
 const menuItems = ['輸入法', '法', '髮', '砝', '鍅', '㛲', '㳒', '䂡']
@@ -40,9 +40,10 @@ const menuItems = ['輸入法', '法', '髮', '砝', '鍅', '㛲', '㳒', '䂡']
 const TypingTitle = () => {
   const [frame, setFrame] = useState(0)
 
-  // 逐格 setTimeout 鏈：每一格照自己的停留時間排下一格。
+  // 逐格 setTimeout 鏈：每一格照自己的停留時間排下一格，打完就停在最後一格（標題加候選窗），不重播
   useEffect(() => {
-    const timer = window.setTimeout(() => setFrame((frame + 1) % frames.length), frames[frame].hold)
+    if (frame === frames.length - 1) return
+    const timer = window.setTimeout(() => setFrame(frame + 1), frames[frame].hold)
     return () => window.clearTimeout(timer)
   }, [frame])
 
@@ -78,8 +79,6 @@ const TypingTitle = () => {
             backgroundColor: '#f5f5f7',
           }}
         />
-        {/* 不用 AnimatePresence 退場：loop 重來時標題寬度瞬間縮短，
-            殘留的選字框會跟著錨點往左飛，直接卸載比較乾淨 */}
         {menu && (
           // 窄螢幕改對齊「輸」並縮小，候選窗才不會被右緣切掉或壓到標語
           <Box

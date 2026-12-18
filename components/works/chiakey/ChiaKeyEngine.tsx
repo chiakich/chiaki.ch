@@ -3,7 +3,7 @@ import { useInView, useReducedMotion } from 'framer-motion'
 import { Box, Flex, Grid, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
 import { useI18n } from 'i18n'
-import { LEXICON, fill } from './benchmark'
+import { CHIAKEY, LEXICON, fill } from './benchmark'
 import { GRAPE, JOST, LILAC, LINE_DARK, Micro, MIST, PLUM, Section } from './parts'
 
 const Text = styled.p
@@ -23,8 +23,10 @@ const examples = [
 
 const sameReading = [['數學', '公式'], ['處理', '公事'], ['發動', '攻勢']]
 
-const HOLD = 850
-const HOLD_END = 2800
+const SPEED: [string, string][] = [['store', 'MMAP'], ['reuse', 'REUSE'], ['lazy', 'LAZY LOAD']]
+
+const HOLD = 500
+const HOLD_END = 1800
 
 const TypingDemo = () => {
   const { t } = useI18n()
@@ -134,7 +136,7 @@ const ChiaKeyEngine = () => {
   ]
 
   return (
-    <Section id="engine" index="02" title="NO LOCAL AI" sub={t('chiakeyPage.engine.title')} lead={t('chiakeyPage.engine.lead')}>
+    <Section id="engine" index="02" title="N-GRAM" sub={t('chiakeyPage.engine.title')} lead={fill(t('chiakeyPage.engine.lead'), { latency: (CHIAKEY.latency / 1000).toFixed(3) })}>
       <Grid columns={{ base: 1, lg: 12 }} columnGap={12} rowGap={12} alignItems="center">
         <Box gridColumn={{ lg: 'span 7' }} minW="0">
           <MotionSection><TypingDemo /></MotionSection>
@@ -163,6 +165,21 @@ const ChiaKeyEngine = () => {
               <Text mt={2} mb={3} fontWeight="medium" fontSize={{ base: '2.6rem', md: '3.2rem' }} lineHeight="1.1" style={{ fontFamily: JOST }}>{count(value)}</Text>
               <Heading mb={2} fontWeight="bold" fontSize="md">{t(`chiakeyPage.engine.layers.${id}.title`)}</Heading>
               <Text fontSize="sm" lineHeight="1.95" style={{ color: MIST }}>{fill(t(`chiakeyPage.engine.layers.${id}.body`), { charPairs: count(LEXICON.charPairs) })}</Text>
+            </Box>
+          </MotionSection>
+        ))}
+      </Grid>
+
+      {/* 引擎端的最佳化，數字取自 ChiaKey PR #135（keystroke bench，長句）、#80（macOS 閒置記憶體）與詞庫契約的 bigrams.ckb 格式 */}
+      <Heading mt={{ base: 16, md: 24 }} fontWeight="bold" fontSize={{ base: 'xl', md: '2xl' }}>{t('chiakeyPage.engine.speed.title')}</Heading>
+      <Grid columns={{ base: 1, md: 3 }} columnGap={10} rowGap={10} mt={{ base: 8, md: 10 }}>
+        {SPEED.map(([id, label], index) => (
+          <MotionSection key={id} delay={index * 0.08}>
+            <Box pt={5} height="100%" style={{ borderTop: `1px solid ${LINE_DARK}` }}>
+              <Micro>{label}</Micro>
+              <Text mt={2} mb={3} fontWeight="medium" fontSize={{ base: '2.6rem', md: '3.2rem' }} lineHeight="1.1" style={{ fontFamily: JOST }}>{t(`chiakeyPage.engine.speed.items.${id}.value`)}</Text>
+              <Heading mb={2} fontWeight="bold" fontSize="md">{fill(t(`chiakeyPage.engine.speed.items.${id}.title`), { bigrams: count(LEXICON.bigrams) })}</Heading>
+              <Text fontSize="sm" lineHeight="1.95" style={{ color: MIST }}>{t(`chiakeyPage.engine.speed.items.${id}.body`)}</Text>
             </Box>
           </MotionSection>
         ))}
