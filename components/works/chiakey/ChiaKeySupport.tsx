@@ -19,7 +19,7 @@ const ChiaKeySupport = () => {
   const { t } = useI18n()
 
   return (
-    <Section id="support" index="08" title="SUPPORT" sub={t('chiakeyPage.support.title')} lead={t('chiakeyPage.support.lead')} light>
+    <Section id="support" index="07" title="SUPPORT" sub={t('chiakeyPage.support.title')} lead={t('chiakeyPage.support.lead')} light>
       <MotionSection>
         <Text maxW="50em" fontSize="15px" lineHeight="2.05" style={{ color: INK_SOFT }}>{t('chiakeyPage.support.costs')}</Text>
       </MotionSection>

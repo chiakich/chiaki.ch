@@ -13,7 +13,7 @@ import ChiaKeyStory from './ChiaKeyStory'
 import ChiaKeySupport from './ChiaKeySupport'
 import { NIGHT } from './parts'
 
-const TRACKED_SECTIONS = ['benchmark', 'engine', 'lexicon', 'features', 'history', 'download', 'faq', 'support']
+const TRACKED_SECTIONS = ['benchmark', 'engine', 'lexicon', 'features', 'history', 'download', 'support', 'faq']
 
 const ChiaKeyPage = () => {
   useSectionViews(TRACKED_SECTIONS)
@@ -34,8 +34,8 @@ const ChiaKeyPage = () => {
         <ChiaKeyFeatures />
         <ChiaKeyStory />
         <ChiaKeyDownload />
-        <ChiaKeyFaq />
         <ChiaKeySupport />
+        <ChiaKeyFaq />
       </Box>
     </MotionConfig>
   )

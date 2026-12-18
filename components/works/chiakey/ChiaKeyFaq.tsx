@@ -3,6 +3,7 @@ import Head from 'next/head'
 import { Box, Stack, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
 import { Trans, useI18n } from 'i18n'
+import { CHIAKEY, ENTRIES, fill } from './benchmark'
 import { LINE_DARK, Section } from './parts'
 
 const Button = styled.button
@@ -52,12 +53,13 @@ const FaqItem = ({ q, a }: { q: string; a: ReactNode }) => {
         style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
       >
         <Box overflow="hidden" minHeight={0}>
+          {/* 用實色而不是整段降透明度，深底上的小字才不會糊 */}
           <Text
             maxW="60em"
             pb={7}
-            fontSize="sm"
-            lineHeight="1.9"
-            opacity={0.7}
+            fontSize={{ base: '15px', md: '16px' }}
+            lineHeight="1.95"
+            style={{ color: '#d6cbe4' }}
           >
             {a}
           </Text>
@@ -67,7 +69,23 @@ const FaqItem = ({ q, a }: { q: string; a: ReactNode }) => {
   )
 }
 
-const QUESTIONS = ['ai', 'privacy', 'yahoo', 'oldYahoo', 'traditional', 'import', 'system', 'free', 'cin', 'report']
+const QUESTIONS = [
+  'privacy', 'yahoo', 'oldYahoo', 'upgrade', 'import', 'traditional', 'layouts', 'shift', 'system', 'platforms',
+  'windowsWarning', 'games', 'update', 'transfer', 'free', 'cin', 'accuracy', 'support', 'report',
+]
+
+// 正確率那題的數字直接取自 benchmark.ts，重測時不必改文案
+const projectKey = ENTRIES.find(({ id }) => id === 'projectKey')!
+const VALUES: Record<string, Record<string, string>> = {
+  accuracy: {
+    pkAccuracy: projectKey.accuracy.toFixed(1),
+    accuracy: CHIAKEY.accuracy.toFixed(1),
+    pkMemory: String(projectKey.memory),
+    memory: String(CHIAKEY.memory),
+    pkLatency: projectKey.latency.toFixed(1),
+    latency: CHIAKEY.latency.toFixed(1),
+  },
+}
 
 const ChiaKeyFaq = () => {
   const { t } = useI18n()
@@ -80,6 +98,10 @@ const ChiaKeyFaq = () => {
     _hover: { color: '#f1d8ff' },
   }
   const links: Record<string, Record<string, ReactElement>> = {
+    support: {
+      koFi: <Link href="https://ko-fi.com/A0A21UAIV9" {...linkProps} />,
+      ecpay: <Link href="https://p.ecpay.com.tw/2A3B186" {...linkProps} />,
+    },
     report: {
       report: <Link href="https://github.com/chiakich/ChiaKey-Lexicon-V2/issues/new" {...linkProps} />,
     },
@@ -87,24 +109,25 @@ const ChiaKeyFaq = () => {
   const items = QUESTIONS.map((id) => ({
     q: t(`chiakeyPage.faq.items.${id}.q`),
     answerKey: `chiakeyPage.faq.items.${id}.a`,
-    a: <Trans i18nKey={`chiakeyPage.faq.items.${id}.a`} components={links[id]} />,
+    a: VALUES[id] ? fill(t(`chiakeyPage.faq.items.${id}.a`), VALUES[id]) : <Trans i18nKey={`chiakeyPage.faq.items.${id}.a`} components={links[id]} />,
+    values: VALUES[id],
   }))
 
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: items.map(({ q, answerKey }) => ({
+    mainEntity: items.map(({ q, answerKey, values }) => ({
       '@type': 'Question',
       name: q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: t(answerKey).replace(/<\/?[a-zA-Z][\w-]*>/g, ''),
+        text: (values ? fill(t(answerKey), values) : t(answerKey)).replace(/<\/?[a-zA-Z][\w-]*>/g, ''),
       },
     })),
   }
 
   return (
-    <Section id="faq" index="07" title="FAQ" sub={t('chiakeyPage.faq.title')}>
+    <Section id="faq" index="08" title="FAQ" sub={t('chiakeyPage.faq.title')}>
       <Head>
         <script
           key="chiakey-faq-schema"

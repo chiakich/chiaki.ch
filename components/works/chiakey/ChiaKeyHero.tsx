@@ -5,7 +5,7 @@ import { useI18n } from 'i18n'
 import VerticalCandidateMenu from './VerticalCandidateMenu'
 import { CHIAKEY, CHIAKEY_VERSION, fill, format, type Metric } from './benchmark'
 import { JOST, LINE_DARK, MIST, Pill } from './parts'
-import { RELEASE_FALLBACK_URL, useLatestRelease } from './useLatestRelease'
+import { useLatestRelease } from './useLatestRelease'
 
 const Text = styled.p
 const Heading = styled.h1
@@ -223,20 +223,7 @@ const ChiaKeyHero = () => {
               {t('chiakeyPage.hero.lead')}
             </Text>
             <HStack mt={8} gap={4} justifyContent="center" flexWrap="wrap">
-              <Pill
-                href={mac?.url ?? RELEASE_FALLBACK_URL.mac}
-                target="hero-mac"
-                label={t('chiakeyPage.hero.downloadMac')}
-                download={Boolean(mac)}
-                solid
-              />
-              <Pill
-                href={windows?.url ?? RELEASE_FALLBACK_URL.windows}
-                target="hero-windows"
-                label={t('chiakeyPage.hero.downloadWindows')}
-                download={Boolean(windows)}
-                solid
-              />
+              <Pill href="#download" target="hero-download" label={t('chiakeyPage.hero.download')} solid />
             </HStack>
             {/* 版本號載入後才出現，先留一行高度避免版面跳動 */}
             <Text mt={5} minHeight="22px" fontSize="13px" lineHeight="22px" style={{ color: MIST }}>

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { Box, Flex, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
 import { umamiAttrs } from 'lib/analytics'
@@ -92,10 +92,20 @@ interface PillProps {
   target: string
 }
 
+// 站內錨點（#id）就地捲過去；Section 已有 scroll-margin-top，不會被固定導覽列蓋住
+const scrollToAnchor = (event: MouseEvent<HTMLAnchorElement>) => {
+  const target = document.getElementById(event.currentTarget.hash.slice(1))
+  if (!target) return
+  event.preventDefault()
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+  window.history.replaceState(null, '', event.currentTarget.hash)
+}
+
 export const Pill = ({ href, label, detail, solid = false, download = false, target }: PillProps) => (
   <Link
     href={href}
-    {...(download ? { download: true } : { target: '_blank', rel: 'noopener noreferrer' })}
+    {...(href.startsWith('#') ? { onClick: scrollToAnchor } : download ? { download: true } : { target: '_blank', rel: 'noopener noreferrer' })}
     {...umamiAttrs('chiakey-click', { target })}
     display="inline-flex"
     alignItems="center"
@@ -128,7 +138,7 @@ export const Pill = ({ href, label, detail, solid = false, download = false, tar
       style={solid ? { backgroundColor: GRAPE, color: 'white' } : { border: `1px solid ${LINE_DARK}` }}
     >
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d={download ? 'M12 4v13M6 12l6 6 6-6' : 'M5 12h14M13 6l6 6-6 6'} />
+        <path d={download || href.startsWith('#') ? 'M12 4v13M6 12l6 6 6-6' : 'M5 12h14M13 6l6 6-6 6'} />
       </svg>
     </Span>
   </Link>

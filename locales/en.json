@@ -902,8 +902,7 @@
     "hero": {
       "iconAlt": "ChiaKey input method icon",
       "title": "ChiaKey",
-      "downloadMac": "Download for macOS",
-      "downloadWindows": "Download for Windows",
+      "download": "Download now",
       "version": "Latest version {version}, for both macOS and Windows",
       "srSubtitle": "— an accurate, lightweight Bopomofo input method for macOS and Windows, with no local AI",
       "tagline": "Accurate. And barely there.",
@@ -1178,13 +1177,9 @@
     "faq": {
       "title": "Frequently asked questions",
       "items": {
-        "ai": {
-          "q": "Does ChiaKey use AI?",
-          "a": "There is no local AI. The installer contains no AI model: characters are chosen from word frequencies and word pairings counted in advance, and nothing is sent to the cloud for processing. When building the lexicon we used a model called g2pW to label the readings of characters with several pronunciations; only the resulting counts are in the lexicon."
-        },
         "privacy": {
           "q": "Is what I type sent anywhere?",
-          "a": "No. Typing, selection and learning all happen on your computer. It goes online only to check for and download updates, and never sends what you type, your custom words or your learning history."
+          "a": "No. Typing, selection and learning all happen on your computer. It goes online only to download new versions when checking for updates, and it never uploads anything."
         },
         "yahoo": {
           "q": "How is ChiaKey related to Yahoo! KeyKey?",
@@ -1194,17 +1189,49 @@
           "q": "Why can’t Yahoo! KeyKey continue to run on new Macs?",
           "a": "The last official installer is Intel-only and needs Rosetta on Apple Silicon, and Apple has announced that it is phasing out support for Intel apps. ChiaKey runs natively on Apple Silicon without Rosetta."
         },
-        "traditional": {
-          "q": "I am used to picking characters one at a time. Can I still do that?",
-          "a": "Yes. Switch to Traditional Bopomofo to type one syllable and pick one character at a time. Characters are listed in the order of the ETen Chinese System, the classic DOS-era setup in Taiwan, so if you remember which number to press, there is nothing to relearn. Characters you add yourself come first."
+        "upgrade": {
+          "q": "Will I lose my custom words and learned picks when upgrading from 1.x?",
+          "a": "No. Your custom words, learning history and settings stay where they are and carry over. Only the old 1.x lexicon is removed, automatically, once the new one has been confirmed to work, to free up space."
         },
         "import": {
           "q": "Can I import my Yahoo! KeyKey dictionary?",
           "a": "ChiaKey is fully compatible with Yahoo! KeyKey dictionaries, including data accumulated through smart learning. Go to Preferences → Phrase Management → Import Yahoo Input Method Data. Note: because of KeyKey’s architecture, Yahoo! KeyKey must be running to use this import."
         },
+        "traditional": {
+          "q": "I am used to picking characters one at a time. Can I still do that?",
+          "a": "Yes. Switch to Traditional Bopomofo to type one syllable and pick one character at a time. Characters are listed in the order of the ETen Chinese System, the classic DOS-era setup in Taiwan, so if you remember which number to press, there is nothing to relearn. Characters you add yourself come first."
+        },
+        "layouts": {
+          "q": "Does it support the ETen or Hsu keyboard layouts?",
+          "a": "Yes. In Preferences you can choose the Standard, ETen, ETen 26-key or Hsu layout."
+        },
+        "shift": {
+          "q": "How do I switch between Chinese and English?",
+          "a": "Tap Shift to switch. If you would rather not, you can turn this off in Preferences."
+        },
         "system": {
           "q": "Does it run on older computers?",
-          "a": "Yes. On a Mac you need macOS 12 or later, on Apple Silicon or Intel. On a PC you need the x64 edition of Windows 10 or 11. No GPU or AI accelerator is required."
+          "a": "Yes. On a Mac you need macOS 12 or later, on Apple Silicon or Intel. On a PC you need the x64 edition of Windows 10 or 11."
+        },
+        "platforms": {
+          "q": "Is there a version for iPhone, Android or Linux?",
+          "a": "For now, ChiaKey is available only for macOS and Windows."
+        },
+        "windowsWarning": {
+          "q": "Windows shows a warning when I install. Is it safe?",
+          "a": "The installer is not code-signed yet, so Windows shows a SmartScreen warning. Choose More info → Run anyway to install. Installers are built automatically on GitHub from the public source code, and every release lists SHA-256 checksums so you can verify the file you downloaded."
+        },
+        "games": {
+          "q": "Can I type in Windows games?",
+          "a": "It works in games that support the Windows text input framework (TSF), and games can draw the candidate list themselves. Some games, however, have anti-cheat systems, such as Vanguard in League of Legends, that block ChiaKey from loading, so it cannot be used in those games. Other games have not been tested one by one, and full-screen games may not work either. Please report any problems."
+        },
+        "update": {
+          "q": "How is the lexicon updated? Do I need to reinstall?",
+          "a": "No reinstall needed. ChiaKey checks for lexicon updates regularly, verifies each download’s signature and contents, and only then switches to it. For stability, a new lexicon installs automatically only once it has been out for three days. You can also check by hand on the Update page in Preferences."
+        },
+        "transfer": {
+          "q": "Can I take my custom words to a new computer?",
+          "a": "Yes. Export them to a file from the phrase editor, then import that file on the new computer."
         },
         "free": {
           "q": "Is ChiaKey free?",
@@ -1213,6 +1240,14 @@
         "cin": {
           "q": "Can I add plug-in input methods, such as Cantonese or Taiwanese?",
           "a": "Yes. Older .cin table input methods can be imported. ChiaKey keeps OpenVanilla’s table engine: in Preferences → Custom Input Methods, click + or drag a .cin table file onto the list. It will then appear in the input menu. Tables for Cantonese, Hakka, Taiwanese, Array, Dayi and more are available from projects such as cin-tables."
+        },
+        "accuracy": {
+          "q": "Why is the accuracy lower than Project Key’s?",
+          "a": "Project Key runs an AI model on your computer and gets {pkAccuracy}% of sentences right; ChiaKey gets {accuracy}%. In exchange, ChiaKey uses {memory} MB of memory (Project Key: {pkMemory} MB) and responds in {latency} ms (Project Key: {pkLatency} ms). See BENCHMARK above for how this was measured and its limits."
+        },
+        "support": {
+          "q": "I love this project! How can I support it?",
+          "a": "Thank you! You can support the project through <koFi>Ko-fi.com</koFi> (outside Taiwan) or <ecpay>ECPay sponsorship</ecpay> (Taiwan credit cards, Apple Pay, ATM, or convenience-store payment codes only)."
         },
         "report": {
           "q": "A candidate looks wrong or a word is missing—how can I report it?",
