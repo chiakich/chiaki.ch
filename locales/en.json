@@ -1116,8 +1116,7 @@
         "install": "Run Setup.exe, then switch to ChiaKey with Win + Space.",
         "note": "The installer is not signed yet. If SmartScreen warns you, choose More info → Run anyway."
       },
-      "disclaimer": "ChiaKey is not an official Yahoo product. Its source is released under a BSD-style license; the Yahoo! name and contributor names may not endorse derivative products without written permission.",
-      "imageAlt": "Animated Chiaki character"
+      "disclaimer": "ChiaKey is not an official Yahoo product. Its source is released under a BSD-style license; the Yahoo! name and contributor names may not endorse derivative products without written permission."
     },
     "scenes": {
       "addPhrase": {

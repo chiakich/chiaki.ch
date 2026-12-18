@@ -1,12 +1,11 @@
-import { Box, Flex, Grid, styled } from 'styled-system/jsx'
+import { Box, Grid, styled } from 'styled-system/jsx'
 import MotionSection from 'components/portfolio/MotionSection'
 import { useI18n } from 'i18n'
-import { LILAC, LINE_DARK, MIST, Pill, Section, SpecRow } from './parts'
+import { LINE_DARK, MIST, Pill, Section, SpecRow } from './parts'
 import { RELEASE_FALLBACK_URL, useLatestRelease } from './useLatestRelease'
 
 const Heading = styled.h3
 const Text = styled.p
-const Video = styled.video
 
 const PLATFORMS = ['mac', 'windows'] as const
 const ROWS = ['requires', 'install', 'note']
@@ -44,26 +43,10 @@ const ChiaKeyDownload = () => {
           <MotionSection key={platform} delay={index * 0.08}><Platform platform={platform} /></MotionSection>
         ))}
       </Grid>
-      <Flex mt={{ base: 14, md: 20 }} alignItems="center" justifyContent="space-between" gap={8}>
-        <Box maxW="52em">
-          <Pill href="https://github.com/chiakich/ChiaKey" target="github" label={t('chiakeyPage.download.source')} detail="GitHub" />
-          <Text mt={6} fontSize="xs" lineHeight="1.9" style={{ color: MIST }}>{t('chiakeyPage.download.disclaimer')}</Text>
-        </Box>
-        <Video
-          src="/assets/works/chiakey/chiaki.mp4"
-          poster="/assets/works/chiakey/chiaki-poster.webp"
-          aria-label={t('chiakeyPage.download.imageAlt')}
-          autoPlay
-          loop
-          muted
-          playsInline
-          display={{ base: 'none', md: 'block' }}
-          flexShrink={0}
-          width="120px"
-          borderRadius="14px"
-          style={{ border: `1px solid ${LILAC}` }}
-        />
-      </Flex>
+      <Box mt={{ base: 14, md: 20 }} maxW="52em">
+        <Pill href="https://github.com/chiakich/ChiaKey" target="github" label={t('chiakeyPage.download.source')} detail="GitHub" />
+        <Text mt={6} fontSize="xs" lineHeight="1.9" style={{ color: MIST }}>{t('chiakeyPage.download.disclaimer')}</Text>
+      </Box>
     </Section>
   )
 }

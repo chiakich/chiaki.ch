@@ -1110,8 +1110,7 @@
         "install": "Setup.exe を実行し、Win＋スペースで ChiaKey に切り替えます。",
         "note": "インストーラーは未署名です。SmartScreen の警告が出たら「詳細情報 → 実行」を選んでください。"
       },
-      "disclaimer": "ChiaKey は Yahoo の公式製品ではありません。ソースコードは BSD-style ライセンスで公開されています。Yahoo! の名称および貢献者の氏名は、書面による同意なしに派生製品の推薦に使用できません。",
-      "imageAlt": "動く千秋のキャラクター"
+      "disclaimer": "ChiaKey は Yahoo の公式製品ではありません。ソースコードは BSD-style ライセンスで公開されています。Yahoo! の名称および貢献者の氏名は、書面による同意なしに派生製品の推薦に使用できません。"
     },
     "scenes": {
       "addPhrase": {

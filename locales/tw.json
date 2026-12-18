@@ -1122,8 +1122,7 @@
         "install": "執行 Setup.exe，再用 Win＋空白鍵切換到千秋輸入法。",
         "note": "安裝檔尚未簽章，若跳出 SmartScreen 警告，請按「其他資訊 → 仍要執行」。"
       },
-      "disclaimer": "ChiaKey 不是 Yahoo 官方產品。原始碼依 BSD-style 授權釋出；Yahoo! 名稱與貢獻者姓名不得在未取得書面同意時用於背書衍生產品。",
-      "imageAlt": "千秋角色動畫"
+      "disclaimer": "ChiaKey 不是 Yahoo 官方產品。原始碼依 BSD-style 授權釋出；Yahoo! 名稱與貢獻者姓名不得在未取得書面同意時用於背書衍生產品。"
     },
     "scenes": {
       "addPhrase": {
